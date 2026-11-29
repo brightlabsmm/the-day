@@ -42,10 +42,10 @@ function Paint({ art, k, style, className = "", flip = "" }: { art: ArtMap; k: s
 function Corners({ art, top = 38, bottom = 31.5 }: { art: ArtMap; top?: number; bottom?: number }) {
   return (
     <>
-      <Paint art={art} k="corner" flip="x" className="bl-sway top-0 left-0" style={{ width: `${top}%` }} />
-      <Paint art={art} k="corner" className="bl-sway bl-sway-r top-0 right-0" style={{ width: `${top}%` }} />
-      <Paint art={art} k="corner" flip="xy" className="bl-sway bl-sway-b bottom-0 left-0" style={{ width: `${bottom}%` }} />
-      <Paint art={art} k="corner" flip="y" className="bl-sway bl-sway-br right-0 bottom-0" style={{ width: `${bottom}%` }} />
+      <Paint art={art} k="corner" flip="x" className="bl-corner bl-sway top-0 left-0" style={{ width: `${top}%` }} />
+      <Paint art={art} k="corner" className="bl-corner bl-sway bl-sway-r top-0 right-0" style={{ width: `${top}%` }} />
+      <Paint art={art} k="corner" flip="xy" className="bl-corner bl-sway bl-sway-b bottom-0 left-0" style={{ width: `${bottom}%` }} />
+      <Paint art={art} k="corner" flip="y" className="bl-corner bl-sway bl-sway-br right-0 bottom-0" style={{ width: `${bottom}%` }} />
     </>
   );
 }
@@ -56,6 +56,24 @@ function Star({ style }: { style: CSS }) {
     <svg aria-hidden viewBox="0 0 24 24" className="bl-star pointer-events-none absolute" style={style}>
       <path d="M12 2.2l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.3l-5.8 3.5 1.6-6.5L2.7 8.9l6.7-.5z" />
     </svg>
+  );
+}
+
+/** Petals drifting down over the opening screen: [left, size, seconds, delay, hue]. Fixed values keep server and browser in step. */
+const PETALS: [number, number, number, number, number][] = [
+  [6, 13, 15, -2, 0], [17, 10, 18, -9, 1], [28, 15, 14, -5, 2], [39, 11, 19, -13, 0], [51, 14, 16, -1, 1], [62, 10, 20, -7, 2],
+  [72, 16, 15, -11, 0], [83, 12, 17, -4, 1], [93, 10, 21, -15, 2], [45, 9, 23, -18, 1], [24, 12, 22, -20, 2], [78, 9, 24, -6, 0],
+];
+
+function Petals() {
+  return (
+    <div aria-hidden className="bl-petals">
+      {PETALS.map(([x, size, dur, delay, hue], i) => (
+        <span key={i} className="bl-petal" style={{ left: `${x}%`, width: size * 1.4, height: size * 1.8, animationDuration: `${dur}s`, animationDelay: `${delay}s` } as CSS}>
+          <i className={`bl-petal-${hue}`} style={{ animationDuration: `${dur / 3}s`, animationDelay: `${delay}s` }} />
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -116,13 +134,20 @@ export function BloomPage({ invitation, locale, monogram, token, onOpenAction }:
       <TrackOpen slug={wedding.slug} token={invitation.guest ? token : null} action={onOpenAction} />
       <TemplateNav locale={locale} monogram={monogram} items={nav} over="light" hideLang={englishOnly} />
 
-      {/* 1 · The card, element by element as on the Canva card */}
+      {/* 1 · The card, with the message and countdown beside it on a wide screen */}
+      <div className="bl-hero relative">
+        {/* On a wide screen the page itself gets a soft wash and big roses at its top corners */}
+        <div aria-hidden className="bl-hero-wash">
+          <Paint art={art} k="watercolor" className="inset-0 [&_img]:h-full [&_img]:object-cover" />
+          <Paint art={art} k="corner" flip="x" className="bl-sway top-0 left-0 w-[min(24vw,22rem)]" />
+          <Paint art={art} k="corner" className="bl-sway bl-sway-r top-0 right-0 w-[min(24vw,22rem)]" />
+        </div>
       <header id="invitation" className="bl-canvas relative mx-auto overflow-hidden">
         <Paint art={art} k="watercolor" className="inset-0 [&_img]:h-full [&_img]:object-cover" />
         <Corners art={art} />
 
         {/* "You are invited to", arched over the photo */}
-        <svg viewBox="0 0 600 160" aria-hidden className="absolute" style={{ left: "20%", top: "5.6%", width: "60%" }}>
+        <svg viewBox="0 0 600 160" aria-hidden className="bl-in bl-in-arch absolute" style={{ left: "20%", top: "5.6%", width: "60%" }}>
           <path id="bl-arch" d="M 90 150 A 400 400 0 0 1 510 150" fill="none" />
           <text className="bl-arch-text" textAnchor="middle">
             <textPath href="#bl-arch" startOffset="50%">
@@ -133,11 +158,11 @@ export function BloomPage({ invitation, locale, monogram, token, onOpenAction }:
         <p className="sr-only">{invited}</p>
 
         {/* The photo in its wreath; without the painted wreath, a drawn gold ring stands in */}
-        <div className="absolute overflow-hidden rounded-full bg-[#efe3dc]" style={{ left: "26.2%", width: "44%", aspectRatio: "1", top: "14.2%" }}>
+        <div className="bl-photo absolute overflow-hidden rounded-full bg-[#efe3dc]" style={{ left: "26.2%", width: "44%", aspectRatio: "1", top: "14.2%" }}>
           {v.cover && <Image src={v.cover.src} alt={v.cover.alt} fill priority sizes="(max-width: 640px) 42vw, 240px" className="object-cover" />}
         </div>
         {art.wreath ? (
-          <Paint art={art} k="wreath" style={{ left: "25%", width: "50.6%", top: "13.8%" }} />
+          <Paint art={art} k="wreath" className="bl-wreath" style={{ left: "25%", width: "50.6%", top: "13.8%" }} />
         ) : (
           <div aria-hidden className="bl-ring absolute rounded-full" style={{ left: "26.5%", width: "47%", aspectRatio: "1", top: "13%" }} />
         )}
@@ -147,22 +172,24 @@ export function BloomPage({ invitation, locale, monogram, token, onOpenAction }:
         <Star style={{ left: "85.2%", top: "66.6%", width: "5.4%" }} />
 
         <div className="absolute inset-x-0 text-center" style={{ top: my ? "46%" : "47.6%" }}>
-          <h1 className="bl-name-font bl-name">{display}</h1>
-          {v.birthday && <p className={`bl-age ${my ? "bl-name-font" : "bl-script-font"}`}>{v.birthday}</p>}
+          <h1 className="bl-name-font bl-name bl-write">{display}</h1>
+          {v.birthday && <p className={`bl-age bl-write bl-write-2 ${my ? "bl-name-font" : "bl-script-font"}`}>{v.birthday}</p>}
         </div>
 
-        <div className="absolute inset-x-0 px-[8%] text-center" style={{ top: "78.2%" }}>
+        <div className="bl-in bl-in-info absolute inset-x-0 px-[8%] text-center" style={{ top: "78.2%" }}>
           {when && <p className="bl-hand-font bl-when">{when}</p>}
           {address && <p className="bl-hand-font bl-where">{address}</p>}
         </div>
-        <a href={pillHref} className="bl-hand-font bl-pill absolute left-1/2 -translate-x-1/2" style={{ top: "88.2%" }}>
+        <a href={pillHref} className="bl-hand-font bl-pill bl-in bl-in-pill absolute left-1/2 -translate-x-1/2" style={{ top: "88.2%" }}>
           {pill}
         </a>
       </header>
+      <Petals />
 
       {/* 2 · The message and the countdown */}
       {(message || v.main) && (
-        <section aria-label={s("navInvitation", locale)} className="bl-section">
+        <section aria-label={s("navInvitation", locale)} className="bl-section bl-hero-side">
+          <Star style={{ position: "relative", width: "1.6rem", margin: "0 auto 1.25rem" }} />
           {message && (
             <Reveal>
               <p className="bl-text mx-auto max-w-md whitespace-pre-line">{message}</p>
@@ -176,14 +203,27 @@ export function BloomPage({ invitation, locale, monogram, token, onOpenAction }:
               </div>
             </Reveal>
           )}
+          {v.main && (
+            <Reveal delay={200} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+              {wedding.rsvp_enabled && (
+                <a href="#rsvp" className="bl-hand-font bl-btn bl-btn-solid">
+                  {s("bloomReply", locale)}
+                </a>
+              )}
+              <a href={`/w/${wedding.slug}/calendar`} download className="bl-hand-font bl-btn">
+                {s("bloomSaveDate", locale)}
+              </a>
+            </Reveal>
+          )}
         </section>
       )}
+      </div>
 
       {/* 3 · The party: each part of the day on its own little card */}
       {showSchedule && (
         <section id="schedule" aria-labelledby="party-heading" className="bl-section">
           <Heading id="party-heading">{s("bloomParty", locale)}</Heading>
-          <ol className="mx-auto mt-8 grid max-w-md gap-4">
+          <ol className="bl-party mx-auto mt-8 grid gap-4">
             {events.map((e, i) => (
               <Reveal as="li" key={e.id} delay={i * 90} className="bl-note">
                 <p className="bl-hand-font text-[1.45rem]">{oneTime(e.starts_at, v.tz, locale)}</p>
@@ -212,10 +252,11 @@ export function BloomPage({ invitation, locale, monogram, token, onOpenAction }:
         </section>
       )}
 
-      {/* 5 · The reply, on a smaller card with the same roses */}
+      {/* 5 · The reply, on a smaller card with the same roses; wishes beside it on a wide screen */}
+      <div className="bl-pair">
       {wedding.rsvp_enabled && (
         <section id="rsvp" aria-labelledby="rsvp-heading" className="bl-section">
-          <div className="bl-card relative mx-auto max-w-[34rem] overflow-hidden px-6 py-16">
+          <div className="bl-card relative mx-auto h-full max-w-[34rem] overflow-hidden px-6 py-16">
             <Paint art={art} k="watercolor" className="inset-0 [&_img]:h-full [&_img]:object-cover" />
             <Corners art={art} top={26} bottom={22} />
             <div className="relative">
@@ -233,14 +274,15 @@ export function BloomPage({ invitation, locale, monogram, token, onOpenAction }:
 
       {/* 6 · Wishes */}
       <div className="bl-section bl-wishes">
-        <div className="mx-auto max-w-xl">
+        <div className="bl-wish-card mx-auto h-full max-w-xl">
           <WishesSection invitation={invitation} locale={locale} token={token} heading={<Heading id="wishes-heading">{s("bloomWishes", locale)}</Heading>} intro={s("bloomWishesIntro", locale)} />
         </div>
+      </div>
       </div>
 
       {/* 7 · A last little card */}
       <footer lang={locale} className="bl-section pb-14">
-        <div className="bl-card relative mx-auto max-w-[34rem] overflow-hidden px-6 pt-20 pb-20 text-center">
+        <div className="bl-card bl-thanks relative mx-auto max-w-[34rem] overflow-hidden px-6 pt-20 pb-20 text-center">
           <Paint art={art} k="watercolor" className="inset-0 [&_img]:h-full [&_img]:object-cover" />
           <Corners art={art} top={30} bottom={24} />
           <div className="relative">

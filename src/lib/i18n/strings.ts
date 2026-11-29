@@ -170,6 +170,8 @@ const STRINGS = {
   bloomCountdown: { my: "မွေးနေ့ပွဲသို့", en: "Counting down to the party" },
   bloomParty: { my: "ပွဲအစီအစဉ်", en: "The Party" },
   bloomMoments: { my: "အမှတ်တရ ပုံရိပ်များ", en: "Little Moments" },
+  bloomReply: { my: "ပြန်ကြားရန်", en: "Reply" },
+  bloomSaveDate: { my: "ပြက္ခဒိန်တွင် မှတ်ထားရန်", en: "Save the date" },
   bloomRsvp: { my: "ကြွရောက်နိုင်မလား", en: "Will you come?" },
   bloomRsvpIntro: { my: "မွေးနေ့ပွဲသို့ ကြွရောက်နိုင်မည်/မနိုင်ကြောင်း ကျေးဇူးပြု၍ အသိပေးပါ။", en: "Please let us know whether you can join the party." },
   bloomWishes: { my: "မွေးနေ့ ဆုတောင်းများ", en: "Birthday Wishes" },
