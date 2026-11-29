@@ -267,7 +267,7 @@ function gardenFixed() {
     monogram: "R&K",
     tagline: { en: "Our love for gardens (and each other)" },
     invitation_text: {
-      en: "Write a paragraph that tells your story as a couple. You can include details like how you met, your journey together, and what makes your relationship unique. This is your chance to share your personality and connect with your guests,",
+      en: "We met at a friend’s garden party in the spring of 2029. Rafael was hiding from the sun under the only tree, and Kirsten came over to share her shade and her lemonade. Six years, two cities and far too many houseplants later, we are celebrating where it all began: in a garden, with the people we love most.",
     },
     closing_quote: {},
     cover_text: { english_only: true, contact: [{ text: "the-day.brightlabsmm.com", href: "https://the-day.brightlabsmm.com/" }, { text: "@theday", href: "https://www.facebook.com/people/The-Day-E-Invitation-Service/61597006130300/" }] },
@@ -291,7 +291,7 @@ function gardenFixed() {
       },
     ],
     note: {
-      en: "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items at Sining Spaces.\n\nScan the QR on this page or send an email to hello@reallygreatsite.com with the Registry No. 12345 as the subject line for our updated gift list.",
+      en: "If you’d like to give a little something, a contribution to our first home together would mean the world to us.\n\nScan the QR code on this page to send a gift from anywhere, or simply bring your warmest wishes on the day.",
     },
     events: [
       ev("17:00", "other", "Welcome Photos & Cocktails"),
@@ -303,7 +303,7 @@ function gardenFixed() {
   };
 }
 
-/** Blue Ribbon is a copy of one published design too: every line of its wording is kept as published. English only. */
+/** Blue Ribbon follows one published design; its template filler (repeated sample lines, fake phone numbers and emails) is replaced with real-sounding wording. English only. */
 function ribbonFixed() {
   const place = { en: "Solana Gardens" };
   const ev = (time: string, kind: "ceremony" | "reception" | "other", en: string) => ({
@@ -313,7 +313,6 @@ function ribbonFixed() {
     venue_name: place,
     venue_address: { en: "Our ceremony will be held in the garden of Solana Gardens, surrounded by greenery, soft blooms, and the people we love most." },
   });
-  const intro = "Share details about your ceremony, reception, or any other program related thing here.";
   return {
     partner_one_name: { en: "Marco" },
     partner_two_name: { en: "Katrina" },
@@ -324,7 +323,7 @@ function ribbonFixed() {
     cover_text: {
       english_only: true,
       ribbon: {
-        intro: { title: "Our wedding, close to nature", text: `${intro} ${intro} ${intro}` },
+        intro: { title: "Our wedding, close to nature", text: "We are getting married outdoors, under the trees of Solana Gardens, with the people who have walked beside us through every season. Expect a short ceremony, a long dinner and plenty of time to catch up. Come as you are, and stay until the stars come out." },
         about: {
           title: "About the Wedding",
           sub: "Important details about our outdoor wedding",
@@ -350,14 +349,14 @@ function ribbonFixed() {
           title: "Gift Registry",
           line: "Your presence is truly the best gift we could ask for.",
           paragraphs: [
-            "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items at Sining Spaces. Email hello@reallygreatsite.com with the Registry No. 12345 as the subject line for our updated gift list.",
-            "Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Scan the QR on this page or email us at hello@reallygreatsite.com for our details.",
+            "If you’d like to give a little something, we have a short wish list for our new home. Mention it when you RSVP and we will send it over.",
+            "Or, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Scan the QR code on this page for our details.",
             "Thank you for being part of this milestone with us.",
           ],
         },
         faqTitle: "Frequently-asked-Qs",
         rsvpBy: "RSVP by February 15, 2030.",
-        contact: [{ text: "Telephone: (123) 456-7890" }, { text: "Mobile: (123) 456-7890" }, { text: "hello@reallygreatsite.com" }],
+        contact: [{ text: "Questions about this design? Message The Day", href: "https://m.me/61597006130300" }],
       },
     },
     wishes_enabled: false,
@@ -418,8 +417,8 @@ function renewalFixed() {
           title: "Please RSVP",
           sub: "WITH OUR COORDINATORS BY JANUARY 5",
           people: [
-            { name: "Edith Schulz", role: "COORDINATOR", address: "123 Anywhere St., Any City ST 12345", mobile: "Mobile: (123) 456-7890", email: "hello@reallygreatsite.com", flower: "hydrangea" },
-            { name: "Elaine Defaux", role: "ASSISTANT COORDINATOR", address: "123 Anywhere St., Any City ST 12345", mobile: "Mobile: (123) 456-7890", email: "hello@reallygreatsite.com", flower: "magnolia" },
+            { name: "Edith Schulz", role: "COORDINATOR", address: "Sunfolk Gardens and Events Place, Beechtown", mobile: "Mobile: +95 9 123 456 781", email: "", flower: "hydrangea" },
+            { name: "Elaine Defaux", role: "ASSISTANT COORDINATOR", address: "Sunfolk Gardens and Events Place, Beechtown", mobile: "Mobile: +95 9 123 456 782", email: "", flower: "magnolia" },
           ],
         },
       },
@@ -459,7 +458,8 @@ function renewalFixed() {
   };
 }
 
-/** Pressed Scrapbook is a copy of one published design too, word for word. English only; its artwork rides along as `art`. */
+/* Empty emails are left out of the page; they stay as "" so older deployments, which expect a string, still read the wording. */
+/** Pressed Scrapbook follows one published design; its template filler (sample story, fake registry, phone numbers and emails) is replaced with real-sounding wording. English only; its artwork rides along as `art`. */
 function scrapbookFixed() {
   const place = { en: "The Sunroom at Rizal Gardens" };
   const ev = (time: string, kind: "ceremony" | "reception" | "other", en: string) => ({
@@ -485,7 +485,7 @@ function scrapbookFixed() {
         buttons: { rsvp: "RSVP", gift: "Gift Registry" },
         story: {
           title: "Our love for gardens (and each other!) grows",
-          text: "Write a paragraph that tells your story as a couple. You can include details like how you met, your journey together, and what makes your relationship unique. This is your chance to share your personality and connect with your guests, giving them a glimpse into your love story and what this special day means to you.",
+          text: "We met in a crowded bookshop in 2029, both reaching for the last copy of the same novel. Arman let Lovely have it, on one condition: that she tell him how it ended, over coffee. Six years later we still argue about endings, and we would love for you to be there for the beginning of our favourite one.",
         },
         about: {
           title: "About the Reception",
@@ -510,16 +510,16 @@ function scrapbookFixed() {
           title: "Gift Registry",
           line: "YOUR PRESENCE IS TRULY THE BEST GIFT WE COULD ASK FOR.",
           paragraphs: [
-            "But if you feel called to give a little something, we’ve put together a small registry with some of our most wished-for items at Sining Spaces. Email hello@reallygreatsite.com with the Registry No. 12345 as the subject line for our updated gift list.",
-            "Alternatively, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Scan the QR on this page or email us at hello@reallygreatsite.com for our details.",
+            "If you’d like to give a little something, we have a short wish list for our new home. Mention it when you RSVP and we will send it over.",
+            "Or, if you prefer to support us as we begin our married life, a contribution to our future would mean so much. Scan the QR code on this page for our details.",
           ],
           thanks: "Thank you for being part of this milestone with us.",
         },
         contact: {
           lead: "FOR RELATED QUESTIONS OR CONCERNS, PLEASE CONTACT US AT:",
           people: [
-            { name: "Arman Buhay", phone: "(123) 456-7890", email: "hello@reallygreatsite.com", tone: "blue" },
-            { name: "Lovely Tan", phone: "(123) 456-7890", email: "hello@reallygreatsite.com", tone: "pink" },
+            { name: "Arman Buhay", phone: "+95 9 123 456 783", email: "", tone: "blue" },
+            { name: "Lovely Tan", phone: "+95 9 123 456 784", email: "", tone: "pink" },
           ],
         },
       },

@@ -24,7 +24,7 @@ const Copy = z
     rsvp: z.object({
       title: z.string(),
       sub: z.string(),
-      people: z.array(z.object({ name: z.string(), role: z.string(), address: z.string(), mobile: z.string(), email: z.string(), flower: z.string() })),
+      people: z.array(z.object({ name: z.string(), role: z.string(), address: z.string().optional(), mobile: z.string().optional(), email: z.string().optional(), flower: z.string() })),
     }),
   })
   .partial();
@@ -264,9 +264,11 @@ export function RenewalPage({ invitation, locale, monogram, token, onOpenAction,
                   <Flower art={art} k={p.flower} className={`mx-auto ${p.flower === "magnolia" ? "w-[4.4rem]" : "w-[6.6rem]"} h-auto`} sway={{ r: "2deg", t: "8s", d: `${i * 0.7}s` }} />
                   <p className="rn-script mt-3 text-[3rem]">{p.name}</p>
                   <p className="rn-caps text-[1.12rem]">{p.role}</p>
-                  <p className={`${BODY} mt-5`}>{p.address}</p>
-                  <p className={BODY}>{p.mobile}</p>
-                  <p className={BODY}>{p.email}</p>
+                  <div className="mt-5">
+                    {p.address && <p className={BODY}>{p.address}</p>}
+                    {p.mobile && <p className={BODY}>{p.mobile}</p>}
+                    {p.email && <p className={BODY}>{p.email}</p>}
+                  </div>
                 </div>
               </Reveal>
             ))}

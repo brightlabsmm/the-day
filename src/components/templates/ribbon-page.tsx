@@ -58,6 +58,19 @@ const SPARKS = [
  * details, the schedule, the gift page with a QR in an arch, FAQ beside an arched photo, and a ribbon.
  * There is no opening screen.
  */
+/** Minutes after midnight for times written like "5:30 PM"; anything else keeps its place. */
+function minutesOf(time: string): number | null {
+  const m = /^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?$/i.exec(time.trim());
+  if (!m) return null;
+  return ((Number(m[1]) % 12) + (m[3].toLowerCase() === "p" ? 12 : 0)) * 60 + Number(m[2] ?? 0);
+}
+
+/** The schedule in the order things happen, so it reads correctly in one column on phones. */
+function inTimeOrder<T extends { time: string }>(items: T[]): T[] {
+  if (items.some((e) => minutesOf(e.time) === null)) return items;
+  return [...items].sort((a, b) => minutesOf(a.time)! - minutesOf(b.time)!);
+}
+
 export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, preview }: TemplateProps) {
   const v = viewOf(invitation, locale);
   const { wedding } = invitation;
@@ -145,7 +158,7 @@ export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, 
           <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-6">
             <Reveal variant="left">
               <h2 className="rb-script rb-wipe text-[clamp(2rem,4.2vw,2.9rem)] leading-[1.15]">{copy.intro.title}</h2>
-              <p className="rb-caps mt-8 max-w-[22rem] text-[0.86rem]">{copy.intro.text}</p>
+              <p className="rb-caps mt-8 max-w-[24rem] text-[0.98rem] md:text-[1.02rem]">{copy.intro.text}</p>
             </Reveal>
             <Reveal variant="right" delay={150}>
               <Car className="rb-draw rb-drive mx-auto w-[min(100%,26rem)] md:ml-auto" />
@@ -169,7 +182,7 @@ export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, 
                   <div id={it.icon === "shoes" ? "dress" : undefined}>
                     <Icon className={`rb-draw mx-auto h-28 w-auto ${it.icon === "dancers" ? "h-36" : ""}`} />
                     <h3 className="rb-caps mt-5 text-[1.05rem] font-bold">{it.title}</h3>
-                    <p className="rb-caps mx-auto mt-3 max-w-[15rem] text-[0.8rem]">{it.text}</p>
+                    <p className="rb-caps mx-auto mt-3 max-w-[17rem] text-[0.95rem]">{it.text}</p>
                   </div>
                 </Reveal>
               );
@@ -185,13 +198,13 @@ export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, 
           <Reveal>
             <h2 className="rb-script rb-wipe text-[clamp(2.3rem,5vw,3.4rem)]">{copy.schedule.title}</h2>
           </Reveal>
-          <div className="relative mx-auto mt-12 grid max-w-3xl gap-x-10 gap-y-12 sm:grid-cols-2">
-            {copy.schedule.items?.map((e, i) => (
+          <div className="relative mx-auto mt-12 grid max-w-3xl gap-x-10 gap-y-12 sm:grid-flow-col sm:grid-cols-2" style={{ gridTemplateRows: `repeat(${Math.ceil((copy.schedule.items?.length ?? 0) / 2)}, auto)` }}>
+            {inTimeOrder(copy.schedule.items ?? []).map((e, i) => (
               <Reveal key={e.title} delay={(i % 2) * 150}>
                 <div>
                   <p className="rb-caps text-[0.8rem]">{e.time}</p>
                   <h3 className="rb-caps mt-2 text-[1.25rem] font-bold">{e.title}</h3>
-                  {e.text && <p className="rb-caps mx-auto mt-3 max-w-[18rem] text-[0.74rem]">{e.text}</p>}
+                  {e.text && <p className="rb-caps mx-auto mt-3 max-w-[20rem] text-[0.92rem]">{e.text}</p>}
                 </div>
               </Reveal>
             ))}
@@ -199,7 +212,7 @@ export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, 
           <div className="relative mx-auto mt-14 max-w-3xl">
             <Reveal variant="photo" delay={300} className="absolute -bottom-6 left-0 hidden -translate-x-[110%] md:block"><Champagne className="rb-draw h-28 w-auto" /></Reveal>
             {copy.schedule.note && (
-              <p className="rb-caps text-[0.8rem]">
+              <p className="rb-caps text-[0.92rem]">
                 {copy.schedule.note}
                 {copy.schedule.noteBold ? <> <strong>{copy.schedule.noteBold}</strong></> : null}
                 {copy.schedule.noteAfter ? ` ${copy.schedule.noteAfter}` : null}
@@ -222,7 +235,7 @@ export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, 
             <Reveal variant="left">
               <div className="space-y-6">
                 {copy.gift.paragraphs?.map((p) => (
-                  <p key={p} className="rb-caps max-w-[22rem] text-[0.8rem]">{p}</p>
+                  <p key={p} className="rb-caps max-w-[25rem] text-[0.95rem]">{p}</p>
                 ))}
               </div>
             </Reveal>
@@ -255,7 +268,7 @@ export function RibbonPage({ invitation, locale, monogram, token, onOpenAction, 
                 {faq.map((f) => (
                   <div key={f.q}>
                     <dt className="rb-caps text-[1.05rem] font-bold">{f.q}</dt>
-                    <dd className="rb-caps mt-2 max-w-[30rem] text-[0.8rem]">{f.a}</dd>
+                    <dd className="rb-caps mt-2 max-w-[32rem] text-[0.95rem]">{f.a}</dd>
                   </div>
                 ))}
               </dl>

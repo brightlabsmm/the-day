@@ -26,7 +26,7 @@ const Copy = z
     program: z.object({ title: z.string(), items: z.array(z.object({ time: z.string(), title: z.string() })) }),
     meta: z.object({ left: z.string(), right: z.string() }),
     gift: z.object({ title: z.string(), line: z.string(), paragraphs: z.array(z.string()), thanks: z.string() }),
-    contact: z.object({ lead: z.string(), people: z.array(z.object({ name: z.string(), phone: z.string(), email: z.string(), tone: z.enum(["blue", "pink"]) })) }),
+    contact: z.object({ lead: z.string(), people: z.array(z.object({ name: z.string(), phone: z.string(), email: z.string().optional(), tone: z.enum(["blue", "pink"]) })) }),
   })
   .partial();
 type Copy = z.infer<typeof Copy>;
@@ -450,8 +450,7 @@ function Contact({ ctx, copy, k, x0, y0, dx = 0, dy = 0 }: { ctx: Ctx; copy: Cop
                   {[
                     ["Phone", 87.5],
                     [c.person.phone, 112],
-                    ["Email", 164],
-                    [c.person.email, 190],
+                    ...(c.person.email ? [["Email", 164], [c.person.email, 190]] : []),
                   ].map(([t, y]) => (
                     <div key={`${t}`} className="sb-t absolute whitespace-nowrap" style={{ left: u(28.5 * k), top: u(Number(y) * k), fontSize: u(18.7 * k), lineHeight: u(25.7 * k) }}>
                       {t}

@@ -19,7 +19,7 @@ const Contact = z.array(z.object({ text: z.string(), href: z.string().startsWith
 const Tips = z.array(z.object({ title: text.optional(), text: text.optional() }));
 
 /** A typewriter-face paragraph, as in the reference. */
-const mono = "tpl-garden-mono text-[0.8rem] leading-[1.95] tracking-[0.02em] [&:lang(my)]:text-[0.9rem] [&:lang(my)]:leading-[2.1] [&:lang(my)]:tracking-normal";
+const mono = "tpl-garden-mono text-[0.86rem] md:text-[0.95rem] leading-[1.95] tracking-[0.02em] [&:lang(my)]:text-[0.9rem] [&:lang(my)]:leading-[2.1] [&:lang(my)]:tracking-normal";
 
 /**
  * Sepia garden: a quiet film-photo invitation. A full-screen sepia cover with script names and a
@@ -101,7 +101,7 @@ export function GardenPage({ invitation, locale, monogram, token, onOpenAction, 
             {ctaLabel}
           </a>
         </div>
-        <div className="tpl-garden-mono absolute inset-x-6 bottom-7 z-10 flex items-end justify-between gap-6 text-[0.6rem] leading-[1.7] tracking-[0.16em] uppercase sm:text-[0.72rem] [&:lang(my)]:text-[0.78rem] [&:lang(my)]:tracking-normal">
+        <div className="tpl-garden-mono absolute inset-x-6 bottom-7 z-10 flex items-end justify-between gap-6 text-[0.68rem] leading-[1.7] tracking-[0.14em] uppercase sm:text-[0.74rem] [&:lang(my)]:text-[0.78rem] [&:lang(my)]:tracking-normal">
           <p className="text-left">
             {dateText}
             {startTime ? `, ${startTime}` : ""}
@@ -258,7 +258,7 @@ export function GardenPage({ invitation, locale, monogram, token, onOpenAction, 
               <Reveal variant="right" delay={200} className={giftPhoto ? "" : "md:col-span-2 md:mx-auto md:max-w-xl"}>
               <div>
                 <h2 className="tpl-display text-[clamp(1.5rem,3.2vw,2rem)] leading-snug text-[color:var(--ink)] [&:lang(my)]:leading-[1.9]">{s("gardenGiftTitle", locale)}</h2>
-                <div className="mt-6 [&_.card-body]:text-[0.8rem] [&_.card-body]:leading-[1.95]">
+                <div className="mt-6 [&_.card-body]:text-[0.86rem] md:[&_.card-body]:text-[0.95rem] [&_.card-body]:leading-[1.95]">
                   <GiftSection invitation={invitation} locale={locale} plain bare intro={note || undefined} />
                 </div>
               </div>
