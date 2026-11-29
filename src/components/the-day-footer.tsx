@@ -33,7 +33,7 @@ export function TheDayFooter() {
           </Link>
           <span className="hidden h-5 w-px bg-[#c9a96a]/50 sm:block" aria-hidden />
           <nav className="text-[0.82rem] sm:text-[1.02rem]" style={serif} aria-label="The Day">
-            <Link href="/#templates" className="inline-block py-1 hover:text-[#2f2925] sm:py-2.5">
+            <Link href="/#designs" className="inline-block py-1 hover:text-[#2f2925] sm:py-2.5">
               Templates
             </Link>
             {dot}

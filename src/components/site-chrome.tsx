@@ -28,7 +28,7 @@ export function SiteHeader({ current }: { current: Page }) {
         <Link href="/pricing" aria-current={current === "pricing" ? "page" : undefined} className={link}>
           Pricing
         </Link>
-        <Link href={current === "home" ? "#how" : "/#how"} className={link}>
+        <Link href={current === "home" ? "#process" : "/#process"} className={link}>
           How it works
         </Link>
         <a
@@ -65,7 +65,7 @@ export function SiteFooter() {
           <Link href="/pricing" className="hover:text-[#1f1b18]">
             Pricing
           </Link>
-          <Link href="/#how" className="hover:text-[#1f1b18]">
+          <Link href="/#process" className="hover:text-[#1f1b18]">
             How it works
           </Link>
           <a
