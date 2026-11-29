@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Dancing_Script, Gaegu, Cutive, DM_Mono, Great_Vibes, Jost, Mea_Culpa, League_Gothic, Libre_Caslon_Text, Mr_Dafoe, Noto_Serif_Myanmar, Pacifico, Playfair_Display, Sacramento, Special_Elite, Yellowtail } from "next/font/google";
 import "./globals.css";
 import "./templates.css";
+import { SITE_URL } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -59,12 +60,14 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "THE DAY — Make Your Day Unforgettable",
-    template: "%s · THE DAY",
+    default: "The Day · Digital invitations for every celebration",
+    template: "%s · The Day",
   },
-  description: "Digital wedding invitations by Bright Labs.",
+  description: "Animated digital invitations for weddings, birthdays and every celebration, in Burmese, English and more, with RSVP, countdown, photos and guest wishes in one link.",
+  applicationName: "The Day",
+  openGraph: { siteName: "The Day", type: "website" },
 };
 
 export const viewport: Viewport = {

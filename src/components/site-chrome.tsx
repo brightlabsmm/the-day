@@ -2,6 +2,8 @@ import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 
 export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597006130300";
+/** Opens a Messenger chat with the Page straight away (the Messenger app on phones), instead of the Facebook Page. */
+export const MESSENGER_URL = "https://m.me/61597006130300";
 export const BRAND_URL = "https://the-day.brightlabsmm.com";
 
 type Page = "home" | "showcase" | "pricing";
@@ -30,7 +32,7 @@ export function SiteHeader({ current }: { current: Page }) {
           How it works
         </Link>
         <a
-          href={FACEBOOK_URL}
+          href={MESSENGER_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-full border border-[#2f2925]/25 px-4 py-2 font-medium text-[#2f2925] hover:border-[#2f2925]/60"

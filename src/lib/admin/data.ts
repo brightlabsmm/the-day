@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import { requireAdmin } from "./auth";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * The wedding for an admin page, read once per request: the layout's header and the page below it
@@ -22,7 +23,7 @@ export const getCampaign = cache(async (slug: string) => {
   return { supabase, campaign };
 });
 
-export const siteUrl = () => process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const siteUrl = () => SITE_URL;
 
 /** A date and time in the given zone, e.g. "13 Feb 2027, 11:30". */
 export const formatWhen = (iso: string, timeZone = "Asia/Yangon") =>

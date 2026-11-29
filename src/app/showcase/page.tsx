@@ -4,8 +4,9 @@ import { ShowcaseGallery, type ShowcaseDesign } from "@/components/showcase/gall
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 
 export const metadata: Metadata = {
-  title: "Page designs",
-  description: "Choose how your invitation looks. Interactive designs for weddings, birthdays and sacred gift sanctuaries in Burmese and English.",
+  title: "Invitation designs: try every one live",
+  description: "Try every digital invitation design live on any screen, for weddings, birthdays and every celebration, in Burmese, English and more.",
+  alternates: { canonical: "/showcase" },
 };
 
 const LOTUS_SANCTUARY_DESIGN: ShowcaseDesign = {
@@ -39,7 +40,7 @@ export default function ShowcasePage() {
           <p className="label-caps text-xs text-[#8a7766]">{designs.length} designs</p>
           <h1 className="font-display mt-3 text-[clamp(2rem,6vw,3.6rem)] leading-tight font-semibold">Choose your invitation</h1>
           <p className="mx-auto mt-4 max-w-xl text-[1.05rem] text-[#6e5f53] sm:text-lg">
-            {designs.length} interactive designs across wedding and birthday invitations and sacred gift sanctuaries, each in Burmese and English. Switch the screen size to see how each one adapts.
+            {designs.length} interactive designs for weddings, birthdays and every celebration, plus sacred gift sanctuaries, in Burmese, English and more. Switch the screen size to see how each one adapts.
           </p>
         </header>
 

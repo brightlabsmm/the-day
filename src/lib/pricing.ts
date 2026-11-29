@@ -32,7 +32,7 @@ export const LEVELS: Level[] = [
     intro: "What’s included",
     features: [
       "Your choice of 16 designs",
-      "In Burmese and English",
+      "In Burmese, English and more",
       "A countdown and your schedule",
       "Up to 8 of your photos",
       "Gift QR codes",

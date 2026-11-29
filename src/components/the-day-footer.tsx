@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CurrentYear } from "@/components/current-year";
-import { FACEBOOK_URL } from "@/components/site-chrome";
+import { MESSENGER_URL } from "@/components/site-chrome";
 
 const script = { fontFamily: 'var(--font-script), "Great Vibes", cursive' };
 const caps = { fontFamily: 'var(--font-jost), "Jost", system-ui, sans-serif' };
@@ -41,7 +41,7 @@ export function TheDayFooter() {
               Pricing
             </Link>
             {dot}
-            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-[#2f2925] sm:py-2.5">
+            <a href={MESSENGER_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1 hover:text-[#2f2925] sm:py-2.5">
               Messenger
             </a>
             <span className="sm:hidden">
