@@ -52,3 +52,8 @@ next-env.d.ts
 
 # marketing video: large, kept on disk and in Google Drive, not in git
 /docs/marketing/**/*.mp4
+
+# playwright
+/tests/visual/report/
+/tests/visual/results/
+/tests/visual/__screenshots__/
