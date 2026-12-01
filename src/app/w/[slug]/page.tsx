@@ -69,6 +69,15 @@ export async function generateMetadata({ params }: PageProps<"/w/[slug]">): Prom
   };
 }
 
+/**
+ * Showcase previews (?preview=1) sit in a phone or tablet frame, so they never show a desktop scrollbar.
+ * Without this, the scrollbar flashes at the edge of every preview while it loads, until the opening
+ * screen locks scrolling. Sent with the page itself, so it applies from the first paint.
+ */
+function PreviewScrollbar() {
+  return <style>{"html{scrollbar-width:none}html::-webkit-scrollbar{display:none}"}</style>;
+}
+
 export default function InvitationPage(props: PageProps<"/w/[slug]">) {
   return (
     <Suspense fallback={<InviteLoading />}>
@@ -115,6 +124,7 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
     };
     return (
       <>
+        {preview && <PreviewScrollbar />}
         {wedding.music_path && key !== "record" && (
           <MusicPlayer src={mediaUrl(wedding.music_path)} title={wedding.music_title} locale={locale} />
         )}
@@ -169,6 +179,7 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
 
   return (
     <>
+      {preview && <PreviewScrollbar />}
       <LanguageSwitch locale={locale} />
       {wedding.music_path && (
         <MusicPlayer src={mediaUrl(wedding.music_path)} title={wedding.music_title} locale={locale} />
