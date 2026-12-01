@@ -12,6 +12,9 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+// Only Cormorant, Noto Serif Myanmar and Jost are preloaded: every page uses them, and invitations open in
+// Burmese by default. Every other font is used by one or two designs, so it has `preload: false` and the
+// browser fetches it only on a page whose text uses it. Keep new template fonts that way.
 // Burmese glyphs only load on pages that actually render Burmese text.
 const notoMyanmar = Noto_Serif_Myanmar({
   variable: "--font-noto-myanmar",
@@ -27,31 +30,32 @@ const playfair = Playfair_Display({
   weight: ["400", "500", "700", "900"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
-const greatVibes = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weight: "400", display: "swap" });
+const greatVibes = Great_Vibes({ variable: "--font-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
 
-const pacifico = Pacifico({ variable: "--font-brush", subsets: ["latin"], weight: "400", display: "swap" });
+const pacifico = Pacifico({ variable: "--font-brush", subsets: ["latin"], weight: "400", display: "swap", preload: false });
 
-const dmMono = DM_Mono({ variable: "--font-mono-label", subsets: ["latin"], weight: ["400", "500"], display: "swap" });
+const dmMono = DM_Mono({ variable: "--font-mono-label", subsets: ["latin"], weight: ["400", "500"], display: "swap", preload: false });
 
 // Used only by the Blue Ribbon template: a brush script for names, a lighter script for headings, a sturdy serif for text.
-const mrDafoe = Mr_Dafoe({ variable: "--font-ribbon-names", subsets: ["latin"], weight: "400", display: "swap" });
-const yellowtail = Yellowtail({ variable: "--font-ribbon-script", subsets: ["latin"], weight: "400", display: "swap" });
-const caslon = Libre_Caslon_Text({ variable: "--font-ribbon-serif", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+const mrDafoe = Mr_Dafoe({ variable: "--font-ribbon-names", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const yellowtail = Yellowtail({ variable: "--font-ribbon-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const caslon = Libre_Caslon_Text({ variable: "--font-ribbon-serif", subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
 
 // Used only by the Pressed Scrapbook template: flowing handwriting and a typewriter for everything else.
-const rainbow = Sacramento({ variable: "--font-scrap-script", subsets: ["latin"], weight: "400", display: "swap" });
-const elite = Special_Elite({ variable: "--font-scrap-type", subsets: ["latin"], weight: "400", display: "swap" });
+const rainbow = Sacramento({ variable: "--font-scrap-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const elite = Special_Elite({ variable: "--font-scrap-type", subsets: ["latin"], weight: "400", display: "swap", preload: false });
 
 // Used only by the Love Letters template: tall, narrow capitals for the names and headings, and a clean typewriter.
-const leagueGothic = League_Gothic({ variable: "--font-letters-display", subsets: ["latin"], display: "swap" });
-const cutive = Cutive({ variable: "--font-letters-type", subsets: ["latin"], weight: "400", display: "swap" });
+const leagueGothic = League_Gothic({ variable: "--font-letters-display", subsets: ["latin"], display: "swap", preload: false });
+const cutive = Cutive({ variable: "--font-letters-type", subsets: ["latin"], weight: "400", display: "swap", preload: false });
 
 // Used only by the Watercolour Bloom birthday design, chosen to match its card: a brush script for the
 // name, a fine tall script for "1st Birthday", and a rounded handwriting for everything else.
-const dancing = Dancing_Script({ variable: "--font-bloom-name", subsets: ["latin"], weight: "600", display: "swap" });
-const meaCulpa = Mea_Culpa({ variable: "--font-bloom-script", subsets: ["latin"], weight: "400", display: "swap" });
-const gaegu = Gaegu({ variable: "--font-bloom-hand", subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+const dancing = Dancing_Script({ variable: "--font-bloom-name", subsets: ["latin"], weight: "600", display: "swap", preload: false });
+const meaCulpa = Mea_Culpa({ variable: "--font-bloom-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
+const gaegu = Gaegu({ variable: "--font-bloom-hand", subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
 
 const jost = Jost({
   variable: "--font-jost",
