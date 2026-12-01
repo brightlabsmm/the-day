@@ -62,10 +62,10 @@ function Preview({ design, device, lang }: { design: ShowcaseDesign; device: Dev
     : `/w/showcase-${design.key}?lang=${lang}&preview=1`;
   const frameKey = `${design.key}-${device}-${lang}-${nonce}`;
 
-  // On the phone screen, a picture of the design's opening screen (pnpm showcase:posters) shows at once,
-  // and the live preview fades in over it once loaded and settled, so visitors never see a loading screen.
-  // Without a picture (tablet, desktop, or a new design not yet photographed) the preview shows as before.
-  const poster = device === "phone" ? `/showcase/posters/${design.key}-${lang}.webp` : null;
+  // On the phone and tablet screens, a picture of the design's opening screen (pnpm showcase:posters)
+  // shows at once, and the live preview fades in over it once loaded and settled, so visitors never see a
+  // loading screen. Without a picture (desktop, or a design not yet photographed) it loads as before.
+  const poster = device === "desktop" ? null : `/showcase/posters/${device}/${design.key}-${lang}.webp`;
   const [brokenPoster, setBrokenPoster] = useState<string | null>(null);
   const usePoster = poster !== null && brokenPoster !== poster;
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
