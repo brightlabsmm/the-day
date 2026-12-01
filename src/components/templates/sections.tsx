@@ -9,6 +9,7 @@ import type { TemplateView } from "./view";
 import type { Invitation } from "@/lib/invitation";
 import { isHidden } from "@/lib/theme";
 import { hasDress, hasFaq, hasSeat, hasStory, hasTips } from "./extras";
+import { FACEBOOK_URL } from "@/lib/site";
 
 export function TplGallery({
   photos,
@@ -43,6 +44,14 @@ export function TplFooter({ v, locale }: { v: TemplateView; locale: Locale }) {
         {v.names.one} &amp; {v.names.two}
         {v.year ? ` • ${v.year}` : ""}
       </p>
+
+      <div className="mx-auto mt-10 max-w-xs border-t border-[color:var(--ink-soft)]/25 pt-8">
+        <p className="text-[0.92rem] text-[color:var(--ink-soft)] italic">{s("siteFooterPromo", locale)}</p>
+        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="tpl-btn mt-5">
+          {s("siteFooterCta", locale)}
+          <span className="sr-only"> {s("opensNewTab", locale)}</span>
+        </a>
+      </div>
     </footer>
   );
 }

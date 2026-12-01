@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
+import { FACEBOOK_URL } from "@/lib/site";
 
-export const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597006130300";
+export { FACEBOOK_URL };
 
 type Page = "home" | "showcase" | "pricing";
 

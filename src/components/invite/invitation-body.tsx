@@ -8,6 +8,7 @@ import { GallerySection } from "./gallery-section";
 import { GiftSection } from "./gift-section";
 import { ClosingQuote } from "./closing-quote";
 import { WishesSection } from "./wishes-section";
+import { SiteFooterPromo } from "./site-footer-promo";
 import { formatLongDate, formatTimeRange } from "@/lib/i18n/datetime";
 
 /** Everything under the sleeve, in reading order. Sections are added milestone by milestone. */
@@ -43,6 +44,7 @@ export function InvitationBody({
       <GiftSection invitation={invitation} locale={locale} />
       <WishesSection invitation={invitation} locale={locale} token={token} />
       <ClosingQuote invitation={invitation} locale={locale} />
+      <SiteFooterPromo locale={locale} />
     </main>
   );
 }

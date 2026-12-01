@@ -84,6 +84,11 @@ const STRINGS = {
   scratchTouch: { my: "ထိ၍ ဖွင့်ပါ", en: "touch & reveal" },
   scrollDown: { my: "အောက်သို့", en: "Scroll" },
   closingThanks: { my: "သင်တို့နှင့်အတူ ပျော်ရွှင်ရန် မျှော်လင့်နေပါသည်", en: "We can't wait to celebrate with you!" },
+  siteFooterPromo: {
+    my: "ဒီလို ဖိတ်စာလှလှလေး ကြိုက်နှစ်သက်ပါသလား? သင့်အတွက်လည်း ပြုလုပ်ပေးနိုင်ပါတယ်။",
+    en: "Loved this invitation? We’d be glad to make one for your day too.",
+  },
+  siteFooterCta: { my: "Facebook မှာ စာပို့လိုက်ပါ", en: "Message us on Facebook" },
   untilTheWedding: { my: "မင်္ဂလာနေ့အထိ", en: "Until the wedding" },
   theatreEnter: { my: "ဇာတ်ရုံသို့ ဝင်ရောက်ရန်", en: "Enter the theatre" },
   theatreTogether: { my: "မိသားစုများနှင့်အတူ", en: "Together with their families" },
