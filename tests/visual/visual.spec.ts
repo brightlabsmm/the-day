@@ -106,6 +106,9 @@ for (const path of PAGES) {
     await page.goto(path, { waitUntil: "load" });
     await settle(page);
     const name = path === "/" ? "home" : path.slice(1);
-    await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask: masks(page) });
+    // Showcase previews are live pages, paused while off screen: mask each whole rounded preview frame,
+    // so the comparison covers everything around them whether or not a preview is rendering.
+    const previews = path === "/showcase" ? [page.locator("main ul > li > div.w-full")] : [];
+    await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask: [...masks(page), ...previews] });
   });
 }

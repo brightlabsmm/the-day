@@ -28,6 +28,21 @@ function Preview({ design, device, lang }: { design: ShowcaseDesign; device: Dev
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
 
+  // Pause a preview while it is more than half a screen away. Each preview is a whole live invitation in a
+  // same-origin iframe, sharing this page's main thread, and the browser keeps running it at full frame
+  // rate even off screen, so two dozen of them made scrolling stutter. `content-visibility: hidden` stops
+  // its rendering and animation frames without unloading it or changing its size; it carries on where it
+  // was when it comes back. Nothing visible changes: it is only ever hidden while off screen.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => (el.style.contentVisibility = e.isIntersecting ? "" : "hidden"), {
+      rootMargin: "50% 0px",
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Scale the full-size page to whatever width the card actually has.
   useEffect(() => {
     const el = box.current;
