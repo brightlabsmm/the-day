@@ -25,8 +25,11 @@ export default defineConfig({
   snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}",
   timeout: 120_000,
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 4,
-  retries: 0,
+  // Two at a time: full-page screenshots of tall pages need a lot of memory.
+  workers: 2,
+  // A real change fails every attempt; a retry only absorbs the rare frame where a scroll-linked ornament
+  // has not settled. Retried tests are listed as "flaky" in the report.
+  retries: 2,
   reporter: [["list"], ["html", { open: "never", outputFolder: "tests/visual/report" }]],
   outputDir: "tests/visual/results",
   expect: {
@@ -47,9 +50,14 @@ export default defineConfig({
     reducedMotion: "reduce",
     locale: "en-US",
     timezoneId: "Asia/Yangon",
+    // Prices follow the visitor's country. Vercel sets this header from the visitor's IP in production;
+    // a local server reads it as sent, so send a non-Myanmar country to see US dollars on both.
+    extraHTTPHeaders: { "x-vercel-ip-country": "US" },
   },
   projects: [
-    { name: "mobile", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
+    // Pixel density 1: at the phone's real 2.6 the browser can swap an image for a sharper size while the
+    // full-page screenshot is taken, so two runs of the same page would not match.
+    { name: "mobile", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
 });

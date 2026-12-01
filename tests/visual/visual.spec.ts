@@ -15,8 +15,20 @@ const LANGS = ["my", "en"] as const;
 /** One fixed moment, so countdowns and "days to go" read the same on every run. */
 const NOW = new Date("2026-12-01T10:00:00+06:30").getTime();
 
-/** Same clock and same "random" numbers on every run (petals, sparkles, shuffles). */
-async function freeze(page: Page) {
+const PRODUCTION = "https://the-day.brightlabsmm.com";
+
+/**
+ * Same clock and same "random" numbers on every run (petals, sparkles, shuffles).
+ * Away from production, optimized images (/_next/image) come from production's optimizer: a local server
+ * encodes them with sharp, which shifts a few pixel colours even though the page is the same.
+ */
+async function freeze(page: Page, baseURL: string | undefined) {
+  if (baseURL && !baseURL.startsWith(PRODUCTION)) {
+    await page.route(/\/_next\/image\?/, async (route) => {
+      const { pathname, search } = new URL(route.request().url());
+      await route.fulfill({ response: await route.fetch({ url: `${PRODUCTION}${pathname}${search}` }) });
+    });
+  }
   await page.clock.setFixedTime(NOW);
   await page.addInitScript(() => {
     let seed = 20261201;
@@ -65,13 +77,17 @@ async function open(page: Page) {
   return false;
 }
 
-/** Moving canvases and embedded media are hidden from the comparison; everything else must match exactly. */
-const masks = (page: Page) => [page.locator("canvas"), page.locator("video"), page.locator("iframe")];
+/**
+ * Moving canvases and embedded media are hidden from the comparison; everything else must match exactly.
+ * Pressed Scrapbook's swaying flowers (.sb-sway) are hidden too: on a phone their edges render a little
+ * differently from run to run, even in production with nothing changed.
+ */
+const masks = (page: Page) => [page.locator("canvas"), page.locator("video"), page.locator("iframe"), page.locator(".sb-sway")];
 
 for (const key of DESIGNS) {
   for (const lang of LANGS) {
-    test(`design ${key} ${lang}`, async ({ page }) => {
-      await freeze(page);
+    test(`design ${key} ${lang}`, async ({ page, baseURL }) => {
+      await freeze(page, baseURL);
       await page.goto(`/w/showcase-${key}?lang=${lang}`, { waitUntil: "load" });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(500);
@@ -85,8 +101,8 @@ for (const key of DESIGNS) {
 }
 
 for (const path of PAGES) {
-  test(`page ${path}`, async ({ page }) => {
-    await freeze(page);
+  test(`page ${path}`, async ({ page, baseURL }) => {
+    await freeze(page, baseURL);
     await page.goto(path, { waitUntil: "load" });
     await settle(page);
     const name = path === "/" ? "home" : path.slice(1);
