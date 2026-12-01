@@ -22,6 +22,9 @@ const DEVICES = {
 } as const;
 type DeviceKey = keyof typeof DEVICES;
 
+/** How long after a preview has loaded before it replaces its picture: its opening has settled by then. */
+const REVEAL_AFTER_MS = 1800;
+
 function Preview({ design, device, lang }: { design: ShowcaseDesign; device: DeviceKey; lang: "en" | "my" }) {
   const [nonce, setNonce] = useState(0);
   const d = DEVICES[device];
@@ -57,19 +60,59 @@ function Preview({ design, device, lang }: { design: ShowcaseDesign; device: Dev
   const previewSrc = design.previewUrl
     ? `${design.previewUrl}?lang=${lang}&preview=1`
     : `/w/showcase-${design.key}?lang=${lang}&preview=1`;
+  const frameKey = `${design.key}-${device}-${lang}-${nonce}`;
+
+  // On the phone screen, a picture of the design's opening screen (pnpm showcase:posters) shows at once,
+  // and the live preview fades in over it once loaded and settled, so visitors never see a loading screen.
+  // Without a picture (tablet, desktop, or a new design not yet photographed) the preview shows as before.
+  const poster = device === "phone" ? `/showcase/posters/${design.key}-${lang}.webp` : null;
+  const [brokenPoster, setBrokenPoster] = useState<string | null>(null);
+  const usePoster = poster !== null && brokenPoster !== poster;
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [shownKey, setShownKey] = useState<string | null>(null);
+  const [tappedKey, setTappedKey] = useState<string | null>(null);
+  const shown = !usePoster || shownKey === frameKey;
+
+  // Reveal the live preview once its own opening has had time to settle (so it matches the picture),
+  // or straight away if the visitor has tapped the picture.
+  useEffect(() => {
+    if (!usePoster || loadedKey !== frameKey || shownKey === frameKey) return;
+    const t = setTimeout(() => setShownKey(frameKey), tappedKey === frameKey ? 0 : REVEAL_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [usePoster, loadedKey, shownKey, tappedKey, frameKey]);
 
   return (
     <div className="relative">
     <div className={`bg-[#2a2420] shadow-[0_28px_50px_-24px_rgba(42,36,32,.6)] ${d.radius} ${d.border} border-[#2a2420]`}>
       <div ref={box} className={`relative w-full overflow-hidden bg-white ${device === "phone" ? "rounded-[1.6rem]" : "rounded-md"}`} style={{ height: scale ? d.h * scale : undefined, aspectRatio: scale ? undefined : `${d.w} / ${d.h}` }}>
+        {usePoster && (
+          // eslint-disable-next-line @next/next/no-img-element -- a pre-sized static picture, shown at once
+          <img
+            src={poster}
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+            onError={() => setBrokenPoster(poster)}
+            onPointerDown={() => setTappedKey(frameKey)}
+            className="absolute inset-0 size-full object-cover"
+          />
+        )}
         {scale > 0 && (
           <iframe
-            key={`${design.key}-${device}-${lang}-${nonce}`}
+            key={frameKey}
             title={`${design.name} design preview, ${DEVICES[device].label.toLowerCase()}`}
             src={previewSrc}
             loading="lazy"
-            className="absolute top-0 left-0 origin-top-left border-0"
-            style={{ width: d.w, height: d.h, transform: `scale(${scale})` }}
+            onLoad={() => setLoadedKey(frameKey)}
+            className="absolute top-0 left-0 origin-top-left border-0 transition-opacity duration-500"
+            style={{
+              width: d.w,
+              height: d.h,
+              transform: `scale(${scale})`,
+              opacity: shown ? 1 : 0,
+              pointerEvents: shown ? undefined : "none",
+            }}
           />
         )}
       </div>
