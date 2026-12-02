@@ -12,11 +12,13 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, us
 import type { Locale } from "@/lib/i18n/numerals";
 import { s } from "@/lib/i18n/strings";
 import { GATE_OPENED_EVENT } from "@/components/invite/music-player";
+import { KanoteCard, MoatOoCartoucheSvg, RoyalCrestSvg } from "./shwezawa-ornaments";
+import { dispatchShweZawaBurst } from "./shwezawa-effects";
 
 type Props = {
   kind:
     | "envelope" | "scratch" | "theatre" | "shutters" | "silk" | "midnight" | "lantern" | "polaroid" | "botanical" | "artdeco" | "sunrise" | "spotlight"
-    | "garden" | "ribbon" | "renewal" | "scrapbook" | "letters";
+    | "garden" | "ribbon" | "renewal" | "scrapbook" | "letters" | "shwezawa";
   slug: string;
   token: string | null;
   locale: Locale;
@@ -99,7 +101,7 @@ export function Gate({ kind, slug, token, locale, monogram, coverSrc, guestLabel
           lang={locale}
           className="fixed inset-0 z-50 overflow-hidden"
           animate={{ opacity: phase === "opening" ? 0 : 1 }}
-          transition={{ duration: 0.7, delay: phase === "opening" ? (kind === "envelope" ? 1.1 : kind === "theatre" ? 1.5 : kind === "shutters" ? 1.9 : kind === "silk" ? 1.2 : kind === "midnight" ? 1.4 : kind === "lantern" ? 1.5 : kind === "polaroid" ? 1.1 : kind === "botanical" ? 1.3 : kind === "artdeco" ? 1.2 : kind === "sunrise" ? 1.6 : kind === "spotlight" ? 1.5 : kind === "garden" ? 1.4 : kind === "ribbon" ? 1.2 : kind === "renewal" ? 1.4 : kind === "scrapbook" ? 1.6 : kind === "letters" ? 1.4 : 0.9) : 0, ease: "easeOut" }}
+          transition={{ duration: 0.7, delay: phase === "opening" ? (kind === "envelope" ? 1.1 : kind === "theatre" ? 1.5 : kind === "shutters" ? 1.9 : kind === "silk" ? 1.2 : kind === "midnight" ? 1.4 : kind === "lantern" ? 1.5 : kind === "polaroid" ? 1.1 : kind === "botanical" ? 1.3 : kind === "artdeco" ? 1.2 : kind === "sunrise" ? 1.6 : kind === "spotlight" ? 1.5 : kind === "garden" ? 1.4 : kind === "ribbon" ? 1.2 : kind === "renewal" ? 1.4 : kind === "scrapbook" ? 1.6 : kind === "letters" ? 1.4 : kind === "shwezawa" ? 1.15 : 0.9) : 0, ease: "easeOut" }}
           onAnimationComplete={() => {
             if (phase === "opening") finish();
           }}
@@ -150,6 +152,8 @@ export function Gate({ kind, slug, token, locale, monogram, coverSrc, guestLabel
               dateLabel={dateLabel}
               place={place}
             />
+          ) : kind === "shwezawa" ? (
+            <ShweZawaFace opening={phase === "opening"} onOpen={begin} locale={locale} names={names} dateLabel={dateLabel} place={place} />
           ) : kind === "envelope" ? (
             <EnvelopeFace opening={phase === "opening"} onOpen={begin} locale={locale} monogram={monogram} guestLabel={guestLabel} />
           ) : (
@@ -1425,6 +1429,86 @@ function LettersFace({ opening, onOpen, locale, names, dateLabel }: Omit<FacePro
           {s("tapLetters", locale)}
         </span>
       </button>
+    </div>
+  );
+}
+
+/* ── Shwe-Zawa Lacquer ──────────────────────────────────────── */
+
+function ShweZawaFace({ opening, onOpen, locale, names, dateLabel, place }: FaceProps) {
+  const handleOpen = () => {
+    dispatchShweZawaBurst(undefined, undefined, 42);
+    onOpen();
+  };
+
+  return (
+    <div
+      className="sz-cover flex h-full w-full items-center justify-center p-2.5"
+      style={{
+        transform: opening ? "translateY(-102%)" : "translateY(0)",
+        opacity: opening ? 0 : 1,
+        transition: "transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.05s ease",
+      }}
+    >
+      <KanoteCard
+        theme="crimson"
+        cornerSize="large"
+        edgeFlourish
+        className="sz-cover-frame flex h-full max-h-[860px] w-full max-w-[780px] flex-col items-center justify-center overflow-x-hidden overflow-y-auto rounded-[22px] px-5 py-10 sm:px-12 sm:py-12"
+      >
+        <div className="relative z-10 mx-auto my-auto flex w-full max-w-md flex-col items-center justify-center py-5 text-center">
+          <RoyalCrestSvg className="sz-arch-glow mb-1.5 w-52 sm:w-64" />
+
+          <p className="sz-font-royal text-xs font-semibold tracking-wider text-[#FFF7CC] sm:text-sm md:text-base">
+            {s("shweZawaAuspicious", locale)}
+          </p>
+          <p className="mt-0.5 mb-4 text-[11px] tracking-widest text-[#EBC15A] sm:text-xs">
+            {s("shweZawaSubtitle", locale)}
+          </p>
+
+          <div className="sz-cover-cartouche">
+            <MoatOoCartoucheSvg />
+            <div className="relative z-10 space-y-1.5">
+              <p className="sz-font-royal sz-gold-foil text-2xl leading-snug font-bold sm:text-[1.95rem]">
+                {names?.one}
+              </p>
+              <div className="flex items-center justify-center gap-2.5 py-2.5">
+                <span className="h-[1px] w-10 bg-gradient-to-r from-transparent via-[#EBC15A] to-[#FFF7CC]" />
+                <span className="sz-font-royal inline-flex items-center justify-center rounded-full border border-[#EBC15A]/90 bg-[#2A050B] px-3.5 py-0.5 text-xs text-[#FFF7CC] shadow-md sm:text-sm">
+                  {s("and", locale)}
+                </span>
+                <span className="h-[1px] w-10 bg-gradient-to-l from-transparent via-[#EBC15A] to-[#FFF7CC]" />
+              </div>
+              <p className="sz-font-royal sz-gold-foil text-2xl leading-snug font-bold sm:text-[1.95rem]">
+                {names?.two}
+              </p>
+            </div>
+          </div>
+
+          {dateLabel && (
+            <p className="sz-font-royal mb-1.5 px-2 text-xs leading-relaxed text-[#FDF7EB] sm:text-sm">
+              {dateLabel}
+            </p>
+          )}
+          {place && (
+            <p className="mb-5 px-2 text-[11px] text-[#EBC15A] sm:text-xs">
+              {place}
+            </p>
+          )}
+
+          <button
+            type="button"
+            onClick={handleOpen}
+            disabled={opening}
+            className="sz-btn-gold sz-font-royal inline-flex cursor-pointer items-center gap-2.5 rounded-full px-8 py-3.5 text-sm font-bold tracking-wide sm:px-10 sm:text-base"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5C13.8 6 14.4 9.5 12 13.5C9.6 9.5 10.2 6 12 2.5ZM12 14C15.5 11.4 18 8.6 18.8 5.8C16.4 7.4 14.2 9.6 12 14ZM12 14C8.5 11.4 6 8.6 5.2 5.8C7.6 7.4 9.8 9.6 12 14ZM4 16C7 18.2 17 18.2 20 16C17 20.4 7 20.4 4 16Z" />
+            </svg>
+            <span>{s("tapShweZawa", locale)}</span>
+          </button>
+        </div>
+      </KanoteCard>
     </div>
   );
 }

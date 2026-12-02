@@ -36,6 +36,7 @@ import { RenewalPage } from "@/components/templates/renewal-page";
 import { ScrapbookPage } from "@/components/templates/scrapbook-page";
 import { LettersPage } from "@/components/templates/letters-page";
 import { BloomPage } from "@/components/templates/bloom-page";
+import { ShweZawaPage } from "@/components/templates/shwezawa-page";
 import { TheDayFooter } from "@/components/the-day-footer";
 import { SilkPage } from "@/components/templates/silk-page";
 import { TheatrePage } from "@/components/templates/theatre-page";
@@ -169,6 +170,8 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
           <ScrapbookPage {...props} />
         ) : key === "letters" ? (
           <LettersPage {...props} />
+        ) : key === "shwezawa" ? (
+          <ShweZawaPage {...props} />
         ) : (
           <ScratchPage {...props} />
         )}

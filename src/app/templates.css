@@ -2086,3 +2086,181 @@ html:has(.tpl) {
 /* Like the printed card, nothing sits over the roses at first: the menu bar slides in once the guest scrolls (or tabs to it). */
 .tpl-bloom .tpl-nav { transition: opacity 0.35s ease, translate 0.35s ease; }
 .tpl-bloom .tpl-nav[data-solid="false"]:not(:focus-within) { opacity: 0; translate: 0 -100%; }
+
+/* ── Shwe-Zawa Lacquer & 24K Gold Foil ──────────────────────── */
+.tpl-shwezawa {
+  --ivory: #220307;
+  --paper: #2a050b;
+  --paper-deep: #3e0913;
+  --navy: #fff7cc;
+  --ink: #fdf7eb;
+  --ink-soft: #ebc15a;
+  --gold: #d4a017;
+  --gold-soft: #7e5108;
+  --gold-deep: #fff0a6;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-noto-myanmar), var(--font-cinzel), serif;
+  background-color: #220307;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(104, 14, 27, 0.72) 0%, rgba(58, 6, 13, 0.94) 48%, rgba(24, 2, 5, 1) 100%);
+  color: var(--ink);
+  font-family: var(--font-padauk), var(--font-noto-myanmar), sans-serif;
+}
+.tpl-shwezawa .sz-font-royal,
+.sz-cover .sz-font-royal {
+  font-family: var(--font-noto-myanmar), var(--font-cinzel), serif;
+  line-height: 1.9;
+}
+.tpl-shwezawa .foil { background: none; -webkit-text-fill-color: currentColor; color: var(--navy); }
+.tpl-shwezawa .tpl-card {
+  background: linear-gradient(165deg, rgba(84, 10, 20, 0.9) 0%, rgba(34, 3, 7, 0.95) 100%);
+  border: 1.5px solid #d4a017;
+  border-radius: 1.25rem;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(242, 201, 76, 0.28);
+}
+.tpl-shwezawa .tpl-pill,
+.tpl-shwezawa .tpl-btn {
+  background: linear-gradient(135deg, #a67312 0%, #d4a017 24%, #fff0a6 50%, #f2c94c 76%, #a67312 100%);
+  color: #220307;
+  border: 1px solid #fff0a6;
+  font-weight: 700;
+}
+.tpl-shwezawa .tpl-pill:hover,
+.tpl-shwezawa .tpl-pill:focus-visible,
+.tpl-shwezawa .tpl-btn:hover,
+.tpl-shwezawa .tpl-btn:focus-visible {
+  box-shadow: 0 10px 26px rgba(242, 201, 76, 0.5);
+}
+
+/* Shwe-Zawa Cover & Cards (shared by Gate & Page) */
+.sz-cover {
+  background: radial-gradient(circle at 50% 40%, #520a15 0%, #2b040a 65%, #160104 100%);
+}
+.sz-cover-cartouche {
+  position: relative;
+  width: 100%;
+  max-width: 344px;
+  padding: 50px 26px 42px;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 640px) {
+  .sz-cover-cartouche {
+    max-width: 404px;
+    padding: 60px 38px 50px;
+  }
+}
+.sz-card-crimson {
+  position: relative;
+  background: linear-gradient(165deg, #540a14 0%, #3a060d 52%, #220307 100%);
+  border: 2px solid #d4a017;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 6px #220307,
+    inset 0 0 0 8px rgba(242, 201, 76, 0.55),
+    inset 0 0 44px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+  color: #fdf7eb;
+}
+.sz-card-ivory {
+  position: relative;
+  background: radial-gradient(ellipse at top, #fffdf5 0%, #fdf7e7 48%, #f6ebd0 100%);
+  color: #2b120c;
+  --navy: #3a060d;
+  --ink: #2b120c;
+  --ink-soft: #6b4410;
+  --gold: #b8860b;
+  --gold-deep: #8b5a00;
+  border: 2px solid #b8860b;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 6px #fdf7e7,
+    inset 0 0 0 8px rgba(184, 134, 11, 0.55),
+    inset 0 0 38px rgba(139, 90, 0, 0.14);
+  overflow: hidden;
+}
+.sz-corner { position: absolute; pointer-events: none; z-index: 6; line-height: 0; }
+.sz-corner-lg { width: clamp(95px, 26vw, 150px); height: clamp(95px, 26vw, 150px); }
+.sz-corner-md { width: clamp(72px, 19vw, 110px); height: clamp(72px, 19vw, 110px); }
+.sz-corner svg { width: 100%; height: 100%; display: block; }
+.sz-kc-tl { top: 6px; left: 6px; }
+.sz-kc-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.sz-kc-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.sz-kc-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+.sz-edge-top { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: clamp(72px, 20vw, 112px); pointer-events: none; z-index: 5; line-height: 0; }
+.sz-edge-bottom { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%) scaleY(-1); width: clamp(72px, 20vw, 112px); pointer-events: none; z-index: 5; line-height: 0; }
+.sz-edge-top svg, .sz-edge-bottom svg { width: 100%; height: auto; display: block; }
+.sz-edge-left { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 5; line-height: 0; }
+.sz-edge-right { position: absolute; right: 6px; top: 50%; transform: translateY(-50%) scaleX(-1); pointer-events: none; z-index: 5; line-height: 0; }
+
+.sz-gold-foil {
+  background: linear-gradient(135deg, #b8860b 0%, #f2c94c 26%, #fff0a6 50%, #d4a017 75%, #f2c94c 90%, #a67312 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+}
+.sz-btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #a67312 0%, #d4a017 24%, #fff0a6 50%, #f2c94c 76%, #a67312 100%);
+  background-size: 220% auto;
+  color: #220307;
+  border: 1.5px solid #fff0a6;
+  box-shadow: 0 8px 26px rgba(212, 160, 23, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-position 0.45s ease;
+}
+.sz-btn-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(242, 201, 76, 0.62), inset 0 1px 3px rgba(255, 255, 255, 0.95);
+}
+@keyframes szArchPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(242, 201, 76, 0.35)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 240, 166, 0.72)); }
+}
+.sz-arch-glow { animation: szArchPulse 3.6s ease-in-out infinite; }
+@keyframes szWaterRipple {
+  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+.sz-ripple-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  border: 2.5px solid #fff0a6;
+  box-shadow: 0 0 26px rgba(242, 201, 76, 0.85), inset 0 0 18px rgba(255, 240, 166, 0.5);
+  pointer-events: none;
+  animation: szWaterRipple 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes szPetalBurst {
+  0% { transform: translate(0, 0) scale(0.45) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); opacity: 0; }
+}
+.sz-blessing-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  animation: szPetalBurst 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes szSaungEq {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+.sz-audio-playing .sz-bar-1 { animation: szSaungEq 0.85s infinite ease-in-out; }
+.sz-audio-playing .sz-bar-2 { animation: szSaungEq 0.85s 0.2s infinite ease-in-out; }
+.sz-audio-playing .sz-bar-3 { animation: szSaungEq 0.85s 0.4s infinite ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  .sz-arch-glow, .sz-ripple-ring, .sz-blessing-petal, .sz-audio-playing span { animation: none; }
+}

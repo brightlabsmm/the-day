@@ -39,6 +39,7 @@ const PALETTES: Record<string, Palette> = {
   letters: { sky: ["#9fb3cf","#d9cfbd"], sun: "#fff6e4", hills: ["#d8c79f","#b9a26f","#8a7a4f"], bloom: ["#b23a1e","#e7dbc6","#f2d37b"], suit: "#ece4d6", gown: "#e9dcc6" },
   spotlight: { sky: ["#1b1d12", "#3b3f26"], sun: "#e8d9a8", hills: ["#2c3020", "#4a5030", "#6b7144"], bloom: ["#e8d9a8", "#c9b36a", "#f3ecd2"], suit: "#14150e", gown: "#f4efdd" },
   bloom: { sky: ["#fdf1ec", "#f6dcd3"], sun: "#fff8f4", hills: ["#e9c3b6", "#d99f8f", "#b9806c"], bloom: ["#f4c9c0", "#fbe3dc", "#d9ad35"], suit: "#7a4a2e", gown: "#fffaf7" },
+  shwezawa: { sky: ["#3a060d", "#220307"], sun: "#fff0a6", hills: ["#540a14", "#3e0913", "#220307"], bloom: ["#fff7cc", "#ebc15a", "#d4a017"], suit: "#220307", gown: "#fdf7eb" },
   scratch: { sky: ["#fde3e7", "#f6b8c6"], sun: "#fff6f2", hills: ["#e7a3b4", "#c97d94", "#9e5a75"], bloom: ["#ffd9df", "#f7a3b7", "#fff2f4"], suit: "#4a2b3a", gown: "#fff7f6" },
 };
 
@@ -128,6 +129,7 @@ const DEMOS = [
   { key: "renewal", one: ["Alaia", "အလိုင်ယာ"], two: ["Jeremy", "ဂျယ်ရမီ"], mono: "A&J", tag: ["Celebrate 50 years together on February 20, 2030", "၂၀၃၀ ပြည့်နှစ် ဖေဖော်ဝါရီ ၂၀ ရက်တွင် ၅၀ နှစ်ပြည့်ကို အတူကျင်းပကြပါစို့"] },
   { key: "scrapbook", one: ["Arman Buhay", "အာမန်"], two: ["Lovely Tan", "လာဗ်လီ"], mono: "A&L", tag: ["Our love for gardens (and each other!) grows", "ကျွန်ုပ်တို့၏ ချစ်ခြင်း ကြီးထွားနေသည်"] },
   { key: "letters", one: ["Riley", "Riley"], two: ["Lin", "Lin"], mono: "R&L", tag: ["Forever starts here", "Forever starts here"] },
+  { key: "shwezawa", one: ["Min Khant", "မင်းခန့်"], two: ["Shwe Yi", "ရွှေရည်"], mono: "M&S", tag: ["A golden day, blessed by both families", "မိသားစုနှစ်ဖက်၏ ရွှေရောင်မင်္ဂလာနေ့"] },
   { key: "bloom", one: ["Sacha", "ဆာချာ"], two: ["", ""], mono: "S", tag: ["Our little one turns one", "ကျွန်ုပ်တို့ သမီးလေး တစ်နှစ်ပြည့်ပြီ"] },
   { key: "scratch", one: ["Kaung Myat", "ကောင်းမြတ်"], two: ["Phoo Pwint", "ဖူးပွင့်"], mono: "K&P", tag: ["Love, one scratch at a time", "ချစ်ခြင်းမေတ္တာ"] },
 ] as const;

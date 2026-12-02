@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Dancing_Script, Gaegu, Cutive, DM_Mono, Great_Vibes, Jost, Mea_Culpa, League_Gothic, Libre_Caslon_Text, Mr_Dafoe, Noto_Serif_Myanmar, Pacifico, Playfair_Display, Sacramento, Special_Elite, Yellowtail } from "next/font/google";
+import { Cinzel, Cormorant_Garamond, Dancing_Script, Gaegu, Cutive, DM_Mono, Great_Vibes, Jost, Mea_Culpa, League_Gothic, Libre_Caslon_Text, Mr_Dafoe, Noto_Serif_Myanmar, Pacifico, Padauk, Playfair_Display, Sacramento, Special_Elite, Yellowtail } from "next/font/google";
 import "./globals.css";
 import "./templates.css";
 import { SITE_URL } from "@/lib/site";
@@ -57,6 +57,10 @@ const dancing = Dancing_Script({ variable: "--font-bloom-name", subsets: ["latin
 const meaCulpa = Mea_Culpa({ variable: "--font-bloom-script", subsets: ["latin"], weight: "400", display: "swap", preload: false });
 const gaegu = Gaegu({ variable: "--font-bloom-hand", subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
 
+// Used only by the Shwe-Zawa template: Padauk for Myanmar body copy and Cinzel for English accents.
+const padauk = Padauk({ variable: "--font-padauk", subsets: ["myanmar"], weight: ["400", "700"], display: "swap", preload: false });
+const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: ["400", "600", "700"], display: "swap", preload: false });
+
 const jost = Jost({
   variable: "--font-jost",
   subsets: ["latin"],
@@ -86,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="my"
       // Browser extensions add attributes to <html> and <body> before React loads; ignore those differences.
       suppressHydrationWarning
-      className={`${cormorant.variable} ${notoMyanmar.variable} ${jost.variable} ${playfair.variable} ${greatVibes.variable} ${pacifico.variable} ${dmMono.variable} ${mrDafoe.variable} ${yellowtail.variable} ${caslon.variable} ${rainbow.variable} ${elite.variable} ${leagueGothic.variable} ${cutive.variable} ${dancing.variable} ${meaCulpa.variable} ${gaegu.variable} h-full`}
+      className={`${cormorant.variable} ${notoMyanmar.variable} ${jost.variable} ${playfair.variable} ${greatVibes.variable} ${pacifico.variable} ${dmMono.variable} ${mrDafoe.variable} ${yellowtail.variable} ${caslon.variable} ${rainbow.variable} ${elite.variable} ${leagueGothic.variable} ${cutive.variable} ${dancing.variable} ${meaCulpa.variable} ${gaegu.variable} ${padauk.variable} ${cinzel.variable} h-full`}
     >
       <body className="min-h-full" suppressHydrationWarning>
         {children}

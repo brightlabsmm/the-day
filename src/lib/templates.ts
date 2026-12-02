@@ -129,6 +129,12 @@ export const TEMPLATES = [
     mood: "Playful · rose pink · interactive",
   },
   {
+    key: "shwezawa",
+    name: "Shwe-Zawa",
+    blurb: "Deep crimson lacquer and 24K Shwe-Zawa gold filigree. Open the Moat-Oo arch cover to a ceremonial invitation with lotus kanote corners, Beik-Theik water blessing, and Saung-Gauk harp.",
+    mood: "Royal · lacquer crimson & 24K gold",
+  },
+  {
     key: "bloom",
     name: "Watercolour Bloom",
     blurb: "A birthday card in soft pink watercolour: painted roses in the corners, the photo in a wreath with a fine gold ring, a flowing script name and little gold stars.",
