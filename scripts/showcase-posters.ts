@@ -5,6 +5,7 @@
  *
  *   pnpm build && pnpm start          (or point at any deployment)
  *   pnpm showcase:posters [base-url]  default http://localhost:3000
+ *   pnpm showcase:posters http://localhost:3000 shwezawa   only these designs
  *
  * Run it again after changing a design's opening screen or its showcase content. Pictures are saved
  * to public/showcase/posters/<device>/<key>-<lang>.webp. It only opens pages; it never submits anything.
@@ -28,10 +29,11 @@ const DEVICES = {
 /** Long enough for each opening screen's entrance to finish. */
 const SETTLE_MS = 2500;
 
+const ONLY = process.argv.slice(3);
 const designs = [
   ...TEMPLATES.map((t) => ({ key: t.key, url: `/w/showcase-${t.key}` })),
   { key: "lotus-sanctuary", url: "/g/lotus-sanctuary" },
-];
+].filter((d) => !ONLY.length || ONLY.includes(d.key));
 
 async function main() {
   const browser = await chromium.launch();

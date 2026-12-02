@@ -20,6 +20,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { localInputToIso } from "../src/lib/admin/forms";
 import { generateGuestToken, generateWeddingCode } from "../src/lib/tokens";
+import { TEMPLATES, type TemplateKey } from "../src/lib/templates";
 
 const i18n = z.record(z.string(), z.string());
 const Config = z.object({
@@ -27,7 +28,8 @@ const Config = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60).optional(),
   status: z.enum(["draft", "published"]).default("published"),
   timezone: z.string().default("Asia/Yangon"),
-  template_key: z.enum(["classic", "editorial", "envelope", "scratch", "theatre", "record", "wildflower", "shutters", "silk", "midnight", "lantern", "polaroid", "botanical", "artdeco", "sunrise", "spotlight", "garden", "ribbon", "renewal", "scrapbook", "letters", "scratch", "bloom"]).default("classic"),
+  // Every design key, from the one list in templates.ts, so a new design can be imported straight away.
+  template_key: z.enum(TEMPLATES.map((t) => t.key) as [TemplateKey, ...TemplateKey[]]).default("classic"),
   partner_one_name: i18n,
   partner_two_name: i18n,
   monogram: z.string().nullable().default(null),
