@@ -95,6 +95,11 @@ export async function savePackage(_prev: ActionResult, form: FormData): Promise<
     const limitText = text(form, "visitor_limit", 9);
     const limit = limitText ? Number(limitText) : null;
     if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return fail("The visitor limit is a whole number above 0, or empty for the package's limit.");
+    const photoLimitText = text(form, "photo_limit", 6);
+    const photoLimit = photoLimitText ? Number(photoLimitText) : null;
+    if (photoLimit !== null && (!Number.isInteger(photoLimit) || photoLimit < 1)) {
+      return fail("The image max limit is a whole number above 0, or empty for the package's limit.");
+    }
     const expiresText = text(form, "expires_at", 20);
     const expires = expiresText ? localInputToIso(expiresText, w.timezone) : null;
     if (expiresText && !expires) return fail("That closing date and time could not be read.");
@@ -103,7 +108,7 @@ export async function savePackage(_prev: ActionResult, form: FormData): Promise<
     const note = text(form, "payment_note", 500) || null;
     // Stamp the first time it is marked paid; clear it if it is no longer paid.
     const paidAt = payment === "paid" ? (w.payment_status === "paid" ? w.paid_at : new Date().toISOString()) : null;
-    return { plan_level: level, visitor_limit: limit, expires_at: expires, payment_status: payment, payment_note: note, paid_at: paidAt };
+    return { plan_level: level, visitor_limit: limit, photo_limit: photoLimit, expires_at: expires, payment_status: payment, payment_note: note, paid_at: paidAt };
   });
 }
 

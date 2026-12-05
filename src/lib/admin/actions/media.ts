@@ -4,10 +4,10 @@ import { z } from "zod";
 import { i18nFromForm } from "../forms";
 import { formFile, processImage, readAudio } from "../uploads";
 import { fail, Id, ok, type ActionResult } from "../schemas";
+import { effectivePhotoLimit } from "../data";
 import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
 
 const BUCKET = "wedding-media";
-const MAX_PHOTOS = 8;
 const YEAR = "31536000";
 
 // ── Photos ──────────────────────────────────────────────────────
@@ -21,8 +21,13 @@ export async function uploadPhoto(_prev: ActionResult, form: FormData): Promise<
   const kind = z.enum(["portrait", "couple", "traditional", "spread"]).safeParse(form.get("kind"));
   if (!kind.success) return fail("Choose a layout type.");
 
-  const { data: existing } = await supabase.from("wedding_photos").select("sort_order, is_cover").eq("wedding_id", wedding.id);
-  if ((existing?.length ?? 0) >= MAX_PHOTOS) return fail(`A wedding can have at most ${MAX_PHOTOS} photos.`);
+  const [{ data: existing }, photoLimit] = await Promise.all([
+    supabase.from("wedding_photos").select("sort_order, is_cover").eq("wedding_id", wedding.id),
+    effectivePhotoLimit(supabase, wedding),
+  ]);
+  if (photoLimit !== null && (existing?.length ?? 0) >= photoLimit) {
+    return fail(`This invitation can have at most ${photoLimit} photos.`);
+  }
 
   const img = await processImage(file, 2400, "webp");
   if (!img) return fail("That file could not be read as an image.");

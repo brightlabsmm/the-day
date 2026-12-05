@@ -95,14 +95,14 @@ export type Database = {
                   ]
                 },"plan_limits": {
                   Row: {
-                    "level": number,"visitor_limit": number | null
+                    "level": number,"name": string | null,"photo_limit": number | null,"visitor_limit": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "level": number,"visitor_limit"?: number | null
+                    "level": number,"name"?: string | null,"photo_limit"?: number | null,"visitor_limit"?: number | null
                   }
                   Update: {
-                    "level"?: number,"visitor_limit"?: number | null
+                    "level"?: number,"name"?: string | null,"photo_limit"?: number | null,"visitor_limit"?: number | null
                   }
                   Relationships: [
 
@@ -277,14 +277,14 @@ isOneToOne: false
                   ]
                 },"weddings": {
                   Row: {
-                    "closing_quote": NonNullable<Json>,"cover_text": NonNullable<Json>,"created_at": string,"dress_code": NonNullable<Json>,"family": NonNullable<Json>,"faq": NonNullable<Json>,"gift_methods": NonNullable<Json>,"good_to_know": NonNullable<Json>,"id": string,"invitation_text": NonNullable<Json>,"monogram": string | null,"music_path": string | null,"music_title": string | null,"note": NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes": boolean,"rsvp_enabled": boolean,"seating_enabled": boolean,"slug": string,"status": string,"story": NonNullable<Json>,"tagline": NonNullable<Json>,"template_key": string,"theme": NonNullable<Json>,"timezone": string,"updated_at": string,"wishes_editable": boolean,"wishes_enabled": boolean,"plan_level": number,"visitor_limit": number | null,"expires_at": string | null,"payment_status": string,"payment_note": string | null,"paid_at": string | null
+                    "closing_quote": NonNullable<Json>,"cover_text": NonNullable<Json>,"created_at": string,"dress_code": NonNullable<Json>,"family": NonNullable<Json>,"faq": NonNullable<Json>,"gift_methods": NonNullable<Json>,"good_to_know": NonNullable<Json>,"id": string,"invitation_text": NonNullable<Json>,"monogram": string | null,"music_path": string | null,"music_title": string | null,"note": NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes": boolean,"rsvp_enabled": boolean,"seating_enabled": boolean,"slug": string,"status": string,"story": NonNullable<Json>,"tagline": NonNullable<Json>,"template_key": string,"theme": NonNullable<Json>,"timezone": string,"updated_at": string,"wishes_editable": boolean,"wishes_enabled": boolean,"plan_level": number,"visitor_limit": number | null,"photo_limit": number | null,"expires_at": string | null,"payment_status": string,"payment_note": string | null,"paid_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug": string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean,"plan_level"?: number,"visitor_limit"?: number | null,"expires_at"?: string | null,"payment_status"?: string,"payment_note"?: string | null,"paid_at"?: string | null
+                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug": string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean,"plan_level"?: number,"visitor_limit"?: number | null,"photo_limit"?: number | null,"expires_at"?: string | null,"payment_status"?: string,"payment_note"?: string | null,"paid_at"?: string | null
                   }
                   Update: {
-                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name"?: NonNullable<Json>,"partner_two_name"?: NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug"?: string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean,"plan_level"?: number,"visitor_limit"?: number | null,"expires_at"?: string | null,"payment_status"?: string,"payment_note"?: string | null,"paid_at"?: string | null
+                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name"?: NonNullable<Json>,"partner_two_name"?: NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug"?: string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean,"plan_level"?: number,"visitor_limit"?: number | null,"photo_limit"?: number | null,"expires_at"?: string | null,"payment_status"?: string,"payment_note"?: string | null,"paid_at"?: string | null
                   }
                   Relationships: [
                     
@@ -320,7 +320,7 @@ isOneToOne: false
           Views: {
             "admin_wedding_stats": {
               Row: {
-                "wedding_id": string | null,"visitor_limit": number | null,"visitors": number | null,"guests": number | null,"guests_opened": number | null,"rsvp_yes": number | null,"rsvp_no": number | null,"people_coming": number | null,"wishes": number | null,"last_activity": string | null
+                "wedding_id": string | null,"visitor_limit": number | null,"photo_limit": number | null,"photos": number | null,"visitors": number | null,"guests": number | null,"guests_opened": number | null,"rsvp_yes": number | null,"rsvp_no": number | null,"people_coming": number | null,"wishes": number | null,"last_activity": string | null
               }
               Relationships: []
             }

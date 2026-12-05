@@ -31,6 +31,9 @@ async function Account() {
   return (
     <form action={signOut} className="flex min-w-0 items-center gap-3">
       <span className="hidden truncate text-sm text-[#7a6f66] sm:inline">{user.email}</span>
+      <Link href="/admin/packages" className="rounded-md px-2 py-1 text-sm font-medium text-[#5c524b] hover:bg-[#f3ebdf] hover:text-[#2f2925]">
+        Packages
+      </Link>
       <Link href="/admin/security" className="rounded-md px-2 py-1 text-sm font-medium text-[#5c524b] hover:bg-[#f3ebdf] hover:text-[#2f2925]">
         Security
       </Link>
