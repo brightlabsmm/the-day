@@ -5,6 +5,7 @@ import { saveCouple, saveExtras, saveHonoree, savePackage, saveSettings, saveWor
 import { templatesFor } from "@/lib/templates";
 import { ageValue, occasionOf } from "@/lib/occasion";
 import { ActionForm } from "@/components/admin/action-form";
+import { PaymentsCard } from "@/components/admin/payments-card";
 import { BilingualField, Card, Field, Input, Loading, Select, Textarea, Toggle } from "@/components/admin/ui";
 
 export default function DetailsPage(props: PageProps<"/admin/weddings/[slug]/details">) {
@@ -89,7 +90,7 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
             <Field label="Visitor limit (optional)" hint="Overrides the level's limit for this invitation only.">
               <Input name="visitor_limit" type="number" min={1} step={1} defaultValue={w.visitor_limit ?? ""} placeholder="Level's limit" />
             </Field>
-            <Field label="Closes on (optional)" hint={`In ${w.timezone}. After this, guests see a short notice instead.`}>
+            <Field label="Closes on (optional)" hint={`In ${w.timezone}. After this, guests see a short notice; clear it or move it later to reopen.`}>
               <Input name="expires_at" type="datetime-local" defaultValue={isoToLocalInput(w.expires_at, w.timezone)} />
             </Field>
             <Field label="Payment" hint={w.paid_at ? `Marked paid ${new Date(w.paid_at).toLocaleDateString("en-GB", { timeZone: w.timezone, dateStyle: "medium" })}.` : "Recorded by an owner."}>
@@ -118,6 +119,8 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
           )}
         </ActionForm>
       </Card>
+
+      <PaymentsCard weddingId={w.id} slug={w.slug} timeZone={w.timezone} />
 
       {birthday ? (
       <Card title="Birthday" description="Whose birthday it is and which one, in both languages.">

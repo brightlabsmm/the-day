@@ -103,10 +103,10 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
   const invitation = await getInvitation(slug, token);
   if (!invitation) notFound();
 
-  // Package limits: an expired invitation, or a new browser once the visitor limit is reached, sees a
-  // short notice instead. Personal links and returning browsers always open; showcase previews are never limited.
+  // After its closing date an invitation shows guests a short notice until an admin reopens it. Visitor
+  // limits never close it: admins are notified instead. Showcase previews are never closed or counted.
   const access = preview ? "open" : await invitationAccess(slug, token, jar.get(VISITOR_COOKIE)?.value);
-  if (access !== "open") return <InvitationClosed reason={access} />;
+  if (access === "expired") return <InvitationClosed />;
   const counter = preview ? null : <CountVisit slug={slug} token={token ?? null} action={countVisit} />;
 
   const { wedding, guest } = invitation;

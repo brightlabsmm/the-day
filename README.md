@@ -119,7 +119,8 @@ An account can use the admin only if it has a row in `admin_users`.
 
 ### Payments and starting from a showcase design
 
-- **Details → Package** also records **payment** (not paid yet, deposit, paid in full, refunded) and a note (amount, how, reference). Payment happens outside the app; marking it paid stamps the date. Only owners can change it.
+- **Details → Package** records the payment summary (not paid yet, deposit, paid in full, refunded). **Details → Payments** lists each payment (`payments`): amount and currency, how it was paid (KBZPay, WavePay, AYA Pay, CB Pay, bank, cash, card), date, status, a note and a **screenshot**, stored in the private `payment-proofs` bucket and opened through a link that expires after an hour. Only owners record or delete payments; every change is in the change log.
+- **Stripe** is prepared, not connected: `payments.method = 'stripe'` and the `stripe_checkout_session` / `stripe_payment_intent` columns are where a checkout webhook will record card payments.
 - **New wedding / New birthday** can **start with the design’s sample wording and schedule**: it copies that design’s showcase demo (wording, events, dress code, FAQ, story, tips, look) into a new draft under the couple’s names, without its photos, music or gift QR codes, and without showcase-only settings (English only, The Day’s contact line). The admin then edits it.
 - The **Invitations** list shows couples first, each with its package level, payment and visitors; the showcase demos are kept apart below.
 
@@ -132,12 +133,13 @@ An account can use the admin only if it has a row in `admin_users`.
 
 ### Packages, visitor limits and closing dates
 
-**Details → Package** sets the level the couple bought (`plan_limits`: level 1 = 1,000 visitors, 2 = 3,000, 3 = no limit), an optional limit just for this invitation, and an optional closing date. It also shows visitors so far, personal links opened, RSVPs and wishes (`admin_wedding_stats`).
+**Details → Package** sets the level the couple bought (`plan_limits`: level 1 = 1,000, 2 = 3,000, 3 = no limit), an optional limit just for this invitation, and an optional closing date. It also shows visitors so far, personal links opened, RSVPs and wishes (`admin_wedding_stats`).
 
-- A **visitor** is a browser (an id the server sets in the httpOnly cookie `td_v`) or a guest with a personal link. It is counted on the guest's first tap, scroll or key press, so link-preview bots are not, through a server action that rate-limits each network (120 new visitors per 10 minutes) before calling `register_invitation_visit` with the service role. Guests cannot call that function themselves.
-- When the limit is reached, a **new** browser sees a short notice instead of the invitation. Personal links and browsers that have opened it before always get in. After the closing date everyone sees the notice, and RSVPs, wishes and the seat finder stop accepting.
-- Counting needs `SUPABASE_SECRET_KEY` in the deployed app's server environment (Vercel → Settings → Environment Variables, not exposed to the browser). Without it nobody is counted, so no invitation ever fills up; closing dates still work. Set each live couple's level before adding the key: every invitation starts at level 1.
-- `/w/showcase-*` demos and showcase previews are never limited or counted.
+- A **visitor** is a device (an id the server sets in the httpOnly cookie `td_v`) or a guest with a personal link; opening it again on the same device does not count again. It is counted on the guest's first tap, scroll or key press, so link-preview bots are not, through a server action that rate-limits each network (120 new visitors per 10 minutes) before calling `register_invitation_visit` with the service role. Guests cannot call that function themselves.
+- The **RSVP limit is the same number** as the visitor limit.
+- **Reaching a limit never closes the invitation**, and guests see nothing different. Admins are told instead: at **75 %** and again at **100 %** of visitors or of RSVPs, a row is added to `admin_notifications` (once each), shown under **Needs attention** at the top of **Invitations**; each invitation's tile also shows how much of its limit it has used from 75 %.
+- After the **closing date** guests see a short notice, RSVPs, wishes and the seat finder stop, and the invitation stays in the admin. To **reopen** it at the couple's request, clear the closing date or move it later.
+- Counting needs `SUPABASE_SECRET_KEY` in the deployed app's server environment (never a `NEXT_PUBLIC_` name). `/w/showcase-*` demos and showcase previews are never counted.
 
 ## How it is put together
 

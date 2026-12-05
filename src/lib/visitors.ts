@@ -6,17 +6,18 @@ import { createSupabaseGuestClient } from "@/lib/supabase/server";
  * Visitor limits and expiry for invitations.
  *
  * Each invitation has a package level (plan_level 1–3) whose visitor limit comes from plan_limits,
- * or its own visitor_limit, and may have an expiry date. A "visitor" is a browser (an id the server
- * issues in an httpOnly cookie) or a guest with a personal link. Personal links always open, and a
- * browser that has visited before always comes back in; a new browser is turned away only once the
- * limit is reached. Showcase demos are never limited.
+ * or its own visitor_limit, and may have a closing date. A "visitor" is a device (an id the server
+ * issues in an httpOnly cookie) or a guest with a personal link. Reaching the limit never turns
+ * anyone away: admins are notified at 75 % and 100 % instead (admin_notifications). After the
+ * closing date the invitation is closed to guests until an admin reopens it. Showcase demos are
+ * never counted.
  */
 
 export const VISITOR_COOKIE = "td_v";
 const ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const TOKEN_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export type Access = "open" | "expired" | "full";
+export type Access = "open" | "expired";
 
 export const isShowcase = (slug: string) => slug.startsWith("showcase-");
 
@@ -43,7 +44,7 @@ export async function invitationAccess(slug: string, token: string | undefined, 
     });
     if (error) return "open";
     const state = (data as { state?: string } | null)?.state;
-    return state === "expired" || state === "full" ? state : "open";
+    return state === "expired" ? "expired" : "open";
   } catch {
     return "open";
   }
