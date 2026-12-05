@@ -1,0 +1,7 @@
+# Changes to the database schema, to scripts that write to Supabase, and to CI need a review from the
+# owner before merging (with "Require review from Code Owners" turned on in the main branch rules).
+/supabase/                @winnaingsoe6666
+/scripts/                 @winnaingsoe6666
+/.github/                 @winnaingsoe6666
+/src/lib/supabase/        @winnaingsoe6666
+/src/lib/admin/           @winnaingsoe6666
