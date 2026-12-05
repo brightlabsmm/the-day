@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { i18nFromForm, localInputToIso } from "../forms";
 import { fail, Id, ok, type ActionResult } from "../schemas";
-import { dbFail, refreshWedding, weddingFromForm } from "./context";
+import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
 
 const EventInput = z.object({
   id: Id.optional(),
@@ -57,6 +57,7 @@ export async function deleteEvent(_prev: ActionResult, form: FormData): Promise<
   if (ctx.error) return ctx.error;
   const id = Id.safeParse(form.get("id"));
   if (!id.success) return fail("Unknown event.");
+  if (ctx.role !== "owner") return ownerOnly("delete events");
   const { error } = await ctx.supabase.from("wedding_events").delete().eq("id", id.data).eq("wedding_id", ctx.wedding.id);
   if (error) return dbFail(error, "delete the event");
   refreshWedding();

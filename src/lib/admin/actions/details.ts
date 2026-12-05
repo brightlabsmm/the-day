@@ -5,7 +5,8 @@ import { templateFor } from "@/lib/templates";
 import { occasionOf } from "@/lib/occasion";
 import { dressCodeFromForm, faqFromForm, i18nFromForm, localInputToIso, storyFromForm, tipsFromForm } from "../forms";
 import { checked, fail, ok, Status, text, type ActionResult } from "../schemas";
-import { dbFail, refreshWedding, weddingFromForm } from "./context";
+import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
+import { requireAdmin } from "../auth";
 
 /*
  * The Details page is four cards, each saved on its own, so a mistake in one card never blocks
@@ -84,6 +85,8 @@ export async function saveHonoree(_prev: ActionResult, form: FormData): Promise<
  * overrides it, and an optional date and time (in the wedding's timezone) closes the invitation.
  */
 export async function savePackage(_prev: ActionResult, form: FormData): Promise<ActionResult> {
+  const { role } = await requireAdmin();
+  if (role !== "owner") return ownerOnly("change a package");
   return update(form, (w) => {
     const level = Number(form.get("plan_level"));
     if (![1, 2, 3].includes(level)) return fail("Choose a package level.");

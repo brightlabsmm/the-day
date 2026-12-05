@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { generateGuestToken } from "@/lib/tokens";
 import { fail, Id, ok, type ActionResult } from "../schemas";
-import { dbFail, refreshWedding, weddingFromForm } from "./context";
+import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
 
 const GuestInput = z.object({
   name: z.string().trim().min(1, "Enter the guest's name.").max(80),
@@ -64,6 +64,7 @@ export async function deleteGuest(_prev: ActionResult, form: FormData): Promise<
   if (ctx.error) return ctx.error;
   const id = Id.safeParse(form.get("id"));
   if (!id.success) return fail("Unknown guest.");
+  if (ctx.role !== "owner") return ownerOnly("delete guests");
   const { error } = await ctx.supabase.from("guests").delete().eq("id", id.data).eq("wedding_id", ctx.wedding.id);
   if (error) return dbFail(error, "delete the guest");
   refreshWedding();
