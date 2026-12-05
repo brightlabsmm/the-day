@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { createSupabaseGuestClient } from "@/lib/supabase/server";
+import { createSupabaseGuestClient, createSupabaseServerClient } from "@/lib/supabase/server";
 
 const i18n = z.object({ my: z.string().optional(), en: z.string().optional() }).catchall(z.unknown());
 
@@ -66,7 +66,7 @@ export type I18nText = z.infer<typeof i18n>;
 
 const TOKEN_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** Loads a published wedding and, if the token matches, the guest it was sent to. */
+/** Loads a published wedding (or a draft for a signed-in admin) and, if the token matches, the guest it was sent to. */
 export async function getInvitation(slug: string, token: string | undefined): Promise<Invitation | null> {
   if (!TOKEN_RE.test(slug)) return null;
   const safeToken = token && TOKEN_RE.test(token) && token.length <= 64 ? token : null;
@@ -76,6 +76,18 @@ export async function getInvitation(slug: string, token: string | undefined): Pr
     p_token: safeToken ?? undefined,
   });
   if (error) throw new Error(`get_invitation failed: ${error.message}`);
-  if (!data) return null;
-  return InvitationSchema.parse(data);
+  if (data) return InvitationSchema.parse(data);
+
+  // Drafts return null for the cookie-less guest client; retry with the session client so signed-in admins can preview drafts.
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data: adminData, error: adminError } = await supabase.rpc("get_invitation", {
+      p_slug: slug,
+      p_token: safeToken ?? undefined,
+    });
+    if (adminError || !adminData) return null;
+    return InvitationSchema.parse(adminData);
+  } catch {
+    return null;
+  }
 }
