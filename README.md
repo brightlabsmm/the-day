@@ -117,6 +117,15 @@ Open wishes walls rely on a honeypot field, a 30-second cooldown per browser and
 
 An account can use the admin only if it has a row in `admin_users`.
 
+### Packages, visitor limits and closing dates
+
+**Details → Package** sets the level the couple bought (`plan_limits`: level 1 = 1,000 visitors, 2 = 3,000, 3 = no limit), an optional limit just for this invitation, and an optional closing date. It also shows visitors so far, personal links opened, RSVPs and wishes (`admin_wedding_stats`).
+
+- A **visitor** is a browser (an id the server sets in the httpOnly cookie `td_v`) or a guest with a personal link. It is counted on the guest's first tap, scroll or key press, so link-preview bots are not, through a server action that rate-limits each network (120 new visitors per 10 minutes) before calling `register_invitation_visit` with the service role. Guests cannot call that function themselves.
+- When the limit is reached, a **new** browser sees a short notice instead of the invitation. Personal links and browsers that have opened it before always get in. After the closing date everyone sees the notice, and RSVPs, wishes and the seat finder stop accepting.
+- Counting needs `SUPABASE_SECRET_KEY` in the deployed app's server environment (Vercel → Settings → Environment Variables, not exposed to the browser). Without it nobody is counted, so no invitation ever fills up; closing dates still work. Set each live couple's level before adding the key: every invitation starts at level 1.
+- `/w/showcase-*` demos and showcase previews are never limited or counted.
+
 ## How it is put together
 
 - `supabase/migrations/` holds the schema. Tables are admin-only under Row Level Security; guests reach data only through `SECURITY DEFINER` functions (`get_invitation`, `mark_invitation_opened`, `get_wishes`, `submit_wish`, `submit_rsvp`, `find_seat`) that check the guest token or the wedding slug. `find_seat` returns only a name and table, at most six matches, and only when the couple switched seating on.
@@ -131,7 +140,7 @@ An account can use the admin only if it has a row in `admin_users`.
 3. Deploy the app (for example on Vercel) with:
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `NEXT_PUBLIC_SITE_URL`: the public origin, used for link previews and copied guest links
-4. Keep `SUPABASE_SECRET_KEY` out of the deployed app; it is only for local scripts.
+4. `SUPABASE_SECRET_KEY` is used on the server only, for visitor counting (see Packages, visitor limits and closing dates); never give it a `NEXT_PUBLIC_` name.
 
 ## Environments, backups and safety
 

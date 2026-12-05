@@ -3,7 +3,7 @@
 import type { Database } from "@/lib/supabase/database.types";
 import { templateFor } from "@/lib/templates";
 import { occasionOf } from "@/lib/occasion";
-import { dressCodeFromForm, faqFromForm, i18nFromForm, storyFromForm, tipsFromForm } from "../forms";
+import { dressCodeFromForm, faqFromForm, i18nFromForm, localInputToIso, storyFromForm, tipsFromForm } from "../forms";
 import { checked, fail, ok, Status, text, type ActionResult } from "../schemas";
 import { dbFail, refreshWedding, weddingFromForm } from "./context";
 
@@ -76,6 +76,24 @@ export async function saveHonoree(_prev: ActionResult, form: FormData): Promise<
       monogram: text(form, "monogram", 12) || null,
       cover_text: cover as WeddingUpdate["cover_text"],
     };
+  });
+}
+
+/**
+ * The package the couple bought: its level sets the visitor limit (plan_limits), an optional number
+ * overrides it, and an optional date and time (in the wedding's timezone) closes the invitation.
+ */
+export async function savePackage(_prev: ActionResult, form: FormData): Promise<ActionResult> {
+  return update(form, (w) => {
+    const level = Number(form.get("plan_level"));
+    if (![1, 2, 3].includes(level)) return fail("Choose a package level.");
+    const limitText = text(form, "visitor_limit", 9);
+    const limit = limitText ? Number(limitText) : null;
+    if (limit !== null && (!Number.isInteger(limit) || limit < 1)) return fail("The visitor limit is a whole number above 0, or empty for the package's limit.");
+    const expiresText = text(form, "expires_at", 20);
+    const expires = expiresText ? localInputToIso(expiresText, w.timezone) : null;
+    if (expiresText && !expires) return fail("That closing date and time could not be read.");
+    return { plan_level: level, visitor_limit: limit, expires_at: expires };
   });
 }
 
