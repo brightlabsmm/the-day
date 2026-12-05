@@ -21,6 +21,7 @@ import { z } from "zod";
 import { localInputToIso } from "../src/lib/admin/forms";
 import { generateGuestToken, generateWeddingCode } from "../src/lib/tokens";
 import { TEMPLATES, type TemplateKey } from "../src/lib/templates";
+import { assertWriteTarget } from "./lib/target";
 
 const i18n = z.record(z.string(), z.string());
 const Config = z.object({
@@ -81,6 +82,7 @@ const Config = z.object({
 
 export async function importWedding(dir: string) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  assertWriteTarget(url);
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY (see .env.local)");
   const file = path.join(dir, "wedding.json");

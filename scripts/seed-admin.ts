@@ -6,9 +6,11 @@
  *   pnpm seed:admin
  */
 import { createClient } from "@supabase/supabase-js";
+import { assertWriteTarget } from "./lib/target";
 
 async function main() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  assertWriteTarget(url);
   const key = process.env.SUPABASE_SECRET_KEY;
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
