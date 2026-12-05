@@ -92,9 +92,9 @@ Restore (လိုအပ်မှသာ၊ owner ခွင့်ပြုချ�
 
 ---
 
-## 4. Invitation subdomain ဖွင့်ရန် (deploy အဆင့်များ)
+## 4. Invitation subdomain (team နဲ့ ဆွေးနွေးရန် — မဆုံးဖြတ်ရသေး)
 
-README → **Deploying → Invitation address** မှာ အပြည့်အစုံ။ အကျဉ်း —
+Code အဆင်သင့်ရှိပြီး (`NEXT_PUBLIC_INVITE_ORIGIN` မ set မချင်း ဘာမှမပြောင်း)။ Subdomain သုံးမသုံး၊ နာမည်ဘာလဲ team နဲ့ ဆွေးနွေးပြီးမှ README ထဲ ထည့်ရန်။ ဆုံးဖြတ်ပြီးရင် လုပ်ရမယ့် အဆင့် —
 
 1. Subdomain နာမည် ရွေး (ဥပမာ `invite.brightlabsmm.com`)။
 2. Vercel → Project → Settings → Domains → subdomain ထည့် (production branch = main)။
@@ -110,7 +110,7 @@ README → **Deploying → Invitation address** မှာ အပြည့်အ�
 
 **ချက်ချင်း (owner လုပ်ရန်)**
 
-- [ ] Invitation subdomain နာမည် ရွေး၊ Vercel + DNS + env var (အပေါ် အဆင့် 4)။
+- [ ] Invitation subdomain: team နဲ့ ဆွေးနွေးပြီး ဆုံးဖြတ် (သုံးမသုံး၊ နာမည်)၊ ပြီးမှ Vercel + DNS + env var + README (အပိုင်း 4)။
 - [ ] Admin email `admin@example.test` ကို တကယ့် email ပြောင်း၊ MFA (two-step sign-in) enroll။
 - [ ] Owner / editor role ခွဲပေး (editor များ ရှိရင်)။
 
