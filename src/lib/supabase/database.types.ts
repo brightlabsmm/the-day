@@ -23,7 +23,35 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "audit_log": {
+            "admin_notifications": {
+                  Row: {
+                    "count": number,"created_at": string,"id": number,"kind": string,"limit_at": number,"read_at": string | null,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count": number,"created_at"?: string,"id"?: never,"kind": string,"limit_at": number,"read_at"?: string | null,"wedding_id": string
+                  }
+                  Update: {
+                    "count"?: number,"created_at"?: string,"id"?: never,"kind"?: string,"limit_at"?: number,"read_at"?: string | null,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount": number,"created_at": string,"currency": string,"id": string,"method": string,"note": string | null,"paid_at": string,"proof_path": string | null,"status": string,"stripe_checkout_session": string | null,"stripe_payment_intent": string | null,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"currency"?: string,"id"?: string,"method": string,"note"?: string | null,"paid_at"?: string,"proof_path"?: string | null,"status"?: string,"stripe_checkout_session"?: string | null,"stripe_payment_intent"?: string | null,"wedding_id": string
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"currency"?: string,"id"?: string,"method"?: string,"note"?: string | null,"paid_at"?: string,"proof_path"?: string | null,"status"?: string,"stripe_checkout_session"?: string | null,"stripe_payment_intent"?: string | null,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"audit_log": {
                   Row: {
                     "action": string,"actor": string | null,"after": Json | null,"at": string,"before": Json | null,"id": number,"row_id": string | null,"table_name": string
                   }

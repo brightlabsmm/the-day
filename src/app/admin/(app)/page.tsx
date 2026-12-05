@@ -1,11 +1,12 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { ChevronRight, Gift, Heart, Plus } from "lucide-react";
+import { Bell, ChevronRight, Gift, Heart, Plus } from "lucide-react";
 import { invitationTitle, occasionOf } from "@/lib/occasion";
 import { requireAdmin } from "@/lib/admin/auth";
 import { pick } from "@/lib/admin/schemas";
 import { createBirthday, createWedding } from "@/lib/admin/actions/weddings";
 import { createGiftCampaign } from "@/lib/admin/actions/gifts";
+import { markNotificationsRead } from "@/lib/admin/actions/payments";
 import { TEMPLATES, templatesFor } from "@/lib/templates";
 import { ActionForm } from "@/components/admin/action-form";
 import { Badge, Empty, Field, Input, Loading, PageTitle, Select, StatusBadge } from "@/components/admin/ui";
@@ -15,6 +16,7 @@ export default function Dashboard() {
     <div className="space-y-10">
       <PageTitle title="Invitations" description="Every wedding and gift invitation. Open one to edit it." />
       <Suspense fallback={<Loading />}>
+        <Notifications />
         <Weddings />
         <GiftCampaigns />
       </Suspense>
@@ -29,7 +31,7 @@ async function Weddings() {
       .from("weddings")
       .select("id, slug, status, template_key, partner_one_name, partner_two_name, cover_text, plan_level, payment_status, expires_at")
       .order("created_at", { ascending: false }),
-    supabase.from("admin_wedding_stats").select("wedding_id, visitors, visitor_limit"),
+    supabase.from("admin_wedding_stats").select("wedding_id, visitors, visitor_limit, rsvp_yes, rsvp_no"),
   ]);
   const all = data ?? [];
   const stats = new Map((statRows ?? []).map((s) => [s.wedding_id, s]));
@@ -53,6 +55,7 @@ async function Weddings() {
                 <Badge tone="gold">Level {w.plan_level}</Badge>
                 <Badge tone={PAYMENT_TONE[w.payment_status] ?? "neutral"}>{PAYMENT_LABEL[w.payment_status] ?? w.payment_status}</Badge>
                 {st && <Badge>{st.visitors ?? 0}{st.visitor_limit ? ` / ${st.visitor_limit.toLocaleString("en")}` : ""} visitors</Badge>}
+                {st?.visitor_limit ? <LimitBadge used={Math.max(st.visitors ?? 0, (st.rsvp_yes ?? 0) + (st.rsvp_no ?? 0)) / st.visitor_limit} /> : null}
                 {expired && <Badge tone="no">Closed</Badge>}
               </>
             )
@@ -172,6 +175,68 @@ async function GiftCampaigns() {
         </ActionForm>
       </NewItem>
     </Section>
+  );
+}
+
+/** How much of the package an invitation has used: shown from 75 %. */
+function LimitBadge({ used }: { used: number }) {
+  if (used >= 1) return <Badge tone="no">Over limit</Badge>;
+  if (used >= 0.75) return <Badge tone="gold">{Math.floor(used * 100)}% of limit</Badge>;
+  return null;
+}
+
+/** Unread alerts: an invitation reached 75 % or 100 % of its package's visitors or RSVPs. */
+async function Notifications() {
+  const { supabase } = await requireAdmin();
+  const { data } = await supabase
+    .from("admin_notifications")
+    .select("id, kind, count, limit_at, created_at, wedding_id")
+    .is("read_at", null)
+    .order("created_at", { ascending: false })
+    .limit(20);
+  const items = data ?? [];
+  if (!items.length) return null;
+  const { data: names } = await supabase
+    .from("weddings")
+    .select("id, slug, partner_one_name, partner_two_name, cover_text")
+    .in("id", [...new Set(items.map((n) => n.wedding_id))]);
+  const byId = new Map((names ?? []).map((w) => [w.id, w]));
+  return (
+    <section className="space-y-3 rounded-2xl border border-[#e9cf9a] bg-[#fdf6e7] p-4">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-base font-semibold">
+          <Bell className="size-4 text-[#8a6a2a]" aria-hidden />
+          Needs attention <span className="text-sm font-normal text-[#8a7f75]">{items.length}</span>
+        </h2>
+        <ActionForm action={markNotificationsRead}>
+          <button className="text-sm text-[#8a6a2a] hover:underline">Mark all read</button>
+        </ActionForm>
+      </div>
+      <ul className="divide-y divide-[#efdcb2] text-sm">
+        {items.map((n) => {
+          const w = byId.get(n.wedding_id);
+          const measure = n.kind.startsWith("rsvps") ? "RSVPs" : "visitors";
+          const full = n.kind.endsWith("_100");
+          return (
+            <li key={n.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
+              <Badge tone={full ? "no" : "gold"}>{full ? "Limit reached" : "75% of limit"}</Badge>
+              {w && (
+                <Link href={`/admin/weddings/${w.slug}/details`} className="font-medium text-[#2f2925] underline-offset-2 hover:underline">
+                  {invitationTitle(w, "en") || w.slug}
+                </Link>
+              )}
+              <span className="text-[#5c524b]">
+                {n.count.toLocaleString("en")} of {n.limit_at.toLocaleString("en")} {measure}. Guests can still open it; consider a higher level.
+              </span>
+              <ActionForm action={markNotificationsRead} className="ml-auto">
+                <input type="hidden" name="id" value={n.id} />
+                <button className="text-xs text-[#8a7f75] hover:underline">Dismiss</button>
+              </ActionForm>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
