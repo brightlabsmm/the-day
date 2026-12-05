@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "invitation_visitors": {
+            "audit_log": {
+                  Row: {
+                    "action": string,"actor": string | null,"after": Json | null,"at": string,"before": Json | null,"id": number,"row_id": string | null,"table_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor"?: string | null,"after"?: Json | null,"at"?: string,"before"?: Json | null,"id"?: never,"row_id"?: string | null,"table_name": string
+                  }
+                  Update: {
+                    "action"?: string,"actor"?: string | null,"after"?: Json | null,"at"?: string,"before"?: Json | null,"id"?: never,"row_id"?: string | null,"table_name"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"invitation_visitors": {
                   Row: {
                     "first_seen": string,"last_seen": string,"visitor": string,"visits": number,"wedding_id": string
                   }
@@ -270,7 +284,19 @@ isOneToOne: false
             }
           }
           Functions: {
-            "check_invitation_access":
+            "create_gift_campaign":
+{ Args: { "p_slug": string,"p_title": Json,"p_slots"?: number }; Returns: string
+                           },
+"is_owner":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"move_wedding_photo":
+{ Args: { "p_wedding": string,"p_photo": string,"p_step": number }; Returns: undefined
+                           },
+"set_wedding_cover":
+{ Args: { "p_wedding": string,"p_photo": string }; Returns: undefined
+                           },
+"check_invitation_access":
 { Args: { "p_slug": string,"p_token"?: string,"p_visitor"?: string }; Returns: Json
                            },
 "register_invitation_visit":

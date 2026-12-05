@@ -4,7 +4,7 @@ import { z } from "zod";
 import { i18nFromForm } from "../forms";
 import { formFile, processImage, readAudio } from "../uploads";
 import { fail, Id, ok, type ActionResult } from "../schemas";
-import { dbFail, refreshWedding, weddingFromForm } from "./context";
+import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
 
 const BUCKET = "wedding-media";
 const MAX_PHOTOS = 8;
@@ -49,50 +49,26 @@ export async function uploadPhoto(_prev: ActionResult, form: FormData): Promise<
   return ok("Photo added");
 }
 
-/** Makes one photo the cover. Only one photo can be the cover, so the old one is cleared first. */
+/** Makes one photo the cover, in one transaction (set_wedding_cover), so there is never no cover or two. */
 export async function setCover(_prev: ActionResult, form: FormData): Promise<ActionResult> {
   const ctx = await weddingFromForm(form);
   if (ctx.error) return ctx.error;
-  const { supabase, wedding } = ctx;
   const id = Id.safeParse(form.get("id"));
   if (!id.success) return fail("Unknown photo.");
-  const { data: old } = await supabase.from("wedding_photos").select("id").eq("wedding_id", wedding.id).eq("is_cover", true).maybeSingle();
-  const cleared = await supabase.from("wedding_photos").update({ is_cover: false }).eq("wedding_id", wedding.id);
-  if (cleared.error) return dbFail(cleared.error);
-  const { error } = await supabase.from("wedding_photos").update({ is_cover: true }).eq("id", id.data).eq("wedding_id", wedding.id);
-  if (error) {
-    // Put the old cover back rather than leave the wedding without one.
-    if (old) await supabase.from("wedding_photos").update({ is_cover: true }).eq("id", old.id);
-    return dbFail(error);
-  }
+  const { error } = await ctx.supabase.rpc("set_wedding_cover", { p_wedding: ctx.wedding.id, p_photo: id.data });
+  if (error) return dbFail(error);
   refreshWedding();
   return ok("Cover changed");
 }
 
-/** Moves a photo one place up or down. Only the rows whose place changes are written. */
+/** Moves a photo one place up or down, renumbering the order in one transaction (move_wedding_photo). */
 export async function movePhoto(_prev: ActionResult, form: FormData): Promise<ActionResult> {
   const ctx = await weddingFromForm(form);
   if (ctx.error) return ctx.error;
-  const { supabase, wedding } = ctx;
   const id = Id.safeParse(form.get("id"));
-  const dir = form.get("dir") === "up" ? -1 : 1;
   if (!id.success) return fail("Unknown photo.");
-  const { data: photos } = await supabase
-    .from("wedding_photos")
-    .select("id, sort_order")
-    .eq("wedding_id", wedding.id)
-    .order("sort_order")
-    .order("created_at");
-  const list = photos ?? [];
-  const i = list.findIndex((p) => p.id === id.data);
-  const j = i + dir;
-  if (i < 0 || j < 0 || j >= list.length) return null;
-  [list[i], list[j]] = [list[j], list[i]];
-  // A clean 0..n-1 order, so ties can never turn a move into a no-op.
-  const changed = list.map((p, n) => ({ ...p, n })).filter((p) => p.sort_order !== p.n);
-  const results = await Promise.all(changed.map((p) => supabase.from("wedding_photos").update({ sort_order: p.n }).eq("id", p.id)));
-  const failed = results.find((r) => r.error)?.error;
-  if (failed) return dbFail(failed, "move the photo");
+  const { error } = await ctx.supabase.rpc("move_wedding_photo", { p_wedding: ctx.wedding.id, p_photo: id.data, p_step: form.get("dir") === "up" ? -1 : 1 });
+  if (error) return dbFail(error, "move the photo");
   refreshWedding();
   return null;
 }
@@ -101,6 +77,7 @@ export async function deletePhoto(_prev: ActionResult, form: FormData): Promise<
   const ctx = await weddingFromForm(form);
   if (ctx.error) return ctx.error;
   const { supabase, wedding } = ctx;
+  if (ctx.role !== "owner") return ownerOnly("delete photos");
   const id = Id.safeParse(form.get("id"));
   if (!id.success) return fail("Unknown photo.");
   const { data: photo } = await supabase
@@ -115,7 +92,7 @@ export async function deletePhoto(_prev: ActionResult, form: FormData): Promise<
   await supabase.storage.from(BUCKET).remove([photo.storage_path]);
   if (photo.is_cover) {
     const { data: next } = await supabase.from("wedding_photos").select("id").eq("wedding_id", wedding.id).order("sort_order").limit(1).maybeSingle();
-    if (next) await supabase.from("wedding_photos").update({ is_cover: true }).eq("id", next.id);
+    if (next) await supabase.rpc("set_wedding_cover", { p_wedding: wedding.id, p_photo: next.id });
   }
   refreshWedding();
   return ok("Deleted");

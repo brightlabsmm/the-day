@@ -117,6 +117,13 @@ Open wishes walls rely on a honeypot field, a 30-second cooldown per browser and
 
 An account can use the admin only if it has a row in `admin_users`.
 
+### Roles, two-step sign-in and the change log
+
+- **Roles** (`admin_users.role`): an **owner** can do everything; an **editor** can add and change content but cannot delete anything (events, photos, guests, sign-ups) or change a couple's package. The database enforces this (delete policies use `is_owner()`, and a trigger guards `plan_level`, `visitor_limit`, `expires_at`); the admin shows a plain message instead.
+- **Two-step sign-in**: **Security → Set up an authenticator app** (Google Authenticator, Microsoft Authenticator, 1Password…). From then on every sign-in asks for the 6-digit code (`/admin/mfa`), and `is_admin()` refuses a session that has not given it, so a leaked password alone opens nothing. Admins who have not set it up are unaffected. TOTP must be enabled in the Supabase dashboard (Authentication → Multi-Factor).
+- **Change log** (`audit_log`): every insert, update and delete on the content tables, by admins and by guests, with the row before and after; a deleted event, photo, guest or wish can be read back from it. **Security** lists the last 30 changes. Admins can read it; nobody can edit it through the API.
+- Changing the cover, reordering photos and creating a gift campaign each run in one transaction (`set_wedding_cover`, `move_wedding_photo`, `create_gift_campaign`).
+
 ### Packages, visitor limits and closing dates
 
 **Details → Package** sets the level the couple bought (`plan_limits`: level 1 = 1,000 visitors, 2 = 3,000, 3 = no limit), an optional limit just for this invitation, and an optional closing date. It also shows visitors so far, personal links opened, RSVPs and wishes (`admin_wedding_stats`).

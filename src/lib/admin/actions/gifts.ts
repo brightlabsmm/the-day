@@ -9,7 +9,7 @@ import { requireAdmin } from "../auth";
 import { i18nFromForm } from "../forms";
 import { intentionsFromForm, normaliseCode } from "../gift-forms";
 import { checked, fail, Id, ok, Slug, Status, text, type ActionResult } from "../schemas";
-import { dbFail } from "./context";
+import { dbFail, ownerOnly } from "./context";
 
 function refreshCampaign() {
   revalidatePath("/admin/gifts/[slug]", "layout");
@@ -28,13 +28,11 @@ export async function createGiftCampaign(_prev: ActionResult, form: FormData): P
   const slug = typed ? Slug.safeParse(typed) : { success: true as const, data: generateWeddingCode() };
   if (!slug.success) return fail("A link code uses lowercase letters, numbers and dashes only.");
 
-  const { data: campaign, error } = await supabase.from("gift_campaigns").insert({ slug: slug.data, title: { en: titleEn } }).select("id, slug").single();
-  if (error || !campaign) return fail(error?.code === "23505" ? "That link code is already used." : "Could not create the campaign.");
-
-  const slots = await supabase.from("gift_items").insert(Array.from({ length: MAX_GIFTS }, (_, i) => ({ campaign_id: campaign.id, position: i + 1 })));
-  if (slots.error) return dbFail(slots.error, "create the gift slots");
+  // The campaign and its slots in one transaction, so a campaign never exists without its slots.
+  const { error } = await supabase.rpc("create_gift_campaign", { p_slug: slug.data, p_title: { en: titleEn }, p_slots: MAX_GIFTS });
+  if (error) return fail(error.code === "23505" ? "That link code is already used." : `Could not create the campaign: ${error.message}`);
   revalidatePath("/admin");
-  redirect(`/admin/gifts/${campaign.slug}`);
+  redirect(`/admin/gifts/${slug.data}`);
 }
 
 export async function saveGiftCampaign(_prev: ActionResult, form: FormData): Promise<ActionResult> {
@@ -97,7 +95,8 @@ export async function saveGiftItem(_prev: ActionResult, form: FormData): Promise
 }
 
 export async function deleteGiftSignup(_prev: ActionResult, form: FormData): Promise<ActionResult> {
-  const { supabase } = await requireAdmin();
+  const { supabase, role } = await requireAdmin();
+  if (role !== "owner") return ownerOnly("delete sign-ups");
   const id = Id.safeParse(form.get("id"));
   if (!id.success) return fail("Unknown sign-up.");
   const { error } = await supabase.from("gift_signups").delete().eq("id", id.data);
