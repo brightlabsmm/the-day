@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getWedding } from "@/lib/admin/data";
-import { colorsToText, faqToText, storyToText, tipsToText } from "@/lib/admin/forms";
-import { saveCouple, saveExtras, saveHonoree, saveSettings, saveWording } from "@/lib/admin/actions/details";
+import { colorsToText, faqToText, isoToLocalInput, storyToText, tipsToText } from "@/lib/admin/forms";
+import { saveCouple, saveExtras, saveHonoree, savePackage, saveSettings, saveWording } from "@/lib/admin/actions/details";
 import { templatesFor } from "@/lib/templates";
 import { ageValue, occasionOf } from "@/lib/occasion";
 import { ActionForm } from "@/components/admin/action-form";
@@ -22,7 +22,13 @@ const list = <T,>(v: unknown) => (Array.isArray(v) ? v : []) as T[];
 
 async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) {
   const { slug } = await params;
-  const { wedding: w } = await getWedding(slug);
+  const { wedding: w, supabase } = await getWedding(slug);
+  const [{ data: planRows }, { data: stats }] = await Promise.all([
+    supabase.from("plan_limits").select("level, visitor_limit").order("level"),
+    supabase.from("admin_wedding_stats").select("*").eq("wedding_id", w.id).maybeSingle(),
+  ]);
+  // Before the plan_limits table exists (an older database), still offer the three levels.
+  const plans = planRows?.length ? planRows : [1, 2, 3].map((level) => ({ level, visitor_limit: null as number | null }));
   const hidden = <input type="hidden" name="slug" value={w.slug} />;
   const family = obj(w.family);
   const cover = obj(w.cover_text);
@@ -61,6 +67,44 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
             <Toggle name="wishes_editable" defaultChecked={w.wishes_editable} label="Guests can edit their wish" />
             <Toggle name="public_wishes" defaultChecked={w.public_wishes} label="Open wishes wall" hint="Anyone with the link can read and add wishes, without a personal guest link." />
           </div>
+        </ActionForm>
+      </Card>
+
+      <Card
+        title="Package"
+        description="The level the couple bought sets how many people can open the invitation. Guests with a personal link always can, and so can anyone who has opened it before."
+      >
+        <ActionForm action={savePackage} submitLabel="Save">
+          {hidden}
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Field label="Level">
+              <Select name="plan_level" defaultValue={String(w.plan_level)}>
+                {plans.map((p) => (
+                  <option key={p.level} value={p.level}>
+                    Level {p.level} — {p.visitor_limit ? `${p.visitor_limit.toLocaleString("en")} visitors` : "no visitor limit"}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Visitor limit (optional)" hint="Overrides the level's limit for this invitation only.">
+              <Input name="visitor_limit" type="number" min={1} step={1} defaultValue={w.visitor_limit ?? ""} placeholder="Level's limit" />
+            </Field>
+            <Field label="Closes on (optional)" hint={`In ${w.timezone}. After this, guests see a short notice instead.`}>
+              <Input name="expires_at" type="datetime-local" defaultValue={isoToLocalInput(w.expires_at, w.timezone)} />
+            </Field>
+          </div>
+          {stats && (
+            <p className="mt-4 text-sm text-[#6e645c]">
+              <strong className="font-semibold text-[#2f2925]">{stats.visitors ?? 0}</strong>
+              {stats.visitor_limit ? ` of ${stats.visitor_limit.toLocaleString("en")}` : ""} visitors so far
+              {" · "}
+              {stats.guests_opened ?? 0} of {stats.guests ?? 0} personal links opened
+              {" · "}
+              {stats.rsvp_yes ?? 0} coming ({stats.people_coming ?? 0} people), {stats.rsvp_no ?? 0} not coming
+              {" · "}
+              {stats.wishes ?? 0} wishes
+            </p>
+          )}
         </ActionForm>
       </Card>
 

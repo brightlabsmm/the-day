@@ -41,6 +41,10 @@ import { TheDayFooter } from "@/components/the-day-footer";
 import { SilkPage } from "@/components/templates/silk-page";
 import { TheatrePage } from "@/components/templates/theatre-page";
 import { markOpened } from "./actions";
+import { countVisit } from "./visit-action";
+import { CountVisit } from "@/components/invite/count-visit";
+import { InvitationClosed } from "@/components/invite/invitation-closed";
+import { VISITOR_COOKIE, invitationAccess } from "@/lib/visitors";
 
 /**
  * Link previews (Messenger, Viber, Telegram). Deliberately generic: the
@@ -93,10 +97,17 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
   const token = typeof query.g === "string" ? query.g : undefined;
   // The showcase embeds pages with ?preview=1 so every preview starts at its opening screen.
   const preview = query.preview === "1";
-  const chosen: Locale = resolveLocale(query.lang, (await cookies()).get(LOCALE_COOKIE)?.value);
+  const jar = await cookies();
+  const chosen: Locale = resolveLocale(query.lang, jar.get(LOCALE_COOKIE)?.value);
 
   const invitation = await getInvitation(slug, token);
   if (!invitation) notFound();
+
+  // Package limits: an expired invitation, or a new browser once the visitor limit is reached, sees a
+  // short notice instead. Personal links and returning browsers always open; showcase previews are never limited.
+  const access = preview ? "open" : await invitationAccess(slug, token, jar.get(VISITOR_COOKIE)?.value);
+  if (access !== "open") return <InvitationClosed reason={access} />;
+  const counter = preview ? null : <CountVisit slug={slug} token={token ?? null} action={countVisit} />;
 
   const { wedding, guest } = invitation;
   // A demo can be English only (cover_text.english_only), whatever language the visitor last chose.
@@ -126,6 +137,7 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
     return (
       <>
         {preview && <PreviewScrollbar />}
+        {counter}
         {wedding.music_path && key !== "record" && (
           <MusicPlayer src={mediaUrl(wedding.music_path)} title={wedding.music_title} locale={locale} />
         )}
@@ -183,6 +195,7 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
   return (
     <>
       {preview && <PreviewScrollbar />}
+      {counter}
       <LanguageSwitch locale={locale} />
       {wedding.music_path && (
         <MusicPlayer src={mediaUrl(wedding.music_path)} title={wedding.music_title} locale={locale} />
