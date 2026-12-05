@@ -1,20 +1,33 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { Bell, ChevronRight, Gift, Heart, Plus } from "lucide-react";
+import { BarChart3, Bell, ChevronRight, Gift, Heart, Plus } from "lucide-react";
 import { invitationTitle, occasionOf } from "@/lib/occasion";
 import { requireAdmin } from "@/lib/admin/auth";
+import { summarizeOverview, WEDDING_PAYMENT_LABEL, WEDDING_PAYMENT_TONE } from "@/lib/admin/dashboard";
 import { pick } from "@/lib/admin/schemas";
 import { createBirthday, createWedding } from "@/lib/admin/actions/weddings";
 import { createGiftCampaign } from "@/lib/admin/actions/gifts";
 import { markNotificationsRead } from "@/lib/admin/actions/payments";
 import { TEMPLATES, templatesFor } from "@/lib/templates";
 import { ActionForm } from "@/components/admin/action-form";
-import { Badge, Empty, Field, Input, Loading, PageTitle, Select, StatusBadge } from "@/components/admin/ui";
+import { Badge, Empty, Field, Input, Loading, PageTitle, Select, Stats, StatusBadge } from "@/components/admin/ui";
 
 export default function Dashboard() {
   return (
     <div className="space-y-10">
-      <PageTitle title="Invitations" description="Every wedding and gift invitation. Open one to edit it." />
+      <PageTitle
+        title="Invitations"
+        description="Every wedding and gift invitation. Open one to edit it."
+        action={
+          <Link
+            href="/admin/dashboard"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#ddd1bf] bg-white px-3 py-1.5 text-sm font-medium text-[#2f2925] transition hover:border-[#b8913f] hover:bg-[#fbf6ee]"
+          >
+            <BarChart3 className="size-4 text-[#8a6a2a]" aria-hidden />
+            Analytics &amp; Revenue
+          </Link>
+        }
+      />
       <Suspense fallback={<Loading />}>
         <Notifications />
         <Weddings />
@@ -31,10 +44,11 @@ async function Weddings() {
       .from("weddings")
       .select("id, slug, status, template_key, partner_one_name, partner_two_name, cover_text, plan_level, payment_status, expires_at")
       .order("created_at", { ascending: false }),
-    supabase.from("admin_wedding_stats").select("wedding_id, visitors, visitor_limit, rsvp_yes, rsvp_no"),
+    supabase.from("admin_wedding_stats").select("*"),
   ]);
   const all = data ?? [];
   const stats = new Map((statRows ?? []).map((s) => [s.wedding_id, s]));
+  const overview = summarizeOverview(all, stats);
   const designs = Object.fromEntries(TEMPLATES.map((t) => [t.key, t.name]));
   // Couples first; the showcase demos are kept apart below.
   const weddings = all.filter((w) => !w.slug.startsWith("showcase-"));
@@ -53,7 +67,7 @@ async function Weddings() {
             forSale && (
               <>
                 <Badge tone="gold">Level {w.plan_level}</Badge>
-                <Badge tone={PAYMENT_TONE[w.payment_status] ?? "neutral"}>{PAYMENT_LABEL[w.payment_status] ?? w.payment_status}</Badge>
+                <Badge tone={WEDDING_PAYMENT_TONE[w.payment_status] ?? "neutral"}>{WEDDING_PAYMENT_LABEL[w.payment_status] ?? w.payment_status}</Badge>
                 {st && <Badge>{st.visitors ?? 0}{st.visitor_limit ? ` / ${st.visitor_limit.toLocaleString("en")}` : ""} visitors</Badge>}
                 {st?.visitor_limit ? <LimitBadge used={Math.max(st.visitors ?? 0, (st.rsvp_yes ?? 0) + (st.rsvp_no ?? 0)) / st.visitor_limit} /> : null}
                 {expired && <Badge tone="no">Closed</Badge>}
@@ -68,7 +82,16 @@ async function Weddings() {
   };
 
   return (
-    <Section icon={<Heart className="size-4" aria-hidden />} title="Weddings & birthdays" count={weddings.length}>
+    <>
+      <Stats
+        items={[
+          { label: "Live invitations", value: `${overview.published} / ${overview.total}` },
+          { label: "Total visitors", value: overview.totalVisitors.toLocaleString("en") },
+          { label: "Guests coming", value: overview.totalPeopleComing.toLocaleString("en") },
+          { label: "Pending payments", value: overview.pendingPayments },
+        ]}
+      />
+      <Section icon={<Heart className="size-4" aria-hidden />} title="Weddings & birthdays" count={weddings.length}>
       {weddings.length === 0 ? (
         <Empty>No weddings yet.</Empty>
       ) : (
@@ -139,6 +162,7 @@ async function Weddings() {
         </ActionForm>
       </NewItem>
     </Section>
+    </>
   );
 }
 
@@ -253,8 +277,7 @@ function Section({ icon, title, count, children }: { icon: ReactNode; title: str
   );
 }
 
-const PAYMENT_LABEL: Record<string, string> = { unpaid: "Not paid", deposit: "Deposit", paid: "Paid", refunded: "Refunded" };
-const PAYMENT_TONE: Record<string, "yes" | "no" | "neutral" | "gold"> = { unpaid: "no", deposit: "gold", paid: "yes", refunded: "neutral" };
+
 
 function Tile({ href, status, meta, tag, extra, children }: { href: string; status: string; meta: string; tag?: string; extra?: ReactNode; children: ReactNode }) {
   return (
