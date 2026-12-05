@@ -186,8 +186,8 @@ function config(d: (typeof DEMOS)[number]) {
     monogram: d.mono,
     tagline: { en: d.tag[0], my: d.tag[1] },
     invitation_text: {
-      en: `Together with our families, ${d.one[0]} and ${d.two[0]} joyfully invite you to celebrate their wedding. [Sample wording]`,
-      my: "မိသားစုများနှင့်အတူ ကျွန်ုပ်တို့၏ မင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။ [နမူနာစာသား]",
+      en: `Together with our families, ${d.one[0]} and ${d.two[0]} joyfully invite you to celebrate their wedding.`,
+      my: "မိသားစုများနှင့်အတူ ကျွန်ုပ်တို့၏ မင်္ဂလာအခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။",
     },
     closing_quote: { en: "A day to be kept safe in the heart.", my: "နှလုံးသားထဲမှာ သိမ်းဆည်းထားမယ့် နေ့တစ်နေ့" },
     cover_text: {
@@ -592,7 +592,7 @@ function lettersFixed() {
     monogram: "R&L",
     tagline: { en: "Forever starts here" },
     invitation_text: {
-      en: "We met with a letter and we are marrying with one. Please keep the date, bring your warmest smile, and celebrate with us by the bay. [Sample wording]",
+      en: "We met with a letter and we are marrying with one. Please keep the date, bring your warmest smile, and celebrate with us by the bay.",
     },
     closing_quote: { en: "Yours, always." },
     cover_text: { english_only: true },
@@ -661,8 +661,8 @@ function bloomFixed() {
     monogram: "S",
     tagline: { en: "Our little one turns one", my: "ကျွန်ုပ်တို့ သမီးလေး တစ်နှစ်ပြည့်ပြီ" },
     invitation_text: {
-      en: "One year of giggles, first steps and sleepy cuddles. Please join us for cake, games and lots of love as Sacha turns one. [Sample wording]",
-      my: "ရယ်မောသံ၊ ပထမဆုံး ခြေလှမ်းများနှင့် ပြည့်နှက်ခဲ့သော တစ်နှစ်တာ။ ဆာချာ၏ ပထမ မွေးနေ့ပွဲသို့ ကြွရောက်ပေးကြပါ။ [နမူနာစာသား]",
+      en: "One year of giggles, first steps and sleepy cuddles. Please join us for cake, games and lots of love as Sacha turns one.",
+      my: "ရယ်မောသံ၊ ပထမဆုံး ခြေလှမ်းများနှင့် ပြည့်နှက်ခဲ့သော တစ်နှစ်တာ။ ဆာချာ၏ ပထမ မွေးနေ့ပွဲသို့ ကြွရောက်ပေးကြပါ။",
     },
     closing_quote: { en: "Thank you for loving our little one.", my: "ကျွန်ုပ်တို့ သမီးလေးကို ချစ်ခင်ပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။" },
     // Shown in English only, whatever language the visitor chose.

@@ -54,8 +54,8 @@ async function Preview({ searchParams }: PageProps<"/dev/bloom">) {
       monogram: "S",
       tagline: { en: "Our little one turns one", my: "ကျွန်ုပ်တို့ သမီးလေး တစ်နှစ်ပြည့်ပြီ" },
       invitation_text: {
-        en: "One year of giggles, first steps and sleepy cuddles. Please join us for cake, games and lots of love as Sacha turns one. [Sample wording]",
-        my: "ရယ်မောသံ၊ ပထမဆုံး ခြေလှမ်းများနှင့် ပြည့်နှက်ခဲ့သော တစ်နှစ်တာ။ ဆာချာ၏ ပထမ မွေးနေ့ပွဲသို့ ကြွရောက်ပေးကြပါ။ [နမူနာစာသား]",
+        en: "One year of giggles, first steps and sleepy cuddles. Please join us for cake, games and lots of love as Sacha turns one.",
+        my: "ရယ်မောသံ၊ ပထမဆုံး ခြေလှမ်းများနှင့် ပြည့်နှက်ခဲ့သော တစ်နှစ်တာ။ ဆာချာ၏ ပထမ မွေးနေ့ပွဲသို့ ကြွရောက်ပေးကြပါ။",
       },
       closing_quote: { en: "Thank you for loving our little one.", my: "ကျွန်ုပ်တို့ သမီးလေးကို ချစ်ခင်ပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။" },
       cover_text: {
