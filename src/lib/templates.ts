@@ -153,8 +153,16 @@ export function templateKey(value: unknown): TemplateKey {
 export const occasionOfTemplate = (key: string): Occasion =>
   (TEMPLATES.find((t) => t.key === key) as { occasion?: Occasion } | undefined)?.occasion ?? "wedding";
 
-/** The designs a wedding or a birthday can choose from. */
-export const templatesFor = (occasion: Occasion) => TEMPLATES.filter((t) => occasionOfTemplate(t.key) === occasion);
+/**
+ * The designs we offer now: shown on the home page and /showcase, and offered for new invitations.
+ * Every other design keeps working for invitations that already use it.
+ */
+export const OFFERED_KEYS: readonly TemplateKey[] = ["garden", "ribbon", "renewal", "scrapbook", "letters", "shwezawa", "bloom"];
+export const OFFERED_TEMPLATES = TEMPLATES.filter((t) => OFFERED_KEYS.includes(t.key));
+
+/** The designs a wedding or a birthday can choose from: the offered ones, plus `current` so an invitation can keep its own. */
+export const templatesFor = (occasion: Occasion, current?: string) =>
+  TEMPLATES.filter((t) => occasionOfTemplate(t.key) === occasion && (OFFERED_KEYS.includes(t.key) || t.key === current));
 
 /** The design to show: the chosen one when it suits the occasion, otherwise that occasion's default. */
 export function templateFor(value: unknown, occasion: Occasion): TemplateKey {

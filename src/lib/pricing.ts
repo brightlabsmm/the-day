@@ -31,7 +31,7 @@ export const LEVELS: Level[] = [
     rounds: 3,
     intro: "What’s included",
     features: [
-      "Your choice of 16 designs",
+      "Your choice of 7 designs",
       "In Burmese, English and more",
       "A countdown and your schedule",
       "Up to 8 of your photos",

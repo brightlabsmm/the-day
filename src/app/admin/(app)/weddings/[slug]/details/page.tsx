@@ -64,7 +64,7 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Page design" hint={<>See every design at <a href="/showcase" target="_blank" className="underline">/showcase</a>.</>}>
               <Select name="template_key" defaultValue={w.template_key}>
-                {templatesFor(birthday ? "birthday" : "wedding").map((t) => (
+                {templatesFor(birthday ? "birthday" : "wedding", w.template_key).map((t) => (
                   <option key={t.key} value={t.key}>
                     {t.name} — {t.mood}
                   </option>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TEMPLATES, occasionOfTemplate } from "@/lib/templates";
+import { OFFERED_TEMPLATES, occasionOfTemplate } from "@/lib/templates";
 import { ShowcaseGallery, type ShowcaseDesign } from "@/components/showcase/gallery";
 import "../landing.css";
 import { MESSENGER_URL } from "@/components/site-chrome";
@@ -12,27 +12,16 @@ export const metadata: Metadata = {
   alternates: { canonical: "/showcase" },
 };
 
-const LOTUS_SANCTUARY_DESIGN: ShowcaseDesign = {
-  key: "lotus-sanctuary",
-  name: "The Lotus Sanctuary",
-  mood: "Sacred Pond · 12 Launch Blessings · Interactive Pollen",
-  blurb: "A mystical night pond with twelve sacred blessings to unlock. Tap blooming lotus petals, explore the celestial astrolabe, or draw oracle cards with rising pollen animations, singing bowl chimes, and a wax-sealed VIP invitation pass.",
-  category: "gift",
-  previewUrl: "/g/lotus-sanctuary",
-  viewUrl: "/g/lotus-sanctuary",
-};
-
-/** Live previews of every design, including wedding invitations and gift sanctuaries. */
+/** Live previews of the designs we offer now. */
 export default function ShowcasePage() {
   const designs: ShowcaseDesign[] = [
-    ...TEMPLATES.map((t) => ({
+    ...OFFERED_TEMPLATES.map((t) => ({
       key: t.key,
       name: t.name,
       mood: t.mood,
       blurb: t.blurb,
       category: occasionOfTemplate(t.key),
     })),
-    LOTUS_SANCTUARY_DESIGN,
   ];
 
   return (
@@ -46,7 +35,7 @@ export default function ShowcasePage() {
           <p className="label-caps text-xs text-[#8a7766]">{designs.length} designs</p>
           <h1 className="font-display mt-3 text-[clamp(2rem,6vw,3.6rem)] leading-tight font-semibold">Choose your invitation</h1>
           <p className="mx-auto mt-4 max-w-xl text-[1.05rem] text-[#6e5f53] sm:text-lg">
-            {designs.length} interactive designs for weddings, birthdays and every celebration, plus sacred gift sanctuaries, in Burmese, English and more. Switch the screen size to see how each one adapts.
+            {designs.length} interactive designs for weddings, birthdays and every celebration, in Burmese, English and more. Switch the screen size to see how each one adapts.
           </p>
         </header>
 

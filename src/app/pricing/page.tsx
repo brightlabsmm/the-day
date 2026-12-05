@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 /** Rows of the comparison table: true / false, or text per level. */
 const COMPARE: { label: string; values: [boolean | string, boolean | string, boolean | string] }[] = [
-  { label: "Your choice of 16 designs", values: [true, true, true] },
+  { label: "Your choice of 7 designs", values: [true, true, true] },
   { label: "Burmese, English and more", values: [true, true, true] },
   { label: "Countdown and schedule", values: [true, true, true] },
   { label: "Photos", values: ["Up to 8", "Up to 8", "Up to 8"] },

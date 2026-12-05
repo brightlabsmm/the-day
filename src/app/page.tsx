@@ -9,7 +9,7 @@ import { LandingFooter } from "@/components/landing-footer";
 import { fmt, startingPrice, LEVELS, type Currency } from "@/lib/pricing";
 import { Levels } from "@/components/pricing-levels";
 import { visitorCurrency } from "@/lib/currency";
-import { TEMPLATES as DESIGNS } from "@/lib/templates";
+import { OFFERED_TEMPLATES as DESIGNS } from "@/lib/templates";
 import { TemplateCarousel, type TemplateCard } from "@/components/landing-carousel";
 import { FACEBOOK_URL, MESSENGER_URL } from "@/components/site-chrome";
 import { SITE_URL } from "@/lib/site";
