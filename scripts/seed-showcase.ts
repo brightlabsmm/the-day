@@ -665,7 +665,8 @@ function bloomFixed() {
       my: "ရယ်မောသံ၊ ပထမဆုံး ခြေလှမ်းများနှင့် ပြည့်နှက်ခဲ့သော တစ်နှစ်တာ။ ဆာချာ၏ ပထမ မွေးနေ့ပွဲသို့ ကြွရောက်ပေးကြပါ။ [နမူနာစာသား]",
     },
     closing_quote: { en: "Thank you for loving our little one.", my: "ကျွန်ုပ်တို့ သမီးလေးကို ချစ်ခင်ပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။" },
-    cover_text: { occasion: "birthday", age: { en: "1st", my: "ပထမ" }, rsvp_contact: "+95 9 123 456 789" },
+    // Shown in English only, whatever language the visitor chose.
+    cover_text: { occasion: "birthday", age: { en: "1st", my: "ပထမ" }, rsvp_contact: "+95 9 123 456 789", english_only: true },
     dress_code: {},
     good_to_know: [],
     seating_enabled: false,
