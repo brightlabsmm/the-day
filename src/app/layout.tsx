@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cinzel, Cormorant_Garamond, Dancing_Script, Gaegu, Cutive, DM_Mono, Great_Vibes, Jost, Mea_Culpa, League_Gothic, Libre_Caslon_Text, Mr_Dafoe, Noto_Serif_Myanmar, Pacifico, Padauk, Playfair_Display, Sacramento, Special_Elite, Yellowtail } from "next/font/google";
 import "./globals.css";
+// The scroll-reveal entrances used by the landing page. Every design's own CSS (templates.css) loads only on invitations.
+import "./reveal.css";
 import { SITE_URL } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
