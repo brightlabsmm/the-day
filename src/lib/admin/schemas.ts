@@ -26,3 +26,7 @@ export const fail = (message: string): NonNullable<ActionResult> => ({ ok: false
 export const checked = (form: FormData, name: string) => form.get(name) === "on";
 /** Reads a text field, trimmed and cut to `max` characters. */
 export const text = (form: FormData, name: string, max: number) => String(form.get(name) ?? "").trim().slice(0, max);
+
+/** How far a couple has paid; recorded by an owner (payment happens outside the app). */
+export const PAYMENT_STATUSES = ["unpaid", "deposit", "paid", "refunded"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];

@@ -24,29 +24,58 @@ export default function Dashboard() {
 
 async function Weddings() {
   const { supabase } = await requireAdmin();
-  const { data } = await supabase.from("weddings").select("slug, status, template_key, partner_one_name, partner_two_name, cover_text").order("created_at", { ascending: false });
-  const weddings = data ?? [];
+  const [{ data }, { data: statRows }] = await Promise.all([
+    supabase
+      .from("weddings")
+      .select("id, slug, status, template_key, partner_one_name, partner_two_name, cover_text, plan_level, payment_status, expires_at")
+      .order("created_at", { ascending: false }),
+    supabase.from("admin_wedding_stats").select("wedding_id, visitors, visitor_limit"),
+  ]);
+  const all = data ?? [];
+  const stats = new Map((statRows ?? []).map((s) => [s.wedding_id, s]));
   const designs = Object.fromEntries(TEMPLATES.map((t) => [t.key, t.name]));
+  // Couples first; the showcase demos are kept apart below.
+  const weddings = all.filter((w) => !w.slug.startsWith("showcase-"));
+  const demos = all.filter((w) => w.slug.startsWith("showcase-"));
+  const tile = (w: (typeof all)[number], forSale: boolean) => {
+    const st = stats.get(w.id);
+    const expired = w.expires_at !== null && new Date(w.expires_at) <= new Date();
+    return (
+      <li key={w.slug}>
+        <Tile
+          href={`/admin/weddings/${w.slug}`}
+          status={w.status}
+          tag={occasionOf(w.cover_text) === "birthday" ? "Birthday" : undefined}
+          meta={`/w/${w.slug} · ${designs[w.template_key] ?? w.template_key}`}
+          extra={
+            forSale && (
+              <>
+                <Badge tone="gold">Level {w.plan_level}</Badge>
+                <Badge tone={PAYMENT_TONE[w.payment_status] ?? "neutral"}>{PAYMENT_LABEL[w.payment_status] ?? w.payment_status}</Badge>
+                {st && <Badge>{st.visitors ?? 0}{st.visitor_limit ? ` / ${st.visitor_limit.toLocaleString("en")}` : ""} visitors</Badge>}
+                {expired && <Badge tone="no">Closed</Badge>}
+              </>
+            )
+          }
+        >
+          {invitationTitle(w, "en") || "Untitled"}
+        </Tile>
+      </li>
+    );
+  };
 
   return (
     <Section icon={<Heart className="size-4" aria-hidden />} title="Weddings & birthdays" count={weddings.length}>
       {weddings.length === 0 ? (
         <Empty>No weddings yet.</Empty>
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {weddings.map((w) => (
-            <li key={w.slug}>
-              <Tile
-                href={`/admin/weddings/${w.slug}`}
-                status={w.status}
-                tag={occasionOf(w.cover_text) === "birthday" ? "Birthday" : undefined}
-                meta={`/w/${w.slug} · ${designs[w.template_key] ?? w.template_key}`}
-              >
-                {invitationTitle(w, "en") || "Untitled"}
-              </Tile>
-            </li>
-          ))}
-        </ul>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{weddings.map((w) => tile(w, true))}</ul>
+      )}
+      {demos.length > 0 && (
+        <details className="group">
+          <summary className="cursor-pointer text-sm text-[#8a7f75] hover:text-[#2f2925]">Showcase demos ({demos.length})</summary>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{demos.map((w) => tile(w, false))}</ul>
+        </details>
       )}
       <NewItem label="New wedding">
         <ActionForm action={createWedding} submitLabel="Create wedding">
@@ -70,6 +99,10 @@ async function Weddings() {
               <Input name="slug" maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="aung-and-may" />
             </Field>
           </div>
+          <label className="mt-3 flex items-center gap-2 text-sm text-[#5c524b]">
+            <input type="checkbox" name="from_showcase" defaultChecked className="size-4 accent-[#2f2925]" />
+            Start with the design’s sample wording and schedule (from its showcase demo; no photos)
+          </label>
           <p className="mt-3 text-xs text-[#8a7f75]">It starts as a draft; fill in the rest on the next page.</p>
         </ActionForm>
       </NewItem>
@@ -95,6 +128,10 @@ async function Weddings() {
               <Input name="slug" maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="sacha-turns-one" />
             </Field>
           </div>
+          <label className="mt-3 flex items-center gap-2 text-sm text-[#5c524b]">
+            <input type="checkbox" name="from_showcase" defaultChecked className="size-4 accent-[#2f2925]" />
+            Start with the design’s sample wording and schedule (from its showcase demo; no photos)
+          </label>
           <p className="mt-3 text-xs text-[#8a7f75]">It starts as a draft; add the Burmese name, the party and photos on the next pages.</p>
         </ActionForm>
       </NewItem>
@@ -151,7 +188,10 @@ function Section({ icon, title, count, children }: { icon: ReactNode; title: str
   );
 }
 
-function Tile({ href, status, meta, tag, children }: { href: string; status: string; meta: string; tag?: string; children: ReactNode }) {
+const PAYMENT_LABEL: Record<string, string> = { unpaid: "Not paid", deposit: "Deposit", paid: "Paid", refunded: "Refunded" };
+const PAYMENT_TONE: Record<string, "yes" | "no" | "neutral" | "gold"> = { unpaid: "no", deposit: "gold", paid: "yes", refunded: "neutral" };
+
+function Tile({ href, status, meta, tag, extra, children }: { href: string; status: string; meta: string; tag?: string; extra?: ReactNode; children: ReactNode }) {
   return (
     <Link
       href={href}
@@ -160,9 +200,10 @@ function Tile({ href, status, meta, tag, children }: { href: string; status: str
       <div className="min-w-0">
         <p className="font-display truncate text-xl leading-snug font-semibold">{children}</p>
         <p className="mt-1 truncate text-xs text-[#8a7f75]">{meta}</p>
-        <div className="mt-3 flex gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           <StatusBadge status={status} />
           {tag && <Badge tone="gold">{tag}</Badge>}
+          {extra}
         </div>
       </div>
       <ChevronRight className="mt-1 size-4 shrink-0 text-[#b8a894] transition group-hover:translate-x-0.5 group-hover:text-[#8a6a2a]" aria-hidden />
