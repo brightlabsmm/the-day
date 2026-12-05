@@ -117,6 +117,12 @@ Open wishes walls rely on a honeypot field, a 30-second cooldown per browser and
 
 An account can use the admin only if it has a row in `admin_users`.
 
+### Payments and starting from a showcase design
+
+- **Details → Package** also records **payment** (not paid yet, deposit, paid in full, refunded) and a note (amount, how, reference). Payment happens outside the app; marking it paid stamps the date. Only owners can change it.
+- **New wedding / New birthday** can **start with the design’s sample wording and schedule**: it copies that design’s showcase demo (wording, events, dress code, FAQ, story, tips, look) into a new draft under the couple’s names, without its photos, music or gift QR codes, and without showcase-only settings (English only, The Day’s contact line). The admin then edits it.
+- The **Invitations** list shows couples first, each with its package level, payment and visitors; the showcase demos are kept apart below.
+
 ### Roles, two-step sign-in and the change log
 
 - **Roles** (`admin_users.role`): an **owner** can do everything; an **editor** can add and change content but cannot delete anything (events, photos, guests, sign-ups) or change a couple's package. The database enforces this (delete policies use `is_owner()`, and a trigger guards `plan_level`, `visitor_limit`, `expires_at`); the admin shows a plain message instead.

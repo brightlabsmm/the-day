@@ -4,7 +4,7 @@ import type { Database } from "@/lib/supabase/database.types";
 import { templateFor } from "@/lib/templates";
 import { occasionOf } from "@/lib/occasion";
 import { dressCodeFromForm, faqFromForm, i18nFromForm, localInputToIso, storyFromForm, tipsFromForm } from "../forms";
-import { checked, fail, ok, Status, text, type ActionResult } from "../schemas";
+import { checked, fail, ok, PAYMENT_STATUSES, Status, text, type ActionResult, type PaymentStatus } from "../schemas";
 import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
 import { requireAdmin } from "../auth";
 
@@ -96,9 +96,15 @@ export async function savePackage(_prev: ActionResult, form: FormData): Promise<
     const expiresText = text(form, "expires_at", 20);
     const expires = expiresText ? localInputToIso(expiresText, w.timezone) : null;
     if (expiresText && !expires) return fail("That closing date and time could not be read.");
-    return { plan_level: level, visitor_limit: limit, expires_at: expires };
+    const payment = String(form.get("payment_status") ?? "");
+    if (!PAYMENT_STATUSES.includes(payment as PaymentStatus)) return fail("Choose a payment status.");
+    const note = text(form, "payment_note", 500) || null;
+    // Stamp the first time it is marked paid; clear it if it is no longer paid.
+    const paidAt = payment === "paid" ? (w.payment_status === "paid" ? w.paid_at : new Date().toISOString()) : null;
+    return { plan_level: level, visitor_limit: limit, expires_at: expires, payment_status: payment, payment_note: note, paid_at: paidAt };
   });
 }
+
 
 /** Design, publishing and which sections guests see. */
 export async function saveSettings(_prev: ActionResult, form: FormData): Promise<ActionResult> {

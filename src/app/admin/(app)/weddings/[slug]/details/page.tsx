@@ -92,6 +92,17 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
             <Field label="Closes on (optional)" hint={`In ${w.timezone}. After this, guests see a short notice instead.`}>
               <Input name="expires_at" type="datetime-local" defaultValue={isoToLocalInput(w.expires_at, w.timezone)} />
             </Field>
+            <Field label="Payment" hint={w.paid_at ? `Marked paid ${new Date(w.paid_at).toLocaleDateString("en-GB", { timeZone: w.timezone, dateStyle: "medium" })}.` : "Recorded by an owner."}>
+              <Select name="payment_status" defaultValue={w.payment_status}>
+                <option value="unpaid">Not paid yet</option>
+                <option value="deposit">Deposit paid</option>
+                <option value="paid">Paid in full</option>
+                <option value="refunded">Refunded</option>
+              </Select>
+            </Field>
+            <Field label="Payment note (optional)" hint="Amount, how it was paid, reference…" className="sm:col-span-2">
+              <Input name="payment_note" maxLength={500} defaultValue={w.payment_note ?? ""} placeholder="210,000 MMK by KBZPay, 5 Dec" />
+            </Field>
           </div>
           {stats && (
             <p className="mt-4 text-sm text-[#6e645c]">
