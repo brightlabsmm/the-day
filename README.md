@@ -58,6 +58,9 @@ Then open <http://localhost:3000/w/thukha-maythet?g=ko-aung-7k2f> for the demo i
 | `pnpm import:wedding <folder>` | Create or update a real wedding from `wedding.json` plus its image files (see below) |
 | `pnpm seed:admin` | Create or reset the local dev admin (local Supabase only) |
 | `pnpm check:db` | Sanity-check the database setup |
+| `pnpm backup:production` | Read-only backup of production: every table as JSON and the media bucket (see below) |
+| `pnpm test:visual` / `test:visual:baseline` | Pixel comparison of every design and the public pages against production |
+| `pnpm showcase:posters [base-url] [keys…]` | Pictures of each design's opening screen for `/showcase` |
 
 ## Page designs
 
@@ -98,7 +101,7 @@ pnpm import:wedding private/<couple>
 
 Leave `slug` out of a new couple's `wedding.json`: the first import gives them a random 12-character link code (for example `/w/g4tc58rfan5e`, so the link does not show their names and cannot be guessed) and writes it back into the file, so later imports update the same wedding. Keep that file; the code is how the wedding is found.
 
-`wedding.json` holds names, `template_key`, an optional `music` file (mp3, m4a, aac or ogg), texts (`{"my": "...", "en": "..."}`), `good_to_know`, `seating_enabled` and `guests` (`[{"name", "name_my", "table"}]`), `cover_text` (top corner labels, script line and footer printed on the card), events (times in the wedding's timezone), photos and gift QR images. The script writes to whatever `NEXT_PUBLIC_SUPABASE_URL` points at, so use `.env.local` values for the project you mean. Re-running replaces events, photos and gift images but keeps guests and wishes. QR codes photographed from print need a white margin around them to scan; check each one with a phone before publishing.
+`wedding.json` holds names, `template_key`, an optional `music` file (mp3, m4a, aac or ogg), texts (`{"my": "...", "en": "..."}`), `good_to_know`, `seating_enabled` and `guests` (`[{"name", "name_my", "table"}]`), `cover_text` (top corner labels, script line and footer printed on the card), events (times in the wedding's timezone), photos and gift QR images. The script writes to whatever `NEXT_PUBLIC_SUPABASE_URL` points at; for production use `.env.ops-production` and `CONFIRM_TARGET` (see Environments, backups and safety). Re-running replaces events, photos and gift images but keeps guests and wishes. QR codes photographed from print need a white margin around them to scan; check each one with a phone before publishing.
 
 Open wishes walls rely on a honeypot field, a 30-second cooldown per browser and a limit of 30 public wishes per 10 minutes per wedding. Hide anything unwanted from the **Wishes** tab in the admin.
 
@@ -129,6 +132,26 @@ An account can use the admin only if it has a row in `admin_users`.
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `NEXT_PUBLIC_SITE_URL`: the public origin, used for link previews and copied guest links
 4. Keep `SUPABASE_SECRET_KEY` out of the deployed app; it is only for local scripts.
+
+## Environments, backups and safety
+
+Production holds real couples' guests, wishes and photos. Three rules keep it safe:
+
+- **Local work never points at production.** `.env` / `.env.local` should hold a local stack or a staging project. Production keys live only in Vercel and, for the backup and for real imports, in `.env.ops-production` (gitignored, never shared).
+- **Scripts that write refuse a hosted project unless it is named.** `import:wedding`, `seed:*` and `check:db` stop when `NEXT_PUBLIC_SUPABASE_URL` is not local, unless `CONFIRM_TARGET` is that project's ref. Back up first:
+
+  ```powershell
+  pnpm backup:production
+  $env:CONFIRM_TARGET = "<project-ref>"; pnpm exec tsx --env-file=.env.ops-production scripts/import-wedding.ts private/<couple>
+  ```
+
+- **Back up before any change to production data or schema, and daily while on the free plan** (it keeps no backups of its own). `pnpm backup:production` saves every table as JSON into `<BACKUP_DIR>/<project-ref>/<date-time>/` and mirrors the media bucket into `<BACKUP_DIR>/<project-ref>/media/`, downloading only new files. `BACKUP_DIR` defaults to `~/the-day-backups`; keep it outside the repository. It does not save functions, policies or the auth schema; for a full restorable copy also run `pg_dump` with the connection string from the dashboard (**Connect → Session pooler**), which asks for the database password:
+
+  ```powershell
+  & "C:\Program Files\PostgreSQL\18\bin\pg_dump.exe" "host=<pooler-host> port=5432 dbname=postgres user=postgres.<project-ref> sslmode=require" --schema=public --format=custom --no-owner --no-privileges -f <BACKUP_DIR>\public.dump
+  ```
+
+Every push and pull request runs CI (`.github/workflows/ci.yml`): typecheck, lint and tests, including a test that every table created in `supabase/migrations/` turns on row level security.
 
 ## Notes
 

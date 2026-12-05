@@ -8,6 +8,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { assertWriteTarget } from "./lib/target";
 
 const WEDDING_ID = "00000000-0000-4000-8000-000000000001";
 const DIR = path.join(process.cwd(), "supabase/seed-media");
@@ -28,6 +29,7 @@ const MIME: Record<string, string> = { ".jpg": "image/jpeg", ".jpeg": "image/jpe
 
 async function main() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  assertWriteTarget(url);
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY (see .env.local)");
   const db = createClient(url, key, { auth: { persistSession: false } });
