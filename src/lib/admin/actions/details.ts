@@ -4,7 +4,9 @@ import type { Database } from "@/lib/supabase/database.types";
 import { templateFor } from "@/lib/templates";
 import { occasionOf } from "@/lib/occasion";
 import { dressCodeFromForm, faqFromForm, i18nFromForm, localInputToIso, storyFromForm, tipsFromForm } from "../forms";
-import { checked, fail, ok, PAYMENT_STATUSES, Status, text, type ActionResult, type PaymentStatus } from "../schemas";
+import { checked, fail, ok, PAYMENT_STATUSES, Slug, Status, text, type ActionResult, type PaymentStatus } from "../schemas";
+import { redirect } from "next/navigation";
+import { RESERVED_SLUGS } from "@/lib/site";
 import { dbFail, ownerOnly, refreshWedding, weddingFromForm } from "./context";
 import { requireAdmin } from "../auth";
 
@@ -151,4 +153,23 @@ export async function saveExtras(_prev: ActionResult, form: FormData): Promise<A
     faq: faqFromForm(form),
     good_to_know: tipsFromForm(form),
   }));
+}
+
+/**
+ * Changes the invitation's link code (owners only). The old code keeps working: the database keeps
+ * it as an alias and guests who open it are sent to the new one.
+ */
+export async function saveLink(_prev: ActionResult, form: FormData): Promise<ActionResult> {
+  const { role } = await requireAdmin();
+  if (role !== "owner") return ownerOnly("change a link");
+  const ctx = await weddingFromForm(form);
+  if (ctx.error) return ctx.error;
+  const next = Slug.safeParse(text(form, "new_slug", 60).toLowerCase());
+  if (!next.success) return fail("A link code uses lowercase letters, numbers and dashes only, like aung-and-may.");
+  if (RESERVED_SLUGS.has(next.data)) return fail("That word is kept for the site's own pages. Choose another link code.");
+  if (next.data === ctx.wedding.slug) return ok("No change");
+  const { error } = await ctx.supabase.from("weddings").update({ slug: next.data }).eq("id", ctx.wedding.id);
+  if (error) return fail(error.code === "23505" ? "That link code is already used by another invitation." : `Could not change the link: ${error.message}`);
+  refreshWedding();
+  redirect(`/admin/weddings/${next.data}/details`);
 }

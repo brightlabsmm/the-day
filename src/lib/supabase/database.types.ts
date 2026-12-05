@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "admin_notifications": {
+            "wedding_slug_aliases": {
+                  Row: {
+                    "created_at": string,"slug": string,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"slug": string,"wedding_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"slug"?: string,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"admin_notifications": {
                   Row: {
                     "count": number,"created_at": string,"id": number,"kind": string,"limit_at": number,"read_at": string | null,"wedding_id": string
                   }
@@ -312,7 +326,10 @@ isOneToOne: false
             }
           }
           Functions: {
-            "copy_wedding":
+            "resolve_wedding_alias":
+{ Args: { "p_slug": string }; Returns: string | null
+                           },
+"copy_wedding":
 { Args: { "p_from": string,"p_slug": string,"p_one": Json,"p_two": Json }; Returns: string
                            },
 "create_gift_campaign":

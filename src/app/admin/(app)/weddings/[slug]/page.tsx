@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Trash2 } from "lucide-react";
-import { getWedding, siteUrl, formatWhen } from "@/lib/admin/data";
+import { getWedding, formatWhen } from "@/lib/admin/data";
+import { invitationUrl } from "@/lib/site";
 import { addGuest, deleteGuest, setGuestTable } from "@/lib/admin/actions/guests";
 import { ActionForm, CopyButton, SubmitButton } from "@/components/admin/action-form";
 import { Badge, Card, Empty, Field, Input, Loading, Stats } from "@/components/admin/ui";
@@ -24,7 +25,6 @@ async function Guests({ params }: PageProps<"/admin/weddings/[slug]">) {
   const guests = data ?? [];
   const opened = guests.filter((g) => g.opened_at).length;
   const seated = guests.filter((g) => g.table_name).length;
-  const site = siteUrl();
 
   return (
     <div className="space-y-6">
@@ -63,7 +63,7 @@ async function Guests({ params }: PageProps<"/admin/weddings/[slug]">) {
         ) : (
           <ul className="-mx-5 -my-5 divide-y divide-[#efe6d8]">
             {guests.map((g) => {
-              const link = (lang: "my" | "en") => `${site}/w/${w.slug}?g=${g.token}&lang=${lang}`;
+              const link = (lang: "my" | "en") => invitationUrl(w.slug, `g=${g.token}&lang=${lang}`);
               return (
                 <li key={g.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-4">
                   <div className="min-w-[12rem] flex-1">

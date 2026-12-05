@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/locale";
 import { getInvitation } from "@/lib/invitation";
 import type { Locale } from "@/lib/i18n/numerals";
@@ -44,7 +44,7 @@ import { markOpened } from "./actions";
 import { countVisit } from "./visit-action";
 import { CountVisit } from "@/components/invite/count-visit";
 import { InvitationClosed } from "@/components/invite/invitation-closed";
-import { VISITOR_COOKIE, invitationAccess } from "@/lib/visitors";
+import { VISITOR_COOKIE, currentSlugFor, invitationAccess } from "@/lib/visitors";
 
 /**
  * Link previews (Messenger, Viber, Telegram). Deliberately generic: the
@@ -101,7 +101,15 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
   const chosen: Locale = resolveLocale(query.lang, jar.get(LOCALE_COOKIE)?.value);
 
   const invitation = await getInvitation(slug, token);
-  if (!invitation) notFound();
+  if (!invitation) {
+    // An earlier link code of an invitation whose link was changed: send guests to the current one.
+    const current = await currentSlugFor(slug);
+    if (current) {
+      const rest = new URLSearchParams(Object.entries(query).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : [])));
+      permanentRedirect(`/w/${current}${rest.size ? `?${rest}` : ""}`);
+    }
+    notFound();
+  }
 
   // After its closing date an invitation shows guests a short notice until an admin reopens it. Visitor
   // limits never close it: admins are notified instead. Showcase previews are never closed or counted.

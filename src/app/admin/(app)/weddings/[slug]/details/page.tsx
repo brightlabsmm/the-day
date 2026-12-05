@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { getWedding } from "@/lib/admin/data";
 import { colorsToText, faqToText, isoToLocalInput, storyToText, tipsToText } from "@/lib/admin/forms";
-import { saveCouple, saveExtras, saveHonoree, savePackage, saveSettings, saveWording } from "@/lib/admin/actions/details";
+import { saveCouple, saveExtras, saveHonoree, saveLink, savePackage, saveSettings, saveWording } from "@/lib/admin/actions/details";
+import { invitationUrl } from "@/lib/site";
 import { templatesFor } from "@/lib/templates";
 import { ageValue, occasionOf } from "@/lib/occasion";
 import { ActionForm } from "@/components/admin/action-form";
@@ -24,9 +25,10 @@ const list = <T,>(v: unknown) => (Array.isArray(v) ? v : []) as T[];
 async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) {
   const { slug } = await params;
   const { wedding: w, supabase } = await getWedding(slug);
-  const [{ data: planRows }, { data: stats }] = await Promise.all([
+  const [{ data: planRows }, { data: stats }, { data: aliases }] = await Promise.all([
     supabase.from("plan_limits").select("level, visitor_limit").order("level"),
     supabase.from("admin_wedding_stats").select("*").eq("wedding_id", w.id).maybeSingle(),
+    supabase.from("wedding_slug_aliases").select("slug").eq("wedding_id", w.id).order("created_at"),
   ]);
   // Before the plan_limits table exists (an older database), still offer the three levels.
   const plans = planRows?.length ? planRows : [1, 2, 3].map((level) => ({ level, visitor_limit: null as number | null }));
@@ -41,6 +43,19 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
 
   return (
     <div className="grid gap-6">
+      <Card title="Link" description="The address guests open. Changing it keeps every earlier link working: they are sent to the new one.">
+        <ActionForm action={saveLink} submitLabel="Change link">
+          {hidden}
+          <p className="mb-3 text-sm break-all text-[#2f2925]">{invitationUrl(w.slug)}</p>
+          <Field label="Link code" hint="Lowercase letters, numbers and dashes, e.g. aung-and-may. Only owners can change it.">
+            <Input name="new_slug" defaultValue={w.slug} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" required className="max-w-80" />
+          </Field>
+          {aliases && aliases.length > 0 && (
+            <p className="mt-3 text-xs text-[#8a7f75]">Earlier links that still work: {aliases.map((a) => a.slug).join(", ")}</p>
+          )}
+        </ActionForm>
+      </Card>
+
       <Card title="Design & visibility" description="Which design guests see, whether the invitation is live, and its optional sections.">
         <ActionForm action={saveSettings} submitLabel="Save">
           {hidden}
