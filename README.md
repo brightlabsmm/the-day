@@ -157,6 +157,28 @@ An account can use the admin only if it has a row in `admin_users`.
    - `NEXT_PUBLIC_SITE_URL`: the public origin, used for link previews and copied guest links
 4. `SUPABASE_SECRET_KEY` is used on the server only, for visitor counting (see Packages, visitor limits and closing dates); never give it a `NEXT_PUBLIC_` name.
 
+### Invitation address (subdomain)
+
+Customers' invitations can live on their own address, apart from the main site, for example `https://invite.example.com/aung-and-may` instead of `https://the-day.brightlabsmm.com/w/aung-and-may`. Without it, everything works as before on `/w/<code>`.
+
+1. Pick the subdomain (for example `invite.brightlabsmm.com`). It is printed on every shared link, so choose it once.
+2. **Vercel** → the project → Settings → Domains → add the subdomain to the production deployment.
+3. **DNS** (wherever `brightlabsmm.com` is managed): add the record Vercel shows, normally `CNAME invite → cname.vercel-dns.com`. Vercel issues the certificate itself.
+4. **Vercel** → Settings → Environment Variables (Production): `NEXT_PUBLIC_INVITE_ORIGIN=https://invite.brightlabsmm.com` (no trailing slash), then redeploy: `NEXT_PUBLIC_*` values are built into the pages.
+5. Check: `https://invite…/<code>` opens the invitation, `https://invite…/admin` sends you to the main site, and an old `https://the-day…/w/<code>` link still opens.
+
+What it does (`src/proxy.ts`): on the invitation address, `/<code>` is served by `/w/<code>`; the pages' own files (`/_next/`, `/w/`, `/g/`, images, posters) pass through; anything else redirects to the main site, so the admin never runs there. Copied guest links in the admin and the showcase previews use the invitation address once it is set.
+
+### Custom links
+
+An owner can change an invitation's link code (admin → the invitation → Details → **Link**), for example from `g4tc58rfan5e` to `aung-and-may`. Every earlier code is kept in `wedding_slug_aliases` and redirects permanently to the current one, so links already sent in Messenger, Viber or print keep working. A code another invitation still answers to cannot be taken, and codes of drafts do not redirect.
+
+Link codes are lowercase letters, numbers and dashes, at most 60 characters. These names are reserved because the site uses them: `admin`, `w`, `g`, `api`, `dev`, `showcase`, `pricing`, `landing`, `brand`, `backgrounds`, `new` (`RESERVED_SLUGS` in `src/lib/site.ts`; add any new top-level route there).
+
+### Styles
+
+Each design's CSS (`src/app/templates.css`) loads only on invitations (`src/app/w/[slug]/layout.tsx`, `src/app/dev/layout.tsx`), so the landing, showcase, pricing and admin pages stay light. The scroll-reveal entrances that the landing page also uses are copied into `src/app/reveal.css`, loaded everywhere; keep the two copies in step.
+
 ## Environments, backups and safety
 
 Production holds real couples' guests, wishes and photos. Three rules keep it safe:
