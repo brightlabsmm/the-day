@@ -5,7 +5,7 @@ import { Suspense, type CSSProperties, type ReactNode } from "react";
 import "./landing.css";
 import { Reveal } from "@/components/templates/reveal";
 import { LandingNav } from "@/components/landing-nav";
-import { CurrentYear } from "@/components/current-year";
+import { LandingFooter } from "@/components/landing-footer";
 import { fmt, startingPrice, LEVELS, type Currency } from "@/lib/pricing";
 import { Levels } from "@/components/pricing-levels";
 import { visitorCurrency } from "@/lib/currency";
@@ -487,25 +487,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="lx-footer">
-        <div className="lx-wrap lx-footer-in">
-          <a href="#top" className="flex items-baseline gap-2.5">
-            <span className="script text-[1.9rem] leading-none text-[#3b3632]">The Day</span>
-            <span className="caps2 text-[0.68rem] text-[#5c524b]">Digital Invitations</span>
-          </a>
-          <nav className="font-display" aria-label="Footer">
-            <Link href="/showcase">Designs</Link>
-            <a href="#pricing">Pricing</a>
-            <a href="#faq">FAQ</a>
-            <a href={MESSENGER_URL} target="_blank" rel="noopener noreferrer">
-              Messenger
-            </a>
-          </nav>
-          <p className="text-sm text-[#5c524b]">
-            &copy; <CurrentYear /> The Day. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <LandingFooter />
     </div>
   );
 }

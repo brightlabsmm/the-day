@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { TEMPLATES, occasionOfTemplate } from "@/lib/templates";
 import { ShowcaseGallery, type ShowcaseDesign } from "@/components/showcase/gallery";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import "../landing.css";
+import { MESSENGER_URL } from "@/components/site-chrome";
+import { LandingNav } from "@/components/landing-nav";
+import { LandingFooter } from "@/components/landing-footer";
 
 export const metadata: Metadata = {
   title: "Invitation designs: try every one live",
@@ -34,8 +37,11 @@ export default function ShowcasePage() {
 
   return (
     <div className="flex min-h-svh flex-col bg-[#f4efe6] text-[#4a3a2e]">
-      <SiteHeader current="showcase" />
-      <main className="flex-1 px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
+      {/* The landing page's header and footer, so every marketing page looks the same. */}
+      <div className="landing lx">
+        <LandingNav contactUrl={MESSENGER_URL} home={false} current="designs" />
+      </div>
+      <main className="flex-1 px-4 pt-[96px] pb-16 sm:px-8 sm:pt-[104px] sm:pb-20">
         <header className="mx-auto max-w-3xl text-center">
           <p className="label-caps text-xs text-[#8a7766]">{designs.length} designs</p>
           <h1 className="font-display mt-3 text-[clamp(2rem,6vw,3.6rem)] leading-tight font-semibold">Choose your invitation</h1>
@@ -46,7 +52,9 @@ export default function ShowcasePage() {
 
         <ShowcaseGallery designs={designs} />
       </main>
-      <SiteFooter />
+      <div className="landing lx">
+        <LandingFooter home={false} />
+      </div>
     </div>
   );
 }

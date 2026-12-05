@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Check, Minus, MessageCircle, Plus, Sparkles } from "lucide-react";
-import { MESSENGER_URL, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import "../landing.css";
+import { MESSENGER_URL } from "@/components/site-chrome";
+import { LandingNav } from "@/components/landing-nav";
+import { LandingFooter } from "@/components/landing-footer";
 import { Suspense } from "react";
 import { LEVELS, fmt, type Currency } from "@/lib/pricing";
 import { visitorCurrency } from "@/lib/currency";
@@ -60,11 +63,14 @@ const FAQ = [
 export default function PricingPage() {
   return (
     <div className="landing flex min-h-svh flex-col overflow-x-clip bg-[#f6f1e7] text-[#2f2925]">
-      <SiteHeader current="pricing" />
+      {/* The landing page's header and footer, so every marketing page looks the same. */}
+      <div className="lx">
+        <LandingNav contactUrl={MESSENGER_URL} home={false} current="pricing" />
+      </div>
 
       <main className="flex-1">
         {/* Intro */}
-        <section className="px-4 pt-8 pb-12 text-center sm:px-8 sm:pt-12">
+        <section className="px-4 pt-[104px] pb-12 text-center sm:px-8 sm:pt-[120px]">
           <p className="caps text-[#8a7766]">Pricing</p>
           <h1 className="font-display mx-auto mt-3 max-w-3xl text-[clamp(2.3rem,6vw,3.8rem)] leading-[1.05] text-[#1f1b18]">
             One invitation, <span className="script text-[1.15em] text-[#a8823f]">beautifully</span> done
@@ -163,7 +169,9 @@ export default function PricingPage() {
         </section>
       </main>
 
-      <SiteFooter />
+      <div className="lx">
+        <LandingFooter home={false} />
+      </div>
     </div>
   );
 }
