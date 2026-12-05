@@ -49,3 +49,14 @@ export async function invitationAccess(slug: string, token: string | undefined, 
     return "open";
   }
 }
+
+/** The current link code for an earlier one (after an owner changed the link), or null. */
+export async function currentSlugFor(slug: string): Promise<string | null> {
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || slug.length > 60) return null;
+  try {
+    const { data } = await createSupabaseGuestClient().rpc("resolve_wedding_alias", { p_slug: slug });
+    return typeof data === "string" && data !== slug ? data : null;
+  } catch {
+    return null;
+  }
+}

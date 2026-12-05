@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { getWedding, siteUrl } from "@/lib/admin/data";
+import { getWedding } from "@/lib/admin/data";
+import { invitationUrl } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { invitationTitle, occasionOf } from "@/lib/occasion";
 import { SectionTabs, type Tab } from "@/components/admin/section-tabs";
@@ -38,7 +39,7 @@ export default function WeddingLayout({ children, params }: LayoutProps<"/admin/
 async function WeddingHeader({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { wedding: w } = await getWedding(slug);
-  const link = `${siteUrl()}/w/${w.slug}`;
+  const link = invitationUrl(w.slug);
   const design = TEMPLATES.find((t) => t.key === w.template_key)?.name ?? w.template_key;
   return (
     <header className="flex flex-wrap items-end justify-between gap-4">

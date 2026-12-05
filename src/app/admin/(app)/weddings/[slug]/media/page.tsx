@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { ArrowDown, ArrowUp, Star, Trash2 } from "lucide-react";
-import { getWedding } from "@/lib/admin/data";
+import { effectivePhotoLimit, getWedding } from "@/lib/admin/data";
 import { pick } from "@/lib/admin/schemas";
 import { mediaUrl } from "@/lib/media";
 import { addGiftQr, deletePhoto, movePhoto, removeGiftQr, removeMusic, setCover, uploadMusic, uploadPhoto } from "@/lib/admin/actions/media";
@@ -23,14 +23,20 @@ const fileClass =
 async function Media({ params }: PageProps<"/admin/weddings/[slug]/media">) {
   const { slug } = await params;
   const { supabase, wedding: w } = await getWedding(slug);
-  const { data } = await supabase.from("wedding_photos").select("*").eq("wedding_id", w.id).order("sort_order").order("created_at");
+  const [{ data }, photoLimit] = await Promise.all([
+    supabase.from("wedding_photos").select("*").eq("wedding_id", w.id).order("sort_order").order("created_at"),
+    effectivePhotoLimit(supabase, w),
+  ]);
   const photos = data ?? [];
   const gifts = (Array.isArray(w.gift_methods) ? w.gift_methods : []) as Gift[];
   const hidden = <input type="hidden" name="slug" value={w.slug} />;
 
   return (
     <div className="space-y-6">
-      <Card title={`Photos (${photos.length}/8)`} description="The cover photo opens the invitation. The rest appear in the gallery in this order.">
+      <Card
+        title={`Photos (${photos.length}${photoLimit !== null ? `/${photoLimit}` : ""})`}
+        description="The cover photo opens the invitation. The rest appear in the gallery in this order."
+      >
         {photos.length === 0 ? (
           <Empty>No photos yet.</Empty>
         ) : (
@@ -87,7 +93,7 @@ async function Media({ params }: PageProps<"/admin/weddings/[slug]/media">) {
           </ul>
         )}
 
-        {photos.length < 8 && (
+        {photoLimit === null || photos.length < photoLimit ? (
           <ActionForm action={uploadPhoto} resetOnSuccess submitLabel="Upload photo" className="mt-6 rounded-xl bg-[#faf6f0] p-4">
             {hidden}
             <p className="mb-3 text-sm font-semibold">Add a photo</p>
@@ -109,6 +115,10 @@ async function Media({ params }: PageProps<"/admin/weddings/[slug]/media">) {
               <BilingualField name="alt" label="Description for screen readers" value={{}} />
             </div>
           </ActionForm>
+        ) : (
+          <p className="mt-4 text-sm text-[#8a7f75]">
+            Photo limit reached ({photoLimit}). Change the package or image max limit on the Details tab to add more.
+          </p>
         )}
       </Card>
 

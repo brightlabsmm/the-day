@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { getWedding } from "@/lib/admin/data";
 import { colorsToText, faqToText, isoToLocalInput, storyToText, tipsToText } from "@/lib/admin/forms";
-import { saveCouple, saveExtras, saveHonoree, savePackage, saveSettings, saveWording } from "@/lib/admin/actions/details";
+import { saveCouple, saveExtras, saveHonoree, saveLink, savePackage, saveSettings, saveWording } from "@/lib/admin/actions/details";
+import { invitationUrl } from "@/lib/site";
 import { templatesFor } from "@/lib/templates";
 import { ageValue, occasionOf } from "@/lib/occasion";
 import { ActionForm } from "@/components/admin/action-form";
@@ -24,12 +25,15 @@ const list = <T,>(v: unknown) => (Array.isArray(v) ? v : []) as T[];
 async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) {
   const { slug } = await params;
   const { wedding: w, supabase } = await getWedding(slug);
-  const [{ data: planRows }, { data: stats }] = await Promise.all([
-    supabase.from("plan_limits").select("level, visitor_limit").order("level"),
+  const [{ data: planRows }, { data: stats }, { data: aliases }] = await Promise.all([
+    supabase.from("plan_limits").select("level, name, visitor_limit, photo_limit").order("level"),
     supabase.from("admin_wedding_stats").select("*").eq("wedding_id", w.id).maybeSingle(),
+    supabase.from("wedding_slug_aliases").select("slug").eq("wedding_id", w.id).order("created_at"),
   ]);
   // Before the plan_limits table exists (an older database), still offer the three levels.
-  const plans = planRows?.length ? planRows : [1, 2, 3].map((level) => ({ level, visitor_limit: null as number | null }));
+  const plans = planRows?.length
+    ? planRows
+    : [1, 2, 3].map((level) => ({ level, name: null as string | null, visitor_limit: null as number | null, photo_limit: 8 as number | null }));
   const hidden = <input type="hidden" name="slug" value={w.slug} />;
   const family = obj(w.family);
   const cover = obj(w.cover_text);
@@ -41,6 +45,19 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
 
   return (
     <div className="grid gap-6">
+      <Card title="Link" description="The address guests open. Changing it keeps every earlier link working: they are sent to the new one.">
+        <ActionForm action={saveLink} submitLabel="Change link">
+          {hidden}
+          <p className="mb-3 text-sm break-all text-[#2f2925]">{invitationUrl(w.slug)}</p>
+          <Field label="Link code" hint="Lowercase letters, numbers and dashes, e.g. aung-and-may. Only owners can change it.">
+            <Input name="new_slug" defaultValue={w.slug} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" required className="max-w-80" />
+          </Field>
+          {aliases && aliases.length > 0 && (
+            <p className="mt-3 text-xs text-[#8a7f75]">Earlier links that still work: {aliases.map((a) => a.slug).join(", ")}</p>
+          )}
+        </ActionForm>
+      </Card>
+
       <Card title="Design & visibility" description="Which design guests see, whether the invitation is live, and its optional sections.">
         <ActionForm action={saveSettings} submitLabel="Save">
           {hidden}
@@ -73,7 +90,7 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
 
       <Card
         title="Package"
-        description="The level the couple bought sets how many people can open the invitation. Guests with a personal link always can, and so can anyone who has opened it before."
+        description="The level the couple bought sets how many people can open the invitation and how many photos it can have. Guests with a personal link always can, and so can anyone who has opened it before."
       >
         <ActionForm action={savePackage} submitLabel="Save">
           {hidden}
@@ -82,13 +99,16 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
               <Select name="plan_level" defaultValue={String(w.plan_level)}>
                 {plans.map((p) => (
                   <option key={p.level} value={p.level}>
-                    Level {p.level} — {p.visitor_limit ? `${p.visitor_limit.toLocaleString("en")} visitors` : "no visitor limit"}
+                    Level {p.level}{p.name ? ` (${p.name})` : ""} — {p.visitor_limit ? `${p.visitor_limit.toLocaleString("en")} visitors` : "no visitor limit"} · {p.photo_limit ? `${p.photo_limit} photos` : "unlimited photos"}
                   </option>
                 ))}
               </Select>
             </Field>
             <Field label="Visitor limit (optional)" hint="Overrides the level's limit for this invitation only.">
               <Input name="visitor_limit" type="number" min={1} step={1} defaultValue={w.visitor_limit ?? ""} placeholder="Level's limit" />
+            </Field>
+            <Field label="Image max limit (optional)" hint="Overrides the level's photo limit for this invitation only.">
+              <Input name="photo_limit" type="number" min={1} step={1} defaultValue={w.photo_limit ?? ""} placeholder="Level's limit" />
             </Field>
             <Field label="Closes on (optional)" hint={`In ${w.timezone}. After this, guests see a short notice; clear it or move it later to reopen.`}>
               <Input name="expires_at" type="datetime-local" defaultValue={isoToLocalInput(w.expires_at, w.timezone)} />
@@ -101,7 +121,7 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
                 <option value="refunded">Refunded</option>
               </Select>
             </Field>
-            <Field label="Payment note (optional)" hint="Amount, how it was paid, reference…" className="sm:col-span-2">
+            <Field label="Payment note (optional)" hint="Amount, how it was paid, reference…">
               <Input name="payment_note" maxLength={500} defaultValue={w.payment_note ?? ""} placeholder="210,000 MMK by KBZPay, 5 Dec" />
             </Field>
           </div>
@@ -109,6 +129,9 @@ async function Details({ params }: PageProps<"/admin/weddings/[slug]/details">) 
             <p className="mt-4 text-sm text-[#6e645c]">
               <strong className="font-semibold text-[#2f2925]">{stats.visitors ?? 0}</strong>
               {stats.visitor_limit ? ` of ${stats.visitor_limit.toLocaleString("en")}` : ""} visitors so far
+              {" · "}
+              {stats.photos ?? 0}
+              {stats.photo_limit ? ` of ${stats.photo_limit.toLocaleString("en")}` : ""} photos
               {" · "}
               {stats.guests_opened ?? 0} of {stats.guests ?? 0} personal links opened
               {" · "}

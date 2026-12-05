@@ -22,6 +22,9 @@ const DEVICES = {
 } as const;
 type DeviceKey = keyof typeof DEVICES;
 
+/** Previews load from the invitation address when it has its own (NEXT_PUBLIC_INVITE_ORIGIN), so they run apart from this page. */
+const INVITE_ORIGIN = (process.env.NEXT_PUBLIC_INVITE_ORIGIN ?? "").replace(/\/$/, "");
+
 /** How long after a preview has loaded before it replaces its picture: its opening has settled by then. */
 const REVEAL_AFTER_MS = 1800;
 
@@ -59,7 +62,7 @@ function Preview({ design, device, lang }: { design: ShowcaseDesign; device: Dev
 
   const previewSrc = design.previewUrl
     ? `${design.previewUrl}?lang=${lang}&preview=1`
-    : `/w/showcase-${design.key}?lang=${lang}&preview=1`;
+    : `${INVITE_ORIGIN}/${INVITE_ORIGIN ? "" : "w/"}showcase-${design.key}?lang=${lang}&preview=1`;
   const frameKey = `${design.key}-${device}-${lang}-${nonce}`;
 
   // On the phone and tablet screens, a picture of the design's opening screen (pnpm showcase:posters)
