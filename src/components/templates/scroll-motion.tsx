@@ -11,7 +11,7 @@
  * prefers reduced motion; they still get a gentle fade.
  */
 import { MotionConfig, motion, useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -23,6 +23,33 @@ const rise: Variants = {
   hidden: { opacity: 0, y: 48 },
   show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
 };
+
+const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
+
+/**
+ * Whether a block is far enough on screen to show: `amount` of the block is visible, or, for a block
+ * taller than the screen, it fills `amount` of the screen. A plain "share of the block" rule hid tall
+ * blocks while the visitor was reading them: a long wishes wall (3,000 px with 18 wishes) is never
+ * 18 % visible at the foot of the page, so it faded out and left an empty screen.
+ */
+function useOnScreen<T extends Element>(amount: number) {
+  const ref = useRef<T>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        const screen = e.rootBounds?.height ?? window.innerHeight;
+        setOn(e.isIntersecting && (e.intersectionRatio >= amount || e.intersectionRect.height >= screen * amount));
+      },
+      { threshold: STEPS },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [amount]);
+  return { ref, on };
+}
 
 /** Rises and fades in as it enters the viewport; sinks and fades out as it leaves. */
 export function InView({
@@ -40,12 +67,13 @@ export function InView({
   as?: "div" | "section" | "li";
 }) {
   const Tag = motion[as];
+  const { ref, on } = useOnScreen<HTMLElement>(amount);
   return (
     <Tag
+      ref={ref as never}
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: false, amount }}
+      animate={on ? "show" : "hidden"}
       variants={rise}
       transition={{ delay }}
     >
@@ -69,12 +97,13 @@ export function Stagger({
   as?: "div" | "ul";
 }) {
   const Tag = motion[as];
+  const { ref, on } = useOnScreen<HTMLElement>(amount);
   return (
     <Tag
+      ref={ref as never}
       className={className}
       initial="hidden"
-      whileInView="show"
-      viewport={{ once: false, amount }}
+      animate={on ? "show" : "hidden"}
       variants={{ hidden: {}, show: { transition: { staggerChildren: gap } } }}
     >
       {children}

@@ -1,31 +1,49 @@
 import type { Metadata } from "next";
-import { TEMPLATES } from "@/lib/templates";
-import { ShowcaseGallery } from "@/components/showcase/gallery";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { OFFERED_TEMPLATES, occasionOfTemplate } from "@/lib/templates";
+import { ShowcaseGallery, type ShowcaseDesign } from "@/components/showcase/gallery";
+import "../landing.css";
+import { MESSENGER_URL } from "@/components/site-chrome";
+import { LandingNav } from "@/components/landing-nav";
+import { LandingFooter } from "@/components/landing-footer";
 
 export const metadata: Metadata = {
-  title: "Page designs",
-  description: "Choose how your wedding invitation looks. Sixteen designs, all in Burmese and English.",
+  title: "Invitation designs: try every one live",
+  description: "Try every digital invitation design live on any screen, for weddings, birthdays and every celebration, in Burmese, English and more.",
+  alternates: { canonical: "/showcase" },
 };
 
-/** Live previews of every design, using the fictional demo weddings (pnpm seed:showcase). */
+/** Live previews of the designs we offer now. */
 export default function ShowcasePage() {
+  const designs: ShowcaseDesign[] = [
+    ...OFFERED_TEMPLATES.map((t) => ({
+      key: t.key,
+      name: t.name,
+      mood: t.mood,
+      blurb: t.blurb,
+      category: occasionOfTemplate(t.key),
+    })),
+  ];
+
   return (
     <div className="flex min-h-svh flex-col bg-[#f4efe6] text-[#4a3a2e]">
-      <SiteHeader current="showcase" />
-      <main className="flex-1 px-4 pt-6 pb-16 sm:px-8 sm:pt-8 sm:pb-20">
+      {/* The landing page's header and footer, so every marketing page looks the same. */}
+      <div className="landing lx">
+        <LandingNav contactUrl={MESSENGER_URL} home={false} current="designs" />
+      </div>
+      <main className="flex-1 px-4 pt-[96px] pb-16 sm:px-8 sm:pt-[104px] sm:pb-20">
         <header className="mx-auto max-w-3xl text-center">
-          <p className="label-caps text-xs text-[#8a7766]">Sixteen designs</p>
+          <p className="label-caps text-xs text-[#8a7766]">{designs.length} designs</p>
           <h1 className="font-display mt-3 text-[clamp(2rem,6vw,3.6rem)] leading-tight font-semibold">Choose your invitation</h1>
           <p className="mx-auto mt-4 max-w-xl text-[1.05rem] text-[#6e5f53] sm:text-lg">
-            Sixteen designs for the same invitation, each in Burmese and English with a countdown, schedule, photos, gift QR
-            codes and a wishes wall. Switch the screen size to see how each one adapts. The couples shown are made up.
+            {designs.length} interactive designs for weddings, birthdays and every celebration, in Burmese, English and more. Switch the screen size to see how each one adapts.
           </p>
         </header>
 
-        <ShowcaseGallery designs={TEMPLATES.map((t) => ({ key: t.key, name: t.name, mood: t.mood, blurb: t.blurb }))} />
+        <ShowcaseGallery designs={designs} />
       </main>
-      <SiteFooter />
+      <div className="landing lx">
+        <LandingFooter home={false} />
+      </div>
     </div>
   );
 }

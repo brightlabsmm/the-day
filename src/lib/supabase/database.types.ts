@@ -23,7 +23,105 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "admin_users": {
+            "wedding_slug_aliases": {
+                  Row: {
+                    "created_at": string,"slug": string,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"slug": string,"wedding_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"slug"?: string,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"admin_notifications": {
+                  Row: {
+                    "count": number,"created_at": string,"id": number,"kind": string,"limit_at": number,"read_at": string | null,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count": number,"created_at"?: string,"id"?: never,"kind": string,"limit_at": number,"read_at"?: string | null,"wedding_id": string
+                  }
+                  Update: {
+                    "count"?: number,"created_at"?: string,"id"?: never,"kind"?: string,"limit_at"?: number,"read_at"?: string | null,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"payments": {
+                  Row: {
+                    "amount": number,"created_at": string,"currency": string,"id": string,"method": string,"note": string | null,"paid_at": string,"proof_path": string | null,"status": string,"stripe_checkout_session": string | null,"stripe_payment_intent": string | null,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"created_at"?: string,"currency"?: string,"id"?: string,"method": string,"note"?: string | null,"paid_at"?: string,"proof_path"?: string | null,"status"?: string,"stripe_checkout_session"?: string | null,"stripe_payment_intent"?: string | null,"wedding_id": string
+                  }
+                  Update: {
+                    "amount"?: number,"created_at"?: string,"currency"?: string,"id"?: string,"method"?: string,"note"?: string | null,"paid_at"?: string,"proof_path"?: string | null,"status"?: string,"stripe_checkout_session"?: string | null,"stripe_payment_intent"?: string | null,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"audit_log": {
+                  Row: {
+                    "action": string,"actor": string | null,"after": Json | null,"at": string,"before": Json | null,"id": number,"row_id": string | null,"table_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"actor"?: string | null,"after"?: Json | null,"at"?: string,"before"?: Json | null,"id"?: never,"row_id"?: string | null,"table_name": string
+                  }
+                  Update: {
+                    "action"?: string,"actor"?: string | null,"after"?: Json | null,"at"?: string,"before"?: Json | null,"id"?: never,"row_id"?: string | null,"table_name"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"invitation_visitors": {
+                  Row: {
+                    "first_seen": string,"last_seen": string,"visitor": string,"visits": number,"wedding_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "first_seen"?: string,"last_seen"?: string,"visitor": string,"visits"?: number,"wedding_id": string
+                  }
+                  Update: {
+                    "first_seen"?: string,"last_seen"?: string,"visitor"?: string,"visits"?: number,"wedding_id"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"plan_limits": {
+                  Row: {
+                    "level": number,"name": string | null,"photo_limit": number | null,"visitor_limit": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "level": number,"name"?: string | null,"photo_limit"?: number | null,"visitor_limit"?: number | null
+                  }
+                  Update: {
+                    "level"?: number,"name"?: string | null,"photo_limit"?: number | null,"visitor_limit"?: number | null
+                  }
+                  Relationships: [
+
+                  ]
+                },"rate_hits": {
+                  Row: {
+                    "count": number,"key": string,"window_start": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "count"?: number,"key": string,"window_start": string
+                  }
+                  Update: {
+                    "count"?: number,"key"?: string,"window_start"?: string
+                  }
+                  Relationships: [
+
+                  ]
+                },"admin_users": {
                   Row: {
                     "created_at": string,"role": string,"user_id": string
                   }
@@ -35,7 +133,61 @@ export type Database = {
                     "created_at"?: string,"role"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    
+
+                  ]
+                },"gift_campaigns": {
+                  Row: {
+                    "created_at": string,"default_view": string,"id": string,"invite_enabled": boolean,"invite_intentions": Json,"invite_text": Json,"invite_title": Json,"shop_url": string | null,"slug": string,"status": string,"subtitle": Json,"title": Json,"updated_at": string,"vip_code": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"default_view"?: string,"id"?: string,"invite_enabled"?: boolean,"invite_intentions"?: Json,"invite_text"?: Json,"invite_title"?: Json,"shop_url"?: string | null,"slug": string,"status"?: string,"subtitle"?: Json,"title"?: Json,"updated_at"?: string,"vip_code"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"default_view"?: string,"id"?: string,"invite_enabled"?: boolean,"invite_intentions"?: Json,"invite_text"?: Json,"invite_title"?: Json,"shop_url"?: string | null,"slug"?: string,"status"?: string,"subtitle"?: Json,"title"?: Json,"updated_at"?: string,"vip_code"?: string | null
+                  }
+                  Relationships: [
+
+                  ]
+                },"gift_items": {
+                  Row: {
+                    "campaign_id": string,"category": Json,"code": string | null,"created_at": string,"description": Json,"detail_text": Json,"detail_title": Json,"icon": string,"id": string,"kind": string,"position": number,"title": Json
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "campaign_id": string,"category"?: Json,"code"?: string | null,"created_at"?: string,"description"?: Json,"detail_text"?: Json,"detail_title"?: Json,"icon"?: string,"id"?: string,"kind"?: string,"position": number,"title"?: Json
+                  }
+                  Update: {
+                    "campaign_id"?: string,"category"?: Json,"code"?: string | null,"created_at"?: string,"description"?: Json,"detail_text"?: Json,"detail_title"?: Json,"icon"?: string,"id"?: string,"kind"?: string,"position"?: number,"title"?: Json
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gift_items_campaign_id_fkey"
+      columns: ["campaign_id"]
+isOneToOne: false
+      referencedRelation: "gift_campaigns"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"gift_signups": {
+                  Row: {
+                    "campaign_id": string,"contact": string,"created_at": string,"id": string,"intention": string | null,"name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "campaign_id": string,"contact": string,"created_at"?: string,"id"?: string,"intention"?: string | null,"name": string
+                  }
+                  Update: {
+                    "campaign_id"?: string,"contact"?: string,"created_at"?: string,"id"?: string,"intention"?: string | null,"name"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "gift_signups_campaign_id_fkey"
+      columns: ["campaign_id"]
+isOneToOne: false
+      referencedRelation: "gift_campaigns"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"guests": {
                   Row: {
@@ -125,14 +277,14 @@ isOneToOne: false
                   ]
                 },"weddings": {
                   Row: {
-                    "closing_quote": NonNullable<Json>,"cover_text": NonNullable<Json>,"created_at": string,"dress_code": NonNullable<Json>,"family": NonNullable<Json>,"faq": NonNullable<Json>,"gift_methods": NonNullable<Json>,"good_to_know": NonNullable<Json>,"id": string,"invitation_text": NonNullable<Json>,"monogram": string | null,"music_path": string | null,"music_title": string | null,"note": NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes": boolean,"rsvp_enabled": boolean,"seating_enabled": boolean,"slug": string,"status": string,"story": NonNullable<Json>,"tagline": NonNullable<Json>,"template_key": string,"theme": NonNullable<Json>,"timezone": string,"updated_at": string,"wishes_editable": boolean,"wishes_enabled": boolean
+                    "closing_quote": NonNullable<Json>,"cover_text": NonNullable<Json>,"created_at": string,"dress_code": NonNullable<Json>,"family": NonNullable<Json>,"faq": NonNullable<Json>,"gift_methods": NonNullable<Json>,"good_to_know": NonNullable<Json>,"id": string,"invitation_text": NonNullable<Json>,"monogram": string | null,"music_path": string | null,"music_title": string | null,"note": NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes": boolean,"rsvp_enabled": boolean,"seating_enabled": boolean,"slug": string,"status": string,"story": NonNullable<Json>,"tagline": NonNullable<Json>,"template_key": string,"theme": NonNullable<Json>,"timezone": string,"updated_at": string,"wishes_editable": boolean,"wishes_enabled": boolean,"plan_level": number,"visitor_limit": number | null,"photo_limit": number | null,"expires_at": string | null,"payment_status": string,"payment_note": string | null,"paid_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug": string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean
+                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name": NonNullable<Json>,"partner_two_name": NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug": string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean,"plan_level"?: number,"visitor_limit"?: number | null,"photo_limit"?: number | null,"expires_at"?: string | null,"payment_status"?: string,"payment_note"?: string | null,"paid_at"?: string | null
                   }
                   Update: {
-                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name"?: NonNullable<Json>,"partner_two_name"?: NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug"?: string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean
+                    "closing_quote"?: NonNullable<Json>,"cover_text"?: NonNullable<Json>,"created_at"?: string,"dress_code"?: NonNullable<Json>,"family"?: NonNullable<Json>,"faq"?: NonNullable<Json>,"gift_methods"?: NonNullable<Json>,"good_to_know"?: NonNullable<Json>,"id"?: string,"invitation_text"?: NonNullable<Json>,"monogram"?: string | null,"music_path"?: string | null,"music_title"?: string | null,"note"?: NonNullable<Json>,"partner_one_name"?: NonNullable<Json>,"partner_two_name"?: NonNullable<Json>,"public_wishes"?: boolean,"rsvp_enabled"?: boolean,"seating_enabled"?: boolean,"slug"?: string,"status"?: string,"story"?: NonNullable<Json>,"tagline"?: NonNullable<Json>,"template_key"?: string,"theme"?: NonNullable<Json>,"timezone"?: string,"updated_at"?: string,"wishes_editable"?: boolean,"wishes_enabled"?: boolean,"plan_level"?: number,"visitor_limit"?: number | null,"photo_limit"?: number | null,"expires_at"?: string | null,"payment_status"?: string,"payment_note"?: string | null,"paid_at"?: string | null
                   }
                   Relationships: [
                     
@@ -166,11 +318,46 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "admin_wedding_stats": {
+              Row: {
+                "wedding_id": string | null,"visitor_limit": number | null,"photo_limit": number | null,"photos": number | null,"visitors": number | null,"guests": number | null,"guests_opened": number | null,"rsvp_yes": number | null,"rsvp_no": number | null,"people_coming": number | null,"wishes": number | null,"last_activity": string | null
+              }
+              Relationships: []
+            }
           }
           Functions: {
-            "find_seat":
+            "resolve_wedding_alias":
+{ Args: { "p_slug": string }; Returns: string | null
+                           },
+"copy_wedding":
+{ Args: { "p_from": string,"p_slug": string,"p_one": Json,"p_two": Json }; Returns: string
+                           },
+"create_gift_campaign":
+{ Args: { "p_slug": string,"p_title": Json,"p_slots"?: number }; Returns: string
+                           },
+"is_owner":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"move_wedding_photo":
+{ Args: { "p_wedding": string,"p_photo": string,"p_step": number }; Returns: undefined
+                           },
+"set_wedding_cover":
+{ Args: { "p_wedding": string,"p_photo": string }; Returns: undefined
+                           },
+"check_invitation_access":
+{ Args: { "p_slug": string,"p_token"?: string,"p_visitor"?: string }; Returns: Json
+                           },
+"register_invitation_visit":
+{ Args: { "p_slug": string,"p_token"?: string,"p_visitor"?: string }; Returns: Json
+                           },
+"take_rate":
+{ Args: { "p_key": string,"p_limit": number,"p_window_seconds": number }; Returns: boolean
+                           },
+"find_seat":
 { Args: { "p_query": string,"p_slug": string }; Returns: Json
+                           },
+"get_gift_campaign":
+{ Args: { "p_slug": string }; Returns: Json
                            },
 "get_invitation":
 { Args: { "p_slug": string,"p_token"?: string }; Returns: Json
@@ -190,6 +377,9 @@ isOneToOne: false
                            },
 "mark_invitation_opened":
 { Args: { "p_slug": string,"p_token": string }; Returns: undefined
+                           },
+"submit_gift_signup":
+{ Args: { "p_contact": string,"p_intention": string,"p_name": string,"p_slug": string }; Returns: Json
                            },
 "submit_public_wish":
 { Args: { "p_author_name": string,"p_message": string,"p_slug": string }; Returns: Json

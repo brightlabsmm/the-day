@@ -1,4 +1,6 @@
-/** Page designs a wedding can use. Stored in weddings.template_key. */
+import type { Occasion } from "./occasion";
+
+/** Page designs. Stored in weddings.template_key; birthday designs are marked `occasion: "birthday"`. */
 export const TEMPLATES = [
   {
     key: "classic",
@@ -91,10 +93,53 @@ export const TEMPLATES = [
     mood: "Cinematic · photo-first · olive & gold",
   },
   {
+    key: "garden",
+    name: "Sepia Garden",
+    blurb: "A quiet film-photo invitation: a sepia cover with script names and a thin-outlined RSVP button, a taupe page in a typewriter face, and a stack of photos to close.",
+    mood: "Quiet · sepia film · typewriter",
+  },
+  {
+    key: "ribbon",
+    name: "Blue Ribbon",
+    blurb: "A hand-drawn, light-pink and cobalt-blue invitation: brush-script names over a toast of champagne glasses, arched photos, line drawings for each detail and a ribbon to close.",
+    mood: "Illustrated · pink & blue · outdoor",
+  },
+  {
+    key: "renewal",
+    name: "Golden Renewal",
+    blurb: "A botanical invitation in olive green and cream: a monogram entwined with a painted tulip, oval photographs with flowers laid over them, bordered detail cards and a program inside an arch.",
+    mood: "Botanical · olive & cream · painted flowers",
+  },
+  {
+    key: "scrapbook",
+    name: "Pressed Scrapbook",
+    blurb: "A paper scrapbook invitation: loopy rust-red handwriting, a polaroid and pressed flowers on the cover, masking-tape buttons, collage drawings for each detail, and a kraft envelope of contact cards.",
+    mood: "Scrapbook · paper & pressed flowers · rust red",
+  },
+  {
+    key: "letters",
+    name: "Love Letters",
+    blurb: "A sand-paper save-the-date: tall rust-red names with a handwritten “forever.”, typewriter labels on tan paper, and collages of photos with tape, torn paper, pressed flowers and old love letters.",
+    mood: "Collage · sand & rust · love letters",
+  },
+  {
     key: "scratch",
     name: "Scratch to Reveal",
     blurb: "A playful rose-pink invitation: scratch the heart to reveal it, then a calendar and hearts.",
     mood: "Playful · rose pink · interactive",
+  },
+  {
+    key: "shwezawa",
+    name: "Shwe-Zawa",
+    blurb: "Deep crimson lacquer and 24K Shwe-Zawa gold filigree. Open the Moat-Oo arch cover to a ceremonial invitation with lotus kanote corners, Beik-Theik water blessing, and Saung-Gauk harp.",
+    mood: "Royal · lacquer crimson & 24K gold",
+  },
+  {
+    key: "bloom",
+    name: "Watercolour Bloom",
+    blurb: "A birthday card in soft pink watercolour: painted roses in the corners, the photo in a wreath with a fine gold ring, a flowing script name and little gold stars.",
+    mood: "Birthday · blush watercolour · roses",
+    occasion: "birthday",
   },
 ] as const;
 
@@ -102,4 +147,26 @@ export type TemplateKey = (typeof TEMPLATES)[number]["key"];
 
 export function templateKey(value: unknown): TemplateKey {
   return TEMPLATES.some((t) => t.key === value) ? (value as TemplateKey) : "classic";
+}
+
+/** Which occasion a design is made for. */
+export const occasionOfTemplate = (key: string): Occasion =>
+  (TEMPLATES.find((t) => t.key === key) as { occasion?: Occasion } | undefined)?.occasion ?? "wedding";
+
+/**
+ * The designs we offer now: shown on the home page and /showcase, and offered for new invitations.
+ * Every other design keeps working for invitations that already use it.
+ */
+export const OFFERED_KEYS: readonly TemplateKey[] = ["garden", "ribbon", "renewal", "scrapbook", "letters", "shwezawa", "bloom"];
+export const OFFERED_TEMPLATES = TEMPLATES.filter((t) => OFFERED_KEYS.includes(t.key));
+
+/** The designs a wedding or a birthday can choose from: the offered ones, plus `current` so an invitation can keep its own. */
+export const templatesFor = (occasion: Occasion, current?: string) =>
+  TEMPLATES.filter((t) => occasionOfTemplate(t.key) === occasion && (OFFERED_KEYS.includes(t.key) || t.key === current));
+
+/** The design to show: the chosen one when it suits the occasion, otherwise that occasion's default. */
+export function templateFor(value: unknown, occasion: Occasion): TemplateKey {
+  const key = templateKey(value);
+  if (occasionOfTemplate(key) === occasion && (key !== "classic" || value === "classic")) return key;
+  return occasion === "birthday" ? "bloom" : "classic";
 }

@@ -16,6 +16,20 @@ Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind 4, Moti
 - A guest is marked as opened when they tap the seal, not on page load, so link-preview bots do not count.
 - Previews (Open Graph) show the couple's names and cover photo, never a guest name. Pages are `noindex`.
 
+## Gift invitations
+
+A separate product from weddings: a premium page with twelve gifts ("blessings") to unlock, at
+
+```
+/g/<campaign-slug>?lang=my|en
+```
+
+- Visitors pick a gift in one of three views: **lotus petals** on a pond, an **astrolabe** of stars, or a table of **oracle cards**. Each gift shows a description, an optional code to copy and, depending on its kind, a tone to play (`audio`), a quoted excerpt (`book`) or a card to flip (`oracle`). The centre of the lotus/astrolabe opens the last gift.
+- What a visitor has unlocked is remembered in their browser only (localStorage). **My Gifts Vault** lists their codes.
+- The **E-Invitation** form saves name, contact and intention to `gift_signups` (honeypot, 30 s cookie cooldown, 40 per 10 minutes per campaign) and shows the campaign's VIP code.
+- Admins create and edit campaigns under **/admin → Gift invitations** (twelve gift slots each; a slot with no title is hidden) and read sign-ups there. Tables are admin-only; visitors only use `get_gift_campaign` and `submit_gift_signup`.
+- The seed includes a demo, `/g/lotus-sanctuary`. Without a database, `/dev/gift?lang=en` previews it in development.
+
 ## Run it locally
 
 Requirements: Node 22+, pnpm, Docker (for the local Supabase stack).
@@ -44,6 +58,9 @@ Then open <http://localhost:3000/w/thukha-maythet?g=ko-aung-7k2f> for the demo i
 | `pnpm import:wedding <folder>` | Create or update a real wedding from `wedding.json` plus its image files (see below) |
 | `pnpm seed:admin` | Create or reset the local dev admin (local Supabase only) |
 | `pnpm check:db` | Sanity-check the database setup |
+| `pnpm backup:production` | Read-only backup of production: every table as JSON and the media bucket (see below) |
+| `pnpm test:visual` / `test:visual:baseline` | Pixel comparison of every design and the public pages against production |
+| `pnpm showcase:posters [base-url] [keys…]` | Pictures of each design's opening screen for `/showcase` |
 
 ## Page designs
 
@@ -66,9 +83,13 @@ Each wedding picks a design in the admin (**Details → Page design**):
 | `artdeco` | Black and gold geometry. A sunburst gate splits open to a glamorous page of fans, gold lines and bold lettering. |
 | `sunrise` | A sun rises over layered peach hills to open the page. Warm coral, soft cream and a hopeful new-day feel. |
 | `spotlight` | Dark velvet curtains under a spotlight open by themselves onto a full-screen photo hero with script names on the left |
+| `garden` | Quiet sepia film look: a full-screen sepia cover with script names and an outlined RSVP button, a taupe page in a typewriter face with serif capitals, and a stack of photos to close; no opening screen |
+| `ribbon` | Hand-drawn light pink and cobalt blue: brush-script names over a toast of champagne glasses, arched photos, line drawings for the ceremony, reception, dress code and schedule, and a ribbon to close; no opening screen |
+| `renewal` | Olive green and cream botanical: a monogram entwined with a painted tulip, oval photographs with flowers laid over them, bordered detail cards, the program inside an arch, numbered FAQs and coordinator cards; no opening screen. Flower artwork is supplied per wedding (`art` in the import file) |
+| `scrapbook` | Paper scrapbook: rust-red handwriting, a polaroid and pressed flowers on the cover, masking-tape buttons, collage drawings for venue, attire, kids and parking, a program between pressed flowers and a kraft envelope of contact cards; no opening screen. Artwork is supplied per wedding (`art` in the import file) |
 | `scratch` | Rose-pink page; the opening is a champagne scratch circle over the cover photo (scratch to reveal the names, or tap "You are invited"), then calendar and hearts |
 
-All sixteen share the same content, Burmese/English switch, countdown, schedule, photos, gift QR codes and wishes. The four newer designs also show, when filled in on the Details tab: **Our story**, **Dress code** (colour swatches), **RSVP** (accept or decline, number of guests, note; replies on the admin **RSVPs** tab), an **FAQ** accordion, a **Good to know** grid of tips (parking, transport, weather), **Find your seat** (guests type their name and see their table; turn it on in Details and set tables on the Guests tab), and **Add to Google Calendar / .ics** buttons. They fade sections in on scroll, and schedule rows open on click to show the venue. They live in `src/components/invite` (classic) and `src/components/templates` (the others, with palettes in `src/app/templates.css`). With five or more photos, the first three go in an overlapping **collage** under "Our story" (the rest in the gallery) with an original watercolour illustration tile among them (sea and sailboat, blossoms, dusk hills or night sky; drawn in code in `art.tsx`). Each design picks its own arrangement (`collage.tsx`: mosaic, scatter or stack). `/showcase` shows all sixteen side by side using fictional demo weddings created by `pnpm seed:showcase` (generated artwork, no real people).
+All twenty share the same content, Burmese/English switch, countdown, schedule, photos, gift QR codes and wishes. The four newer designs also show, when filled in on the Details tab: **Our story**, **Dress code** (colour swatches), **RSVP** (accept or decline, number of guests, note; replies on the admin **RSVPs** tab), an **FAQ** accordion, a **Good to know** grid of tips (parking, transport, weather), **Find your seat** (guests type their name and see their table; turn it on in Details and set tables on the Guests tab), and **Add to Google Calendar / .ics** buttons. They fade sections in on scroll, and schedule rows open on click to show the venue. They live in `src/components/invite` (classic) and `src/components/templates` (the others, with palettes in `src/app/templates.css`). With five or more photos, the first three go in an overlapping **collage** under "Our story" (the rest in the gallery) with an original watercolour illustration tile among them (sea and sailboat, blossoms, dusk hills or night sky; drawn in code in `art.tsx`). Each design picks its own arrangement (`collage.tsx`: mosaic, scatter or stack). `/showcase` shows all twenty side by side using fictional demo weddings created by `pnpm seed:showcase` (generated artwork, no real people).
 
 ## Adding a real wedding
 
@@ -80,7 +101,7 @@ pnpm import:wedding private/<couple>
 
 Leave `slug` out of a new couple's `wedding.json`: the first import gives them a random 12-character link code (for example `/w/g4tc58rfan5e`, so the link does not show their names and cannot be guessed) and writes it back into the file, so later imports update the same wedding. Keep that file; the code is how the wedding is found.
 
-`wedding.json` holds names, `template_key`, an optional `music` file (mp3, m4a, aac or ogg), texts (`{"my": "...", "en": "..."}`), `good_to_know`, `seating_enabled` and `guests` (`[{"name", "name_my", "table"}]`), `cover_text` (top corner labels, script line and footer printed on the card), events (times in the wedding's timezone), photos and gift QR images. The script writes to whatever `NEXT_PUBLIC_SUPABASE_URL` points at, so use `.env.local` values for the project you mean. Re-running replaces events, photos and gift images but keeps guests and wishes. QR codes photographed from print need a white margin around them to scan; check each one with a phone before publishing.
+`wedding.json` holds names, `template_key`, an optional `music` file (mp3, m4a, aac or ogg), texts (`{"my": "...", "en": "..."}`), `good_to_know`, `seating_enabled` and `guests` (`[{"name", "name_my", "table"}]`), `cover_text` (top corner labels, script line and footer printed on the card), events (times in the wedding's timezone), photos and gift QR images. The script writes to whatever `NEXT_PUBLIC_SUPABASE_URL` points at; for production use `.env.ops-production` and `CONFIRM_TARGET` (see Environments, backups and safety). Re-running replaces events, photos and gift images but keeps guests and wishes. QR codes photographed from print need a white margin around them to scan; check each one with a phone before publishing.
 
 Open wishes walls rely on a honeypot field, a 30-second cooldown per browser and a limit of 30 public wishes per 10 minutes per wedding. Hide anything unwanted from the **Wishes** tab in the admin.
 
@@ -96,6 +117,30 @@ Open wishes walls rely on a honeypot field, a 30-second cooldown per browser and
 
 An account can use the admin only if it has a row in `admin_users`.
 
+### Payments and starting from a showcase design
+
+- **Details → Package** records the payment summary (not paid yet, deposit, paid in full, refunded). **Details → Payments** lists each payment (`payments`): amount and currency, how it was paid (KBZPay, WavePay, AYA Pay, CB Pay, bank, cash, card), date, status, a note and a **screenshot**, stored in the private `payment-proofs` bucket and opened through a link that expires after an hour. Only owners record or delete payments; every change is in the change log.
+- **Stripe** is prepared, not connected: `payments.method = 'stripe'` and the `stripe_checkout_session` / `stripe_payment_intent` columns are where a checkout webhook will record card payments.
+- **New wedding / New birthday** can **start with the design’s sample wording and schedule**: it copies that design’s showcase demo (wording, events, dress code, FAQ, story, tips, look) into a new draft under the couple’s names, without its photos, music or gift QR codes, and without showcase-only settings (English only, The Day’s contact line). The admin then edits it.
+- The **Invitations** list shows couples first, each with its package level, payment and visitors; the showcase demos are kept apart below.
+
+### Roles, two-step sign-in and the change log
+
+- **Roles** (`admin_users.role`): an **owner** can do everything; an **editor** can add and change content but cannot delete anything (events, photos, guests, sign-ups) or change a couple's package. The database enforces this (delete policies use `is_owner()`, and a trigger guards `plan_level`, `visitor_limit`, `expires_at`); the admin shows a plain message instead.
+- **Two-step sign-in**: **Security → Set up an authenticator app** (Google Authenticator, Microsoft Authenticator, 1Password…). From then on every sign-in asks for the 6-digit code (`/admin/mfa`), and `is_admin()` refuses a session that has not given it, so a leaked password alone opens nothing. Admins who have not set it up are unaffected. TOTP must be enabled in the Supabase dashboard (Authentication → Multi-Factor).
+- **Change log** (`audit_log`): every insert, update and delete on the content tables, by admins and by guests, with the row before and after; a deleted event, photo, guest or wish can be read back from it. **Security** lists the last 30 changes. Admins can read it; nobody can edit it through the API.
+- Changing the cover, reordering photos and creating a gift campaign each run in one transaction (`set_wedding_cover`, `move_wedding_photo`, `create_gift_campaign`).
+
+### Packages, visitor limits and closing dates
+
+**Details → Package** sets the level the couple bought (`plan_limits`: level 1 = 1,000, 2 = 3,000, 3 = no limit), an optional limit just for this invitation, and an optional closing date. It also shows visitors so far, personal links opened, RSVPs and wishes (`admin_wedding_stats`).
+
+- A **visitor** is a device (an id the server sets in the httpOnly cookie `td_v`) or a guest with a personal link; opening it again on the same device does not count again. It is counted on the guest's first tap, scroll or key press, so link-preview bots are not, through a server action that rate-limits each network (120 new visitors per 10 minutes) before calling `register_invitation_visit` with the service role. Guests cannot call that function themselves.
+- The **RSVP limit is the same number** as the visitor limit.
+- **Reaching a limit never closes the invitation**, and guests see nothing different. Admins are told instead: at **75 %** and again at **100 %** of visitors or of RSVPs, a row is added to `admin_notifications` (once each), shown under **Needs attention** at the top of **Invitations**; each invitation's tile also shows how much of its limit it has used from 75 %.
+- After the **closing date** guests see a short notice, RSVPs, wishes and the seat finder stop, and the invitation stays in the admin. To **reopen** it at the couple's request, clear the closing date or move it later.
+- Counting needs `SUPABASE_SECRET_KEY` in the deployed app's server environment (never a `NEXT_PUBLIC_` name). `/w/showcase-*` demos and showcase previews are never counted.
+
 ## How it is put together
 
 - `supabase/migrations/` holds the schema. Tables are admin-only under Row Level Security; guests reach data only through `SECURITY DEFINER` functions (`get_invitation`, `mark_invitation_opened`, `get_wishes`, `submit_wish`, `submit_rsvp`, `find_seat`) that check the guest token or the wedding slug. `find_seat` returns only a name and table, at most six matches, and only when the couple switched seating on.
@@ -110,7 +155,37 @@ An account can use the admin only if it has a row in `admin_users`.
 3. Deploy the app (for example on Vercel) with:
    - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `NEXT_PUBLIC_SITE_URL`: the public origin, used for link previews and copied guest links
-4. Keep `SUPABASE_SECRET_KEY` out of the deployed app; it is only for local scripts.
+4. `SUPABASE_SECRET_KEY` is used on the server only, for visitor counting (see Packages, visitor limits and closing dates); never give it a `NEXT_PUBLIC_` name.
+
+### Custom links
+
+An owner can change an invitation's link code (admin → the invitation → Details → **Link**), for example from `g4tc58rfan5e` to `aung-and-may`. Every earlier code is kept in `wedding_slug_aliases` and redirects permanently to the current one, so links already sent in Messenger, Viber or print keep working. A code another invitation still answers to cannot be taken, and codes of drafts do not redirect.
+
+Link codes are lowercase letters, numbers and dashes, at most 60 characters. These names are reserved because the site uses them: `admin`, `w`, `g`, `api`, `dev`, `showcase`, `pricing`, `landing`, `brand`, `backgrounds`, `new` (`RESERVED_SLUGS` in `src/lib/site.ts`; add any new top-level route there).
+
+### Styles
+
+Each design's CSS (`src/app/templates.css`) loads only on invitations (`src/app/w/[slug]/layout.tsx`, `src/app/dev/layout.tsx`), so the landing, showcase, pricing and admin pages stay light. The scroll-reveal entrances that the landing page also uses are copied into `src/app/reveal.css`, loaded everywhere; keep the two copies in step.
+
+## Environments, backups and safety
+
+Production holds real couples' guests, wishes and photos. Three rules keep it safe:
+
+- **Local work never points at production.** `.env` / `.env.local` should hold a local stack or a staging project. Production keys live only in Vercel and, for the backup and for real imports, in `.env.ops-production` (gitignored, never shared).
+- **Scripts that write refuse a hosted project unless it is named.** `import:wedding`, `seed:*` and `check:db` stop when `NEXT_PUBLIC_SUPABASE_URL` is not local, unless `CONFIRM_TARGET` is that project's ref. Back up first:
+
+  ```powershell
+  pnpm backup:production
+  $env:CONFIRM_TARGET = "<project-ref>"; pnpm exec tsx --env-file=.env.ops-production scripts/import-wedding.ts private/<couple>
+  ```
+
+- **Back up before any change to production data or schema, and daily while on the free plan** (it keeps no backups of its own). `pnpm backup:production` saves every table as JSON into `<BACKUP_DIR>/<project-ref>/<date-time>/` and mirrors the media bucket into `<BACKUP_DIR>/<project-ref>/media/`, downloading only new files. `BACKUP_DIR` defaults to `~/the-day-backups`; keep it outside the repository. It does not save functions, policies or the auth schema; for a full restorable copy also run `pg_dump` with the connection string from the dashboard (**Connect → Session pooler**), which asks for the database password:
+
+  ```powershell
+  & "C:\Program Files\PostgreSQL\18\bin\pg_dump.exe" "host=<pooler-host> port=5432 dbname=postgres user=postgres.<project-ref> sslmode=require" --schema=public --format=custom --no-owner --no-privileges -f <BACKUP_DIR>\public.dump
+  ```
+
+Every push and pull request runs CI (`.github/workflows/ci.yml`): typecheck, lint and tests, including a test that every table created in `supabase/migrations/` turns on row level security.
 
 ## Notes
 

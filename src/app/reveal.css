@@ -1,0 +1,79 @@
+/*
+ * Scroll reveal (components/templates/reveal.tsx), for pages outside the invitations that use <Reveal>,
+ * such as the landing page. A copy of the .tpl-reveal rules in templates.css, which only invitations load;
+ * invitations get them again from templates.css in their original place, so nothing there changes.
+ * Keep the two in step when changing an entrance.
+ */
+/* Slow picture entrances: each one comes in its own way (rise, slide, drop, circle, spin, zoom, wipe, flip). */
+.tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"]) {
+  transition: opacity 2.6s ease, transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), clip-path 3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"])[data-state="hidden"] {
+  opacity: 0;
+}
+.tpl-reveal[data-variant="drift"][data-state="hidden"] { transform: translateY(46px) scale(0.93); }
+.tpl-reveal[data-variant="slide-left"][data-state="hidden"] { transform: translateX(-110px) rotate(-4deg); }
+.tpl-reveal[data-variant="slide-right"][data-state="hidden"] { transform: translateX(110px) rotate(4deg); }
+.tpl-reveal[data-variant="drop"][data-state="hidden"] { transform: translateY(-90px) rotate(-3deg); }
+.tpl-reveal[data-variant="spin"][data-state="hidden"] { transform: rotate(-28deg) scale(0.55); }
+.tpl-reveal[data-variant="zoom"][data-state="hidden"] { transform: scale(1.4); }
+.tpl-reveal[data-variant="flip"] { transform-style: preserve-3d; }
+.tpl-reveal[data-variant="flip"][data-state="hidden"] { transform: perspective(700px) rotateY(80deg) scale(0.9); }
+/* A sliver stays visible so the browser still sees the piece and can start it. */
+.tpl-reveal[data-variant="circle"] { clip-path: circle(150% at 50% 50%); }
+.tpl-reveal[data-variant="circle"][data-state="hidden"] { clip-path: circle(7% at 50% 50%); }
+.tpl-reveal[data-variant="wipe"] { clip-path: inset(0 0 0 0); }
+.tpl-reveal[data-variant="wipe"][data-state="hidden"] { clip-path: inset(0 90% 0 0); }
+.tpl-reveal[data-variant="arch"] {
+  transition: clip-path 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.tpl-reveal[data-variant="arch"][data-state="hidden"] {
+  /* Leave a sliver showing: a fully clipped box counts as off screen, so it would never be revealed. */
+  clip-path: inset(88% 0 0 0);
+  opacity: 0;
+}
+.tpl-reveal[data-variant="arch"] img {
+  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal[data-variant="arch"][data-state="hidden"] img {
+  transform: scale(1.28);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-reveal[data-variant="arch"], .tpl-reveal[data-variant="arch"] img {
+    transition: none;
+  }
+  .tpl-reveal[data-variant="arch"][data-state="hidden"] img { transform: none; }
+  .tpl-reveal[data-variant="arch"][data-state="hidden"] { clip-path: none; opacity: 1; }
+  .tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"]) { transition: none; }
+  .tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"])[data-state="hidden"] { opacity: 1; transform: none; clip-path: none; }
+}
+
+/* Scroll reveal: see components/templates/reveal.tsx */
+.tpl-reveal {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+.tpl-reveal[data-variant="left"][data-state="hidden"] {
+  transform: translateX(-40px);
+}
+.tpl-reveal[data-variant="right"][data-state="hidden"] {
+  transform: translateX(40px);
+}
+.tpl-reveal[data-variant="photo"] {
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal[data-variant="photo"][data-state="hidden"] {
+  transform: translateY(36px) scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-reveal {
+    transition: none;
+  }
+  .tpl-reveal[data-state="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}

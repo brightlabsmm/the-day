@@ -8,8 +8,8 @@ import type { NavItem } from "./nav";
 import type { TemplateView } from "./view";
 import type { Invitation } from "@/lib/invitation";
 import { isHidden } from "@/lib/theme";
-import { hasDress, hasFaq, hasSeat, hasStory, hasTips } from "./extras";
-import { FACEBOOK_URL } from "@/lib/site";
+import { hasDress, hasFaq, hasSeat, hasStory } from "./extras";
+import { FACEBOOK_URL } from "@/components/site-chrome";
 
 export function TplGallery({
   photos,
@@ -36,11 +36,11 @@ export function TplGallery({
   );
 }
 
-export function TplFooter({ v, locale }: { v: TemplateView; locale: Locale }) {
+export function TplFooter({ v, locale, thanks = true, strong = false }: { v: TemplateView; locale: Locale; thanks?: boolean; strong?: boolean }) {
   return (
-    <footer lang={locale} className="px-6 pt-6 pb-14 text-center">
-      <p className={`tpl-display text-[color:var(--navy)] ${locale === "my" ? "text-[1.05rem]" : "text-[1.3rem]"}`}>{s("closingThanks", locale)}</p>
-      <p className="tpl-eyebrow mt-6">
+    <footer lang={locale} className="px-6 pt-6 pb-[46px] text-center">
+      {thanks && <p className={`tpl-display text-[color:var(--navy)] ${locale === "my" ? "text-[1.05rem]" : "text-[1.3rem]"}`}>{s("closingThanks", locale)}</p>}
+      <p className={`tpl-eyebrow ${thanks ? "mt-6" : ""} ${strong ? "!text-[color:var(--ink)]" : ""}`}>
         {v.names.one} &amp; {v.names.two}
         {v.year ? ` • ${v.year}` : ""}
       </p>
@@ -65,7 +65,6 @@ export function navItemsFor(v: TemplateView, invitation: Invitation, locale: Loc
   if (v.venues.length) items.push({ id: "venue", label: s("navVenue", locale) });
   if (hasDress(invitation)) items.push({ id: "dress", label: s("navDress", locale) });
   if (invitation.wedding.rsvp_enabled) items.push({ id: "rsvp", label: s("navRsvp", locale) });
-  if (hasTips(invitation)) items.push({ id: "tips", label: s("navTips", locale) });
   if (hasSeat(invitation)) items.push({ id: "seat", label: s("navSeat", locale) });
   if (hasFaq(invitation)) items.push({ id: "faq", label: s("navFaq", locale) });
   if (v.hasGift) items.push({ id: "gift", label: s("navGift", locale) });

@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n/numerals";
 import { s } from "@/lib/i18n/strings";
-import { FACEBOOK_URL } from "@/lib/site";
+import { FACEBOOK_URL } from "@/components/site-chrome";
 
 /**
  * A small, quiet line at the very end of every invitation (every design):

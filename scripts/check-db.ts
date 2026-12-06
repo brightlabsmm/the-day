@@ -6,8 +6,10 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "../src/lib/supabase/database.types";
+import { assertWriteTarget } from "./lib/target";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+assertWriteTarget(url);
 const anon = createClient<Database>(url, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, { auth: { persistSession: false } });
 const admin = createClient<Database>(url, process.env.SUPABASE_SECRET_KEY!, { auth: { persistSession: false } });
 

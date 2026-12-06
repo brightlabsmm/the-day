@@ -36,6 +36,404 @@
   --tpl-display: var(--font-playfair), "Playfair Display", Georgia, serif;
 }
 
+.tpl-garden {
+  --ivory: #d9d0bc;
+  --paper: #c9bfaa;
+  --paper-deep: #bcb19a;
+  --navy: #2a241d;
+  --ink: #2f2923;
+  --ink-soft: #5b5143;
+  --gold: #2f2923;
+  --gold-soft: #a89d86;
+  --gold-deep: #1f1b16;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  background: var(--paper);
+  font-family: var(--font-mono-label), "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+.tpl-garden :lang(my) {
+  font-family: var(--font-myanmar);
+}
+.tpl-garden .tpl-h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+/* Typewriter text for small labels and paragraphs (Burmese keeps its own face). */
+.tpl-garden :is(.tpl-eyebrow, .tpl-section p, .tpl-btn, .label-caps):not(:lang(my)) {
+  font-family: var(--font-mono-label), "DM Mono", ui-monospace, Menlo, monospace;
+}
+.tpl-garden .foil {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--navy);
+}
+/* The gift intro line is typewriter too. */
+.tpl-garden #gift .card-body:not(:lang(my)) {
+  font-family: var(--font-mono-label), "DM Mono", ui-monospace, Menlo, monospace;
+}
+.tpl-garden-mono {
+  font-family: var(--font-mono-label), "DM Mono", ui-monospace, Menlo, monospace;
+}
+.tpl-garden-mono:lang(my) {
+  font-family: var(--font-myanmar);
+}
+.tpl-garden-button {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 0.85rem 2.6rem;
+  font-family: var(--font-mono-label), "DM Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.tpl-garden-button:lang(my) {
+  font-family: var(--font-myanmar);
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.tpl-garden-button:hover {
+  background: #f3ecdd;
+  color: #26211b;
+}
+/* Every photo goes warm sepia; QR codes and our own logo stay as they are. */
+.tpl-garden img:not(#gift img):not(aside img) {
+  filter: sepia(0.55) saturate(0.8) contrast(1.04) brightness(0.96);
+}
+
+.tpl-ribbon {
+  --ivory: #f8e3e8;
+  --paper: #f7e1e6;
+  --paper-deep: #efd0d8;
+  --navy: #4468a6;
+  --ink: #4468a6;
+  --ink-soft: #5f7fb6;
+  --gold: #4468a6;
+  --gold-soft: #9fb3d6;
+  --gold-deep: #2f4c85;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-ribbon-serif), "Libre Caslon Text", Georgia, serif;
+  background: var(--paper);
+  font-family: var(--font-ribbon-serif), "Libre Caslon Text", Georgia, serif;
+}
+.tpl-ribbon .foil {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--navy);
+}
+.tpl-ribbon :is(.tpl-eyebrow, .tpl-section p, .tpl-btn, .label-caps, .card-body) {
+  font-family: var(--font-ribbon-serif), "Libre Caslon Text", Georgia, serif;
+}
+/* Small capitals, as the reference sets its text. */
+.tpl .rb-caps {
+  font-family: var(--font-ribbon-serif), "Libre Caslon Text", Georgia, serif;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1.85;
+}
+.tpl .rb-names {
+  font-family: var(--font-ribbon-names), "Mr Dafoe", cursive;
+  font-weight: 400;
+}
+.tpl .rb-script {
+  font-family: var(--font-ribbon-script), "Yellowtail", cursive;
+  font-weight: 400;
+}
+/* The thin, wobbly outline around the cover buttons. */
+.rb-pill {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 0.9rem 2.6rem;
+  font-family: var(--font-ribbon-script), "Yellowtail", cursive;
+  font-size: 1.35rem;
+  color: var(--navy);
+  transition: transform 0.3s ease;
+}
+.rb-pill svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rb-pill:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.rb-arch {
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+/* ── Blue Ribbon motion ─────────────────────────────────────── */
+/* Names are written from left to right when the page opens. */
+@keyframes rb-write {
+  from {
+    clip-path: inset(-25% 100% -25% -5%);
+  }
+  to {
+    clip-path: inset(-25% -12% -25% -5%);
+  }
+}
+.rb-write {
+  animation: rb-write 1.7s cubic-bezier(0.6, 0.05, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+/* The two glasses swing in and touch, then rest. */
+@keyframes rb-clink-l {
+  0% { opacity: 0; transform: rotate(-34deg) translateX(-18px); }
+  55% { opacity: 1; transform: rotate(5deg); }
+  75% { transform: rotate(-2deg); }
+  100% { opacity: 1; transform: rotate(0); }
+}
+@keyframes rb-clink-r {
+  0% { opacity: 0; transform: rotate(34deg) translateX(18px); }
+  55% { opacity: 1; transform: rotate(-5deg); }
+  75% { transform: rotate(2deg); }
+  100% { opacity: 1; transform: rotate(0); }
+}
+@keyframes rb-spark {
+  0% { opacity: 0; transform: scale(0.2); }
+  40% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(0.9) translateY(-6px); }
+}
+@keyframes rb-float {
+  50% { transform: translateY(-7px); }
+}
+.rb-glass-l, .rb-glass-r, .rb-spark {
+  transform-box: fill-box;
+}
+.rb-glass-l { transform-origin: 50% 100%; animation: rb-clink-l 1.5s cubic-bezier(0.3, 0.8, 0.3, 1) 1.1s both; }
+.rb-glass-r { transform-origin: 50% 100%; animation: rb-clink-r 1.5s cubic-bezier(0.3, 0.8, 0.3, 1) 1.1s both; }
+.rb-spark { transform-origin: 50% 50%; animation: rb-spark 1.4s ease-out 2.4s both; }
+.rb-float { animation: rb-float 5.5s ease-in-out 3s infinite; }
+/* Small sparkles drift up behind the cover. */
+@keyframes rb-drift {
+  0% { opacity: 0; transform: translateY(24px) scale(0.6) rotate(0); }
+  20% { opacity: 0.55; }
+  100% { opacity: 0; transform: translateY(-110px) scale(1.1) rotate(70deg); }
+}
+.rb-drift { animation: rb-drift var(--t, 9s) ease-in-out var(--d, 0s) infinite; }
+/* Line drawings draw themselves when their block comes into view. */
+.rb-draw :is(path, ellipse, circle, rect) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.5, 0, 0.2, 1) 0.15s;
+}
+.tpl-reveal[data-state="hidden"] .rb-draw :is(path, ellipse, circle, rect) {
+  stroke-dashoffset: 1;
+}
+/* The car rolls in from the right and settles; its heart beats. */
+.rb-drive {
+  transition: transform 1.9s cubic-bezier(0.2, 0.85, 0.25, 1.06);
+}
+.tpl-reveal[data-state="hidden"] .rb-drive {
+  transform: translateX(190px) rotate(2.5deg);
+}
+@keyframes rb-beat {
+  0%, 60%, 100% { transform: scale(1); }
+  70% { transform: scale(1.22); }
+  80% { transform: scale(0.96); }
+  90% { transform: scale(1.14); }
+}
+.rb-heart { transform-box: fill-box; transform-origin: 50% 55%; animation: rb-beat 2.4s ease-in-out 2s infinite; }
+/* Arched photos open upward, their picture settling from slightly larger. */
+/* Slow picture entrances: each one comes in its own way (rise, slide, drop, circle, spin, zoom, wipe, flip). */
+.tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"]) {
+  transition: opacity 2.6s ease, transform 3.2s cubic-bezier(0.22, 1, 0.36, 1), clip-path 3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"])[data-state="hidden"] {
+  opacity: 0;
+}
+.tpl-reveal[data-variant="drift"][data-state="hidden"] { transform: translateY(46px) scale(0.93); }
+.tpl-reveal[data-variant="slide-left"][data-state="hidden"] { transform: translateX(-110px) rotate(-4deg); }
+.tpl-reveal[data-variant="slide-right"][data-state="hidden"] { transform: translateX(110px) rotate(4deg); }
+.tpl-reveal[data-variant="drop"][data-state="hidden"] { transform: translateY(-90px) rotate(-3deg); }
+.tpl-reveal[data-variant="spin"][data-state="hidden"] { transform: rotate(-28deg) scale(0.55); }
+.tpl-reveal[data-variant="zoom"][data-state="hidden"] { transform: scale(1.4); }
+.tpl-reveal[data-variant="flip"] { transform-style: preserve-3d; }
+.tpl-reveal[data-variant="flip"][data-state="hidden"] { transform: perspective(700px) rotateY(80deg) scale(0.9); }
+/* A sliver stays visible so the browser still sees the piece and can start it. */
+.tpl-reveal[data-variant="circle"] { clip-path: circle(150% at 50% 50%); }
+.tpl-reveal[data-variant="circle"][data-state="hidden"] { clip-path: circle(7% at 50% 50%); }
+.tpl-reveal[data-variant="wipe"] { clip-path: inset(0 0 0 0); }
+.tpl-reveal[data-variant="wipe"][data-state="hidden"] { clip-path: inset(0 90% 0 0); }
+.tpl-reveal[data-variant="arch"] {
+  transition: clip-path 1.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+}
+.tpl-reveal[data-variant="arch"][data-state="hidden"] {
+  /* Leave a sliver showing: a fully clipped box counts as off screen, so it would never be revealed. */
+  clip-path: inset(88% 0 0 0);
+  opacity: 0;
+}
+.tpl-reveal[data-variant="arch"] img {
+  transition: transform 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal[data-variant="arch"][data-state="hidden"] img {
+  transform: scale(1.28);
+}
+/* Script headings are wiped in like fresh ink. */
+.rb-wipe {
+  transition: clip-path 1.7s cubic-bezier(0.6, 0.05, 0.3, 1) 0.2s;
+  clip-path: inset(-25% -12% -25% -5%);
+}
+.tpl-reveal[data-state="hidden"] .rb-wipe {
+  clip-path: inset(-25% 100% -25% -5%);
+}
+/* The ribbon sways. */
+@keyframes rb-sway {
+  50% { transform: rotate(2.4deg); }
+}
+.rb-sway { transform-origin: 50% 20%; animation: rb-sway 6s ease-in-out 2.5s infinite alternate; }
+/* Cover buttons breathe slightly. */
+@keyframes rb-breathe {
+  50% { transform: scale(1.04); }
+}
+.rb-pill span { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .rb-write, .rb-glass-l, .rb-glass-r, .rb-spark, .rb-float, .rb-drift, .rb-heart, .rb-sway {
+    animation: none;
+  }
+  .rb-draw :is(path, ellipse, circle, rect), .rb-drive, .rb-wipe, .tpl-reveal[data-variant="arch"], .tpl-reveal[data-variant="arch"] img {
+    transition: none;
+  }
+  .tpl-reveal[data-state="hidden"] .rb-draw :is(path, ellipse, circle, rect) { stroke-dashoffset: 0; }
+  .tpl-reveal[data-state="hidden"] .rb-drive, .tpl-reveal[data-variant="arch"][data-state="hidden"] img { transform: none; }
+  .tpl-reveal[data-variant="arch"][data-state="hidden"] { clip-path: none; opacity: 1; }
+  .tpl-reveal[data-state="hidden"] .rb-wipe { clip-path: inset(-25% -12% -25% -5%); }
+  .tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"]) { transition: none; }
+  .tpl-reveal:is([data-variant="drift"], [data-variant="slide-left"], [data-variant="slide-right"], [data-variant="drop"], [data-variant="circle"], [data-variant="spin"], [data-variant="zoom"], [data-variant="wipe"], [data-variant="flip"])[data-state="hidden"] { opacity: 1; transform: none; clip-path: none; }
+  .rb-glass-l, .rb-glass-r { opacity: 1; }
+}
+
+.tpl-renewal {
+  --ivory: #faf3e1;
+  --paper: #faf3e1;
+  --paper-deep: #f1e8cf;
+  --navy: #5c6c4e;
+  --ink: #5c6c4e;
+  --ink-soft: #6f7d62;
+  --gold: #5c6c4e;
+  --gold-soft: #a9b39a;
+  --gold-deep: #46543a;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-jost), "Jost", system-ui, sans-serif;
+  background: var(--paper);
+  font-family: var(--font-jost), "Jost", system-ui, sans-serif;
+}
+.tpl-renewal .foil {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--navy);
+}
+/* Thin display lettering (names, headings) and the calligraphy used for accents. */
+.tpl .rn-thin {
+  font-family: var(--font-jost), "Jost", system-ui, sans-serif;
+  font-weight: 200;
+  letter-spacing: 0;
+  line-height: 1.02;
+}
+.tpl .rn-script {
+  font-family: var(--font-script), "Great Vibes", cursive;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.tpl .rn-caps {
+  font-family: var(--font-jost), "Jost", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@keyframes rn-sway {
+  50% { transform: rotate(var(--r, 2.5deg)) translateY(-3px); }
+}
+.rn-sway { transform-origin: 50% 100%; animation: rn-sway var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .rn-sway { animation: none; }
+}
+
+.tpl-scrapbook {
+  --ivory: #fbf8f3;
+  --paper: #fbf8f3;
+  --paper-deep: #efe7da;
+  --navy: #a53a22;
+  --ink: #2c2a27;
+  --ink-soft: #4a4640;
+  --gold: #a53a22;
+  --gold-soft: #d8b9aa;
+  --gold-deep: #7e2a17;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-scrap-type), "Special Elite", monospace;
+  background: var(--paper);
+  font-family: var(--font-scrap-type), "Special Elite", monospace;
+}
+.tpl-scrapbook .foil {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--navy);
+}
+.tpl .sb-s {
+  font-family: var(--font-scrap-script), "Sacramento", cursive;
+  font-weight: 400;
+  /* A touch heavier than the face itself, to match the published lettering. */
+  -webkit-text-stroke: 0.012em currentColor;
+}
+.tpl .sb-t {
+  font-family: var(--font-scrap-type), "Special Elite", monospace;
+}
+/* Loose paper shadows for the collage pieces. */
+.sb-lift {
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.25), 0 10px 24px -10px rgba(60, 40, 20, 0.45);
+}
+@keyframes sb-flutter {
+  0%, 100% { transform: rotate(var(--r, -10deg)) translateY(0); }
+  50% { transform: rotate(calc(var(--r, -10deg) + 4deg)) translateY(-5px); }
+}
+.sb-sway { transform-origin: 50% 100%; animation: sb-flutter var(--t, 8s) ease-in-out var(--d, 0s) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .sb-sway { animation: none; }
+}
+
 .tpl-envelope {
   --ivory: #f8f3ea;
   --paper: #efe6d6;
@@ -294,6 +692,8 @@
 .tpl-script:lang(my) {
   font-family: var(--font-myanmar);
   font-style: normal;
+  /* A little air between letters keeps the marks above and below each letter (like the asat on င်) from touching their neighbours. */
+  letter-spacing: 0.03em;
   line-height: 1.45;
 }
 
@@ -338,6 +738,16 @@
 .tpl-envelope .foil {
   background-image: linear-gradient(100deg, var(--gold-deep), var(--gold) 50%, var(--gold-deep));
 }
+/* Burmese letters carry marks above and below the line; a gradient clipped to the text can cut them,
+   so Burmese gold names use plain gold instead (unlayered, so it also beats the shared .foil rule). */
+.foil:lang(my),
+.tpl-envelope .foil:lang(my) {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--gold-deep);
+}
 html:has(.tpl) {
   scroll-behavior: smooth;
 }
@@ -381,7 +791,33 @@ html:has(.tpl) {
   opacity: 0;
   transform: translateY(28px);
 }
+.tpl-reveal[data-variant="left"][data-state="hidden"] {
+  transform: translateX(-40px);
+}
+.tpl-reveal[data-variant="right"][data-state="hidden"] {
+  transform: translateX(40px);
+}
+.tpl-reveal[data-variant="photo"] {
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tpl-reveal[data-variant="photo"][data-state="hidden"] {
+  transform: translateY(36px) scale(1.06);
+}
+/* Garden: the cover's words rise in one after another when the page opens. */
+@keyframes tpl-garden-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+.tpl-garden-rise {
+  animation: tpl-garden-rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
 @media (prefers-reduced-motion: reduce) {
+  .tpl-garden-rise {
+    animation: none;
+  }
   .tpl-reveal {
     transition: none;
   }
@@ -813,7 +1249,6 @@ html:has(.tpl) {
 .tpl-silk .tpl-order > :has(#seat) { order: 8; }
 .tpl-silk .tpl-order > :has(#venue) { order: 9; }
 .tpl-silk .tpl-order > :has(#schedule) { order: 10; }
-.tpl-silk .tpl-order > :has(#tips) { order: 11; }
 .tpl-silk .tpl-order > :has(#faq) { order: 12; }
 .tpl-silk .tpl-order > :has(#gift) { order: 13; }
 .tpl-silk .tpl-order > :has(#wishes) { order: 14; }
@@ -827,7 +1262,6 @@ html:has(.tpl) {
 .tpl-midnight .tpl-order > :has(#venue) { order: 8; }
 .tpl-midnight .tpl-order > :has(#rsvp) { order: 9; }
 .tpl-midnight .tpl-order > :has(#seat) { order: 10; }
-.tpl-midnight .tpl-order > :has(#tips) { order: 11; }
 .tpl-midnight .tpl-order > :has(#faq) { order: 12; }
 .tpl-midnight .tpl-order > :has(#gift) { order: 13; }
 .tpl-midnight .tpl-order > :has(#wishes) { order: 14; }
@@ -841,7 +1275,6 @@ html:has(.tpl) {
 .tpl-lantern .tpl-order > :has(#gallery) { order: 8; }
 .tpl-lantern .tpl-order > :has(#rsvp) { order: 9; }
 .tpl-lantern .tpl-order > :has(#seat) { order: 10; }
-.tpl-lantern .tpl-order > :has(#tips) { order: 11; }
 .tpl-lantern .tpl-order > :has(#faq) { order: 12; }
 .tpl-lantern .tpl-order > :has(#gift) { order: 13; }
 .tpl-lantern .tpl-order > :has(#wishes) { order: 14; }
@@ -852,7 +1285,6 @@ html:has(.tpl) {
 .tpl-polaroid .tpl-order > :has(#gallery) { order: 5; }
 .tpl-polaroid .tpl-order > :has(#story) { order: 6; }
 .tpl-polaroid .tpl-order > :has(#venue) { order: 7; }
-.tpl-polaroid .tpl-order > :has(#tips) { order: 8; }
 .tpl-polaroid .tpl-order > :has(#rsvp) { order: 9; }
 .tpl-polaroid .tpl-order > :has(#seat) { order: 10; }
 .tpl-polaroid .tpl-order > :has(#faq) { order: 11; }
@@ -868,7 +1300,6 @@ html:has(.tpl) {
 .tpl-botanical .tpl-order > :has(#countdown) { order: 7; }
 .tpl-botanical .tpl-order > :has(#calendar) { order: 8; }
 .tpl-botanical .tpl-order > :has(#schedule) { order: 9; }
-.tpl-botanical .tpl-order > :has(#tips) { order: 10; }
 .tpl-botanical .tpl-order > :has(#seat) { order: 11; }
 .tpl-botanical .tpl-order > :has(#faq) { order: 12; }
 .tpl-botanical .tpl-order > :has(#gift) { order: 13; }
@@ -883,7 +1314,6 @@ html:has(.tpl) {
 .tpl-artdeco .tpl-order > :has(#countdown) { order: 8; }
 .tpl-artdeco .tpl-order > :has(#calendar) { order: 9; }
 .tpl-artdeco .tpl-order > :has(#story) { order: 10; }
-.tpl-artdeco .tpl-order > :has(#tips) { order: 11; }
 .tpl-artdeco .tpl-order > :has(#faq) { order: 12; }
 .tpl-artdeco .tpl-order > :has(#gift) { order: 13; }
 .tpl-artdeco .tpl-order > :has(#wishes) { order: 14; }
@@ -897,7 +1327,6 @@ html:has(.tpl) {
 .tpl-sunrise .tpl-order > :has(#countdown) { order: 8; }
 .tpl-sunrise .tpl-order > :has(#calendar) { order: 9; }
 .tpl-sunrise .tpl-order > :has(#story) { order: 10; }
-.tpl-sunrise .tpl-order > :has(#tips) { order: 11; }
 .tpl-sunrise .tpl-order > :has(#faq) { order: 12; }
 .tpl-sunrise .tpl-order > :has(#gift) { order: 13; }
 .tpl-sunrise .tpl-order > :has(#wishes) { order: 14; }
@@ -925,7 +1354,6 @@ html:has(.tpl) {
 .tpl-spotlight .tpl-order > :has(#countdown) { order: 8; }
 .tpl-spotlight .tpl-order > :has(#calendar) { order: 9; }
 .tpl-spotlight .tpl-order > :has(#story) { order: 10; }
-.tpl-spotlight .tpl-order > :has(#tips) { order: 11; }
 .tpl-spotlight .tpl-order > :has(#faq) { order: 12; }
 .tpl-spotlight .tpl-order > :has(#gift) { order: 13; }
 .tpl-spotlight .tpl-order > :has(#wishes) { order: 14; }
@@ -976,4 +1404,863 @@ html:has(.tpl) {
 @media (prefers-reduced-motion: reduce) {
   .tpl-record .rec-veil { animation: none; opacity: 0; }
   .tpl-record .rec-photo { animation: none; }
+}
+
+/* ── Love Letters: sand paper, rust condensed capitals, a handwritten "forever." and typewriter labels ── */
+.tpl-letters {
+  --ivory: #efe5d4;
+  --paper: #e7dbc6;
+  --paper-deep: #d9c9ad;
+  --navy: #b23a1e;
+  --ink: #2e2a26;
+  --ink-soft: #5a5048;
+  --gold: #b23a1e;
+  --gold-soft: #c9ad89;
+  --gold-deep: #8a2a14;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-letters-display), "League Gothic", Impact, sans-serif;
+  background: var(--paper);
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+}
+.tpl-letters :lang(my) {
+  font-family: var(--font-myanmar);
+}
+.tpl-letters .foil {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  color: var(--navy);
+}
+/* Shared sections (RSVP, questions, wishes) keep the typewriter for their small text. */
+.tpl-letters :is(.tpl-eyebrow, .tpl-section p, .tpl-btn, .label-caps):not(:lang(my)) {
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+}
+/* Big condensed capitals, as on the names and "QUESTIONS?". */
+.lt-big {
+  font-family: var(--font-letters-display), "League Gothic", Impact, sans-serif;
+  color: var(--navy);
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: 0;
+}
+.lt-big:lang(my) {
+  font-family: var(--font-myanmar);
+  font-weight: 700;
+  text-transform: none;
+  line-height: 1.6;
+}
+/* The handwritten word that overlaps the names. */
+.lt-script {
+  font-family: var(--font-ribbon-names), "Mr Dafoe", cursive;
+  color: var(--ink);
+  line-height: 1;
+}
+.lt-script:lang(my) {
+  font-family: var(--font-myanmar);
+}
+/* Typewriter labels on strips of tan paper. */
+.lt-chip {
+  display: inline-block;
+  background: #c9ad89;
+  color: var(--ink);
+  padding: 0.3em 0.55em 0.25em;
+  font-size: clamp(0.88rem, 3.9vw, 1.1rem);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+/* The place and date are spaced out wide, as in the published design. */
+.lt-chip-wide {
+  letter-spacing: 0.2em;
+  padding-right: 0.4em;
+}
+.lt-chip:lang(my) {
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.9;
+}
+.lt-button {
+  display: inline-block;
+  background: #c9ad89;
+  color: var(--navy);
+  padding: 0.75rem 2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.lt-button:lang(my) {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+.lt-button:hover {
+  background: var(--navy);
+  color: #f4ecdd;
+}
+.lt-button:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 4px;
+}
+/* A rust rule under each programme and detail row. */
+.lt-rule {
+  border-bottom: 2px solid var(--navy);
+}
+/* Yellow paper with fine vertical stripes, behind the last photo. */
+.lt-stripes {
+  background: repeating-linear-gradient(90deg, #c8b25c 0 3px, #d9c677 3px 8px);
+}
+/* Pressed flowers rock gently once they are on the page. */
+.lt-sway {
+  transform-origin: 50% 60%;
+  animation: lt-sway 9s ease-in-out 1.5s infinite alternate;
+}
+@keyframes lt-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-sway { animation: none; }
+}
+/* The gift intro line is typewriter too. */
+.tpl-letters #gift .card-body:not(:lang(my)) {
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+}
+
+/* A dry-brush stroke under a heading, as under "QUESTIONS?" in the published design. */
+.lt-brush {
+  display: block;
+  height: 0.7rem;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'><path d='M2 9 C60 4 120 11 200 7 S340 3 398 8 L397 12 C330 9 260 13 190 11 S60 13 3 13Z' fill='%23a5913f'/><path d='M8 7 C90 5 170 8 260 6 S360 5 392 6' stroke='%23c2ad5a' stroke-width='1.4' fill='none' opacity='.7'/></svg>") center / 100% 100% no-repeat;
+}
+/*
+ * Wishes, laid out like the published "QUESTIONS?" block: right-aligned typewriter rows, each a rust
+ * label over its value with a rust rule beneath, and the tan button.
+ */
+.tpl-letters .wishes-own form {
+  margin: 2.6rem 0 0 auto;
+  width: min(66%, 24rem);
+  text-align: right;
+}
+.tpl-letters .wishes-own form > p.card-body:first-of-type {
+  display: none;
+}
+.tpl-letters .wishes-own label {
+  display: block;
+  color: var(--navy);
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.tpl-letters .wishes-own :is(input, textarea) {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--navy);
+  border-radius: 0;
+  background: transparent;
+  height: auto;
+  min-height: 0;
+  padding: 0.25rem 0 0.4rem;
+  color: var(--ink);
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 1rem;
+  text-align: right;
+  box-shadow: none;
+}
+.tpl-letters .wishes-own textarea {
+  height: 4.2rem;
+  resize: none;
+}
+.tpl-letters .wishes-own form > div {
+  margin-top: 1.1rem;
+}
+.tpl-letters .wishes-own :is(input, textarea):focus {
+  outline: none;
+  border-bottom-width: 3px;
+}
+.tpl-letters .wishes-own :is(input, textarea):focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+.tpl-letters .wishes-own form .card-body {
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 0.9rem;
+}
+.tpl-letters .wishes-own button[type="submit"] {
+  margin: 1.25rem 0 0 auto;
+  border: 0;
+  background: #c9ad89;
+  color: var(--navy);
+  padding: 0.85rem 1.8rem;
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.tpl-letters .wishes-own button[type="submit"]:hover {
+  background: var(--navy);
+  color: #f4ecdd;
+}
+.tpl-letters .wishes-own .wish-list {
+  margin: 2.5rem 0 0 auto;
+  width: min(66%, 24rem);
+  text-align: right;
+}
+.tpl-letters .wishes-own .wish-list li {
+  border-top: 0;
+  border-bottom: 2px solid var(--navy);
+  padding: 0 0 0.85rem;
+}
+.tpl-letters .wishes-own .wish-list .card-body {
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.tpl-letters .wishes-own .wish-list .label-caps {
+  color: var(--navy);
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+}
+
+/*
+ * Love Letters on wide screens follows the published desktop canvas (1280 units across) in three bands:
+ * the save-the-date text centred in the left half with the first collage on the right; the second
+ * collage on its own; and the wishes (where "QUESTIONS?" sits) on the left with the last collage on the
+ * right. Sizes use --lt-u (1vw), so the layout scales with the window up to 1440px wide, then stays put.
+ * The bands are only as tall as their contents.
+ */
+@media (min-width: 768px) {
+  /* One canvas unit: 1vw, but the layout stops growing once the window is 1440px wide. */
+  .tpl-letters {
+    --lt-u: min(1vw, 14.4px);
+  }
+  .tpl-letters .lt-hero {
+    display: grid;
+    grid-template-columns: 54fr 46fr;
+    align-items: center;
+    padding: calc(var(--lt-u) * 9) 0 calc(var(--lt-u) * 6);
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .tpl-letters .lt-hero-text {
+    padding-top: calc(var(--lt-u) * 2);
+  }
+  .tpl-letters .lt-hero .lt-chip {
+    font-size: max(0.82rem, calc(var(--lt-u) * 1.45));
+  }
+  .tpl-letters .lt-hero h1 {
+    margin-top: calc(var(--lt-u) * 2.6);
+    font-size: calc(var(--lt-u) * 10.65);
+  }
+  .tpl-letters .lt-hero .lt-script {
+    font-size: calc(var(--lt-u) * 8.4);
+  }
+  .tpl-letters .lt-hero .lt-button {
+    margin-top: calc(var(--lt-u) * 1.8);
+    font-size: max(0.82rem, calc(var(--lt-u) * 1.3));
+  }
+  .tpl-letters .lt-hero .lt-collage {
+    width: calc(var(--lt-u) * 42);
+    margin: 0 0 0 calc(var(--lt-u) * -2);
+  }
+  .tpl-letters .lt-sec2 {
+    display: grid;
+    place-items: center;
+    padding: calc(var(--lt-u) * 4) 0 calc(var(--lt-u) * 2);
+  }
+  .tpl-letters .lt-sec2 .lt-collage {
+    width: calc(var(--lt-u) * 56.5);
+    margin: 0 auto;
+  }
+  .tpl-letters .lt-end {
+    display: grid;
+    grid-template-columns: calc(var(--lt-u) * 5.5) calc(var(--lt-u) * 39) calc(var(--lt-u) * 3.5) calc(var(--lt-u) * 46.5);
+    align-items: center;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(var(--lt-u) * 6) 0 calc(var(--lt-u) * 3);
+  }
+  .tpl-letters .lt-end-wishes {
+    grid-column: 2;
+    padding: 0;
+  }
+  .tpl-letters .lt-end-wishes > div {
+    max-width: none;
+  }
+  .tpl-letters .lt-end-collage {
+    grid-column: 4;
+  }
+  .tpl-letters .lt-end .lt-collage {
+    width: calc(var(--lt-u) * 46.5);
+    margin: 0;
+  }
+  .tpl-letters .lt-end #wishes-heading {
+    font-size: calc(var(--lt-u) * 12);
+  }
+  .tpl-letters .lt-end .wishes-own form,
+  .tpl-letters .lt-end .wishes-own .wish-list {
+    width: 58.5%;
+  }
+  .tpl-letters .lt-end .wishes-own label {
+    font-size: max(0.9rem, calc(var(--lt-u) * 1.45));
+  }
+  .tpl-letters .lt-end .wishes-own :is(input, textarea) {
+    font-size: max(0.85rem, calc(var(--lt-u) * 1.2));
+  }
+  .tpl-letters .lt-end .wishes-own button[type="submit"] {
+    font-size: max(0.8rem, calc(var(--lt-u) * 1.1));
+  }
+}
+
+/*
+ * Gifts, RSVP, the seat finder and the questions, set like "The plan.": a big rust heading, a typewriter
+ * line, then rows with a rust rule under each. On wide screens two sit side by side in the same columns
+ * as the plan.
+ */
+.tpl-letters .lt-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5rem) 1.5rem;
+}
+.tpl-letters .lt-duo-one {
+  max-width: 36rem;
+}
+@media (min-width: 768px) {
+  .tpl-letters .lt-duo { column-gap: 5rem; padding-block: clamp(2.5rem, 4vw, 3.5rem); }
+  .tpl-letters .lt-duo:not(.lt-duo-one) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.tpl-letters .lt-note {
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.tpl-letters .lt-note:not(:lang(my)), .tpl-letters :is(.lt-form, .lt-faq, .lt-gift) :not(:lang(my)) {
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+}
+/* Gifts: the intro as typewriter, the QR codes as cards of paper taped on. */
+.tpl-letters .lt-gift .card-body { font-size: 1rem; line-height: 1.8; color: var(--ink); text-align: left; }
+.tpl-letters .lt-gift img, .tpl-letters .lt-gift [class*="border-dashed"] { box-shadow: 0 10px 22px -14px rgba(46, 42, 38, 0.55); }
+
+/* Forms: a rust label over a value on a rust rule, like the wishes. */
+.tpl-letters .lt-form form { margin: 1.6rem 0 0; max-width: 32rem; text-align: left; }
+.tpl-letters .lt-form label.tpl-eyebrow {
+  display: block;
+  margin: 0;
+  color: var(--navy);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.tpl-letters .lt-form :is(input:not([type="radio"]), select, textarea) {
+  width: 100%;
+  border: 0;
+  border-bottom: 2px solid var(--navy);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.3rem 0 0.45rem;
+  color: var(--ink);
+  font-size: 1rem;
+  box-shadow: none;
+}
+.tpl-letters .lt-form textarea { height: 4.2rem; resize: none; }
+.tpl-letters .lt-form :is(input, select, textarea):focus { outline: none; border-bottom-width: 3px; }
+.tpl-letters .lt-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.tpl-letters .lt-form ::placeholder { color: var(--ink-soft); opacity: 0.7; }
+/* Accept or decline: two strips of tan paper; the chosen one turns rust. */
+.tpl-letters .lt-form fieldset label {
+  border: 0;
+  background: #d9c9ad;
+  color: var(--ink);
+  min-width: 0;
+  padding: 0.7rem 0.6rem;
+  font-size: clamp(0.82rem, 3.6vw, 0.95rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tpl-letters .lt-form fieldset label:lang(my) { text-transform: none; letter-spacing: 0; }
+.tpl-letters .lt-form fieldset label:has(input:checked) { background: var(--navy); color: #f4ecdd; }
+.tpl-letters .lt-form fieldset label:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 3px; }
+.tpl-letters .lt-form button[type="submit"] {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  border: 0;
+  background: #c9ad89;
+  color: var(--navy);
+  padding: 0.85rem 2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.tpl-letters .lt-form button[type="submit"]:hover { background: var(--navy); color: #f4ecdd; }
+.tpl-letters .lt-form p[role="status"] { text-align: left; }
+/* The seat finder: one ruled line and a small tan search button. */
+.tpl-letters .lt-seat > div { margin: 0; max-width: 32rem; }
+.tpl-letters .lt-seat form { margin: 0; align-items: end; gap: 1rem; }
+.tpl-letters .lt-seat button[type="submit"] { margin: 0; padding: 0.7rem 1rem; border-radius: 0; box-shadow: none; }
+.tpl-letters .lt-seat input::placeholder { font-size: clamp(0.78rem, 3.4vw, 0.9rem); }
+.tpl-letters .lt-seat [aria-live] { text-align: left; }
+.tpl-letters .lt-seat .tpl-card { background: #efe5d4; border: 0; border-bottom: 2px solid var(--navy); border-radius: 0; box-shadow: none; }
+/* Questions: typewriter capitals with a rust rule under each, the answer below. */
+.tpl-letters .lt-faq ul { border: 0; }
+.tpl-letters .lt-faq li { border-top: 0 !important; border-bottom: 2px solid var(--navy); }
+.tpl-letters .lt-faq h3 button { padding: 1rem 0; }
+.tpl-letters .lt-faq h3 span {
+  font-family: var(--font-letters-type), "Cutive", "Courier New", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.tpl-letters .lt-faq h3 span:lang(my) { font-family: var(--font-myanmar); text-transform: none; }
+.tpl-letters .lt-faq h3 svg { color: var(--navy); }
+.tpl-letters .lt-faq [role="region"] p { color: var(--ink-soft); font-size: 0.98rem; line-height: 1.85; }
+
+/* Collage pieces among the forms: they sit behind the text and never take a tap. */
+.tpl-letters .lt-deco {
+  z-index: 0;
+  opacity: 0.95;
+}
+.tpl-letters .lt-duo section > :not(.lt-deco) {
+  position: relative;
+  z-index: 1;
+}
+/* Gift QR codes become tags of paper, tilted and held on with a strip of clear tape. */
+.tpl-letters .lt-gift li {
+  overflow: visible;
+  rotate: -3deg;
+  box-shadow: 0 12px 22px -14px rgba(46, 42, 38, 0.6);
+}
+.tpl-letters .lt-gift li:nth-child(even) {
+  rotate: 2.5deg;
+}
+.tpl-letters .lt-gift li::after {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 62%;
+  height: 1.5rem;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(250, 246, 236, 0.55);
+  box-shadow: 0 1px 3px rgba(46, 42, 38, 0.18);
+  backdrop-filter: blur(0.5px);
+  z-index: 2;
+}
+.tpl-letters .lt-gift ul { gap: 1.6rem; padding-top: 0.5rem; }
+/* No blank line above "Send RSVP" until there is a message to show. */
+.tpl-letters .lt-form p[role="status"]:empty { min-height: 0; margin: 0; }
+
+/* ───────────── Watercolour Bloom (birthday) ───────────── */
+/* The card follows a published Canva card (780 × 1096); text is sized in cqw so it scales with the card. */
+.tpl-bloom {
+  --ivory: #fdf5f1;
+  --paper: #fbeee8;
+  --paper-deep: #f3dcd2;
+  --navy: #8b5434;
+  --ink: #7a4a2e;
+  --ink-soft: #8d6a58;
+  --gold: #c9a64a;
+  --gold-soft: #e6cf8f;
+  --gold-deep: #9c7a2a;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-bloom-name), "Dancing Script", cursive;
+  position: relative;
+  color: var(--ink);
+  font-family: var(--font-bloom-hand), "Gaegu", cursive;
+  background: #fdf6f2;
+}
+.tpl-bloom :lang(my) { font-family: var(--font-myanmar); }
+.tpl-bloom .foil { background: none; -webkit-text-fill-color: currentColor; color: var(--navy); }
+.tpl-bloom .bl-name-font { font-family: var(--font-bloom-name), "Dancing Script", cursive; font-weight: 600; color: var(--navy); }
+.tpl-bloom .bl-script-font { font-family: var(--font-bloom-script), "Mea Culpa", cursive; font-weight: 400; color: var(--navy); }
+.tpl-bloom .bl-hand-font { font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; color: var(--navy); }
+.tpl-bloom :is(.bl-name-font, .bl-script-font, .bl-hand-font):lang(my) { font-family: var(--font-myanmar); font-weight: 500; }
+
+/* The card: full width on a phone, a fixed card on wider screens. */
+.tpl-bloom .bl-canvas {
+  container-type: inline-size;
+  width: min(100%, 36rem);
+  aspect-ratio: 780 / 1096;
+  background: radial-gradient(70% 45% at 50% 60%, #f6e1d9 0%, transparent 75%), #fbefe9;
+}
+/* Padding (not margin) above the card, so no strip of the page behind shows through at the top. */
+@media (min-width: 640px) {
+  .tpl-bloom .bl-hero { padding-top: 5rem; }
+  .tpl-bloom .bl-canvas { box-shadow: 0 24px 60px -34px rgba(120, 70, 50, 0.45); }
+}
+.tpl-bloom .bl-hero-wash { display: none; }
+.tpl-bloom .bl-party { max-width: 28rem; }
+.tpl-bloom .bl-hero-side .bl-star { animation: none; }
+/* A countdown that fits a phone's width as well as the column beside the card. */
+.tpl-bloom .bl-count .tpl-display { font-size: clamp(2rem, 9vw, 3.2rem); }
+.tpl-bloom .bl-count [aria-hidden], .tpl-bloom .bl-count [aria-hidden] > div { gap: clamp(0.4rem, 2.4vw, 1rem); }
+@media (min-width: 720px) {
+  .tpl-bloom .bl-party { max-width: 62rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); padding-inline: 1rem; }
+}
+.tpl-bloom .bl-btn { display: inline-flex; align-items: center; border-radius: 999px; border: 1.5px solid var(--navy); padding: 0.45rem 1.6rem; font-size: 1.2rem; letter-spacing: 0.03em; color: var(--navy); background: rgba(255, 255, 255, 0.55); transition: background 0.2s, color 0.2s; }
+.tpl-bloom .bl-btn:hover { background: rgba(255, 255, 255, 0.9); }
+.tpl-bloom .bl-btn-solid { background: var(--navy); color: #fdf5f1; }
+.tpl-bloom .bl-btn-solid:hover { background: #6e3f24; }
+.tpl-bloom .bl-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* Wide screens: the card beside its message and countdown on a soft wash, the party in a row, and the reply beside the wishes. */
+@media (min-width: 1024px) {
+  .tpl-bloom .bl-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 32rem) minmax(0, 30rem);
+    justify-content: center;
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+    padding: 6rem 2rem 4rem;
+  }
+  .tpl-bloom .bl-hero-wash { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .tpl-bloom .bl-hero-wash > :first-child { opacity: 0.55; mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+  .tpl-bloom .bl-hero .bl-canvas { width: 100%; margin: 0; box-shadow: 0 30px 70px -36px rgba(120, 70, 50, 0.5); }
+  .tpl-bloom .bl-hero-side { padding: 0; }
+  .tpl-bloom .bl-hero-side .bl-text { font-size: 1.55rem; max-width: 26rem; }
+  .tpl-bloom .bl-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); align-items: stretch; gap: 2.5rem; max-width: 70rem; margin-inline: auto; padding-inline: 2rem; }
+  .tpl-bloom .bl-pair > .bl-section { padding-inline: 0; }
+  .tpl-bloom .bl-pair .bl-card, .tpl-bloom .bl-pair .bl-wish-card { max-width: none; }
+  .tpl-bloom .bl-wish-card { background: rgba(253, 245, 241, 0.92); border: 1px solid rgba(201, 166, 74, 0.35); border-radius: 0.25rem; padding: 4rem 2.5rem 3rem; box-shadow: 0 20px 50px -30px rgba(120, 70, 50, 0.35); }
+}
+.tpl-bloom .bl-arch-text { font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 400; font-size: 50px; fill: var(--navy); stroke: var(--navy); stroke-width: 0.6px; letter-spacing: 1px; }
+.tpl-bloom .bl-arch-text:lang(my), .tpl-bloom:lang(my) .bl-arch-text { font-size: 36px; }
+.tpl-bloom .bl-name { font-size: 21cqw; line-height: 1; }
+.tpl-bloom .bl-name:lang(my) { font-size: 12cqw; line-height: 1.5; }
+.tpl-bloom .bl-age { font-size: 13.2cqw; line-height: 1.05; margin-top: 0.4cqw; }
+.tpl-bloom .bl-age:lang(my) { font-size: 7cqw; line-height: 1.7; margin-top: 1cqw; }
+.tpl-bloom .bl-when { font-size: 5.9cqw; line-height: 1.2; letter-spacing: 0.01em; font-weight: 400; -webkit-text-stroke: 0.25px currentColor; }
+.tpl-bloom .bl-when:lang(my) { font-size: 4.2cqw; line-height: 1.7; letter-spacing: 0; }
+.tpl-bloom .bl-where { font-size: 4cqw; line-height: 1.4; margin-top: 0.6cqw; letter-spacing: 0.01em; font-weight: 400; white-space: pre-line; }
+.tpl-bloom .bl-where:lang(my) { font-size: 3.2cqw; line-height: 1.7; letter-spacing: 0; }
+.tpl-bloom .bl-pill {
+  display: inline-block;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fdf5f1;
+  padding: 0.9cqw 4.4cqw;
+  font-size: 4.1cqw;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  transition: background 0.2s;
+}
+.tpl-bloom .bl-pill:lang(my) { font-size: 3.3cqw; }
+.tpl-bloom .bl-pill:hover { background: #6e3f24; }
+.tpl-bloom .bl-pill:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.tpl-bloom .bl-ring { border: 1.5px solid rgba(201, 166, 74, 0.85); }
+.tpl-bloom .bl-star { fill: #e0aa1f; stroke: #c98f12; stroke-width: 0.6; stroke-linejoin: round; filter: drop-shadow(0 1.5px 1.5px rgba(150, 100, 20, 0.5)); animation: bl-twinkle 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.tpl-bloom .bl-star:nth-of-type(2n) { animation-delay: -1.6s; }
+.tpl-bloom .bl-star:nth-of-type(3n) { animation-delay: -3s; }
+@keyframes bl-twinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.65; scale: 0.88; } }
+.tpl-bloom .bl-sway { transform-origin: top left; animation: bl-sway 9s ease-in-out infinite; }
+.tpl-bloom .bl-sway-r { transform-origin: top right; animation-delay: -4s; }
+.tpl-bloom .bl-sway-b { transform-origin: bottom left; }
+.tpl-bloom .bl-sway-br { transform-origin: bottom right; animation-delay: -6s; }
+@keyframes bl-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: 1deg; } }
+
+/* Opening: the card settles, roses grow from their corners, the wreath blooms around the photo,
+   the name writes itself on, then the date, the pill and the stars arrive. Plays once. */
+.tpl-bloom .bl-canvas { animation: bl-card-in 1.1s cubic-bezier(.2,.7,.2,1) both; }
+/* (On the wrapper, not the image: Chrome drops a mirrored image while its own transform animates.) */
+.tpl-bloom .bl-canvas .bl-corner { animation: bl-grow 1.6s cubic-bezier(.2,.7,.2,1) 0.25s both, bl-sway 9s ease-in-out 0s infinite; }
+.tpl-bloom .bl-canvas .bl-sway-r { animation-delay: 0.25s, -4s; }
+.tpl-bloom .bl-canvas .bl-sway-b { animation-delay: 0.45s, 0s; }
+.tpl-bloom .bl-canvas .bl-sway-br { animation-delay: 0.45s, -6s; }
+.tpl-bloom .bl-photo { animation: bl-photo-in 1.2s cubic-bezier(.2,.7,.2,1) 0.5s both; }
+.tpl-bloom .bl-wreath img { animation: bl-wreath-in 1.6s cubic-bezier(.2,.7,.2,1) 0.6s both; }
+.tpl-bloom .bl-in { animation: bl-rise 0.9s cubic-bezier(.2,.7,.2,1) both; }
+.tpl-bloom .bl-in-arch { animation-delay: 0.9s; }
+.tpl-bloom .bl-write { animation: bl-write 1.5s cubic-bezier(.45,.05,.3,1) 1.1s both; }
+.tpl-bloom .bl-write-2 { animation-duration: 1.3s; animation-delay: 1.9s; }
+.tpl-bloom .bl-in-info { animation-delay: 2.5s; }
+.tpl-bloom .bl-in-pill { animation: bl-rise 0.9s cubic-bezier(.2,.7,.2,1) 2.75s both, bl-glow 3.2s ease-out 4s infinite; }
+.tpl-bloom .bl-canvas .bl-star { animation: bl-pop 0.7s cubic-bezier(.3,1.6,.5,1) 2.2s both, bl-twinkle 4.5s ease-in-out 3s infinite; }
+.tpl-bloom .bl-canvas .bl-star:nth-of-type(2n) { animation-delay: 2.4s, 4.2s; }
+.tpl-bloom .bl-canvas .bl-star:nth-of-type(3n) { animation-delay: 2.6s, 5.4s; }
+@keyframes bl-card-in { from { opacity: 0; transform: translateY(18px) scale(0.985); } }
+@keyframes bl-grow { from { opacity: 0; transform: scale(0.55) rotate(-6deg); } }
+@keyframes bl-photo-in { from { opacity: 0; transform: scale(0.82); } }
+@keyframes bl-wreath-in { from { opacity: 0; transform: scale(0.78) rotate(-24deg); } }
+@keyframes bl-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes bl-write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+@keyframes bl-pop { from { opacity: 0; transform: scale(0) rotate(-40deg); } }
+@keyframes bl-glow { 0% { box-shadow: 0 0 0 0 rgba(139, 84, 52, 0.4); } 70%, 100% { box-shadow: 0 0 0 12px rgba(139, 84, 52, 0); } }
+
+/* Petals drifting down over the opening screen: each falls the height of the screen while it sways. */
+.tpl-bloom .bl-petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; container-type: size; z-index: 1; }
+.tpl-bloom .bl-petal { position: absolute; top: -30px; animation: bl-fall linear infinite; }
+.tpl-bloom .bl-petal i { display: block; width: 100%; height: 100%; border-radius: 80% 0 80% 0; opacity: 0.85; animation: bl-flutter ease-in-out infinite alternate; box-shadow: inset -1px -2px 3px rgba(190, 110, 110, 0.25); }
+.tpl-bloom .bl-petal-0 { background: linear-gradient(135deg, #fbe0dc, #f2b3ae); }
+.tpl-bloom .bl-petal-1 { background: linear-gradient(135deg, #fdeee9, #f6c9bd); }
+.tpl-bloom .bl-petal-2 { background: linear-gradient(135deg, #f9d4cf, #ec9f9a); }
+@media (max-width: 1023px) {
+  .tpl-bloom .bl-petal:nth-child(n + 7) { display: none; }
+  .tpl-bloom .bl-petal i { opacity: 0.6; }
+}
+@media (min-width: 1024px) {
+  .tpl-bloom .bl-hero :is(.bl-canvas, .bl-hero-side) { z-index: 2; }
+}
+@keyframes bl-fall { from { transform: translateY(0); } to { transform: translateY(calc(100cqh + 60px)); } }
+@keyframes bl-flutter { from { transform: translateX(-18px) rotate(-30deg) rotateY(0deg); } to { transform: translateX(18px) rotate(40deg) rotateY(160deg); } }
+
+/* Small touches below the card */
+.tpl-bloom .bl-note { transition: translate 0.3s ease, box-shadow 0.3s ease; }
+.tpl-bloom .bl-note:hover { translate: 0 -4px; box-shadow: 0 18px 30px -20px rgba(120, 70, 50, 0.55); }
+
+/* Everything below the card */
+.tpl-bloom .bl-section { position: relative; padding: clamp(3rem, 9vw, 5rem) 1.25rem 0; text-align: center; }
+.tpl-bloom .bl-card { background: #fbefe9; box-shadow: 0 20px 50px -30px rgba(120, 70, 50, 0.35); }
+.tpl-bloom .bl-h2 { font-size: clamp(2.8rem, 12vw, 3.8rem); line-height: 1.15; }
+.tpl-bloom .bl-h2:lang(my) { font-size: clamp(1.5rem, 6vw, 1.9rem); line-height: 1.8; }
+.tpl-bloom .bl-text { font-size: 1.3rem; line-height: 1.55; color: var(--ink); }
+.tpl-bloom .bl-text:lang(my) { font-size: 1rem; line-height: 2.1; }
+.tpl-bloom .bl-small { font-size: 1.1rem; line-height: 1.45; color: var(--ink-soft); }
+.tpl-bloom .bl-small:lang(my) { font-size: 0.92rem; line-height: 1.9; }
+.tpl-bloom .bl-note {
+  background: rgba(253, 245, 241, 0.9);
+  border: 1px solid rgba(201, 166, 74, 0.35);
+  border-radius: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 10px 24px -20px rgba(120, 70, 50, 0.5);
+}
+.tpl-bloom .bl-count :is(span, p, dt, dd) { color: var(--navy); }
+/* The reply: soft rounded fields and a brown pill button, like the card's RSVP. */
+.tpl-bloom .bl-form label.tpl-eyebrow { display: block; color: var(--navy); font-size: 1.15rem; letter-spacing: 0.02em; text-align: left; font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; text-transform: none; }
+.tpl-bloom .bl-form :is(input:not([type="radio"]), select, textarea) {
+  width: 100%;
+  border: 1px solid rgba(139, 84, 52, 0.3);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.55rem 0.9rem;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1.15rem;
+}
+.tpl-bloom .bl-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.tpl-bloom .bl-form fieldset label { min-width: 0; border-radius: 999px; border: 1px solid rgba(139, 84, 52, 0.35); background: rgba(255, 255, 255, 0.65); color: var(--navy); font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; font-size: 1.1rem; }
+.tpl-bloom .bl-form fieldset label:has(input:checked) { background: var(--navy); color: #fdf5f1; border-color: var(--navy); }
+.tpl-bloom .bl-form fieldset label:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 3px; }
+.tpl-bloom .bl-form button[type="submit"] { border-radius: 999px; background: var(--navy); color: #fdf5f1; border: 0; padding: 0.6rem 2rem; font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em; text-transform: none; box-shadow: none; }
+.tpl-bloom .bl-form button[type="submit"]:hover { background: #6e3f24; }
+.tpl-bloom .bl-form p[role="status"]:empty { min-height: 0; margin: 0; }
+.tpl-bloom .bl-faq :is(button, p, .tpl-display, dt, dd, span):not(:lang(my)) { font-family: var(--font-bloom-hand), "Gaegu", cursive; font-style: normal; font-weight: 700; }
+.tpl-bloom .bl-faq button { font-size: 1.2rem; color: var(--navy); }
+.tpl-bloom .bl-gift { max-width: 30rem; margin-inline: auto; }
+.tpl-bloom .bl-gift :is(p, li, span):not(:lang(my)) { font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; font-size: 1.2rem; color: var(--ink); }
+.tpl-bloom .bl-gift ul { justify-content: center; }
+.tpl-bloom .bl-wishes :is(p, label, .card-body, .label-caps):not(:lang(my), button) { font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; text-transform: none; color: var(--ink); }
+.tpl-bloom .bl-wishes :is(input, textarea) { border-radius: 0.9rem; border-color: rgba(139, 84, 52, 0.3); background: rgba(255, 255, 255, 0.75); font-family: var(--font-bloom-hand), "Gaegu", cursive; font-size: 1.15rem; }
+.tpl-bloom .bl-wishes button[type="submit"] { border-radius: 999px; background: var(--navy); color: #fdf5f1; font-family: var(--font-bloom-hand), "Gaegu", cursive; font-weight: 700; letter-spacing: 0.04em; text-transform: none; font-size: 1.2rem; }
+.tpl-bloom .bl-wishes :is(.tpl-eyebrow, .tpl-h2) { color: var(--navy); }
+@media (prefers-reduced-motion: reduce) {
+  .tpl-bloom :is(.bl-star, .bl-sway, .bl-canvas, .bl-photo, .bl-in, .bl-write, .bl-in-pill), .tpl-bloom .bl-canvas :is(.bl-star, .bl-corner), .tpl-bloom .bl-wreath img { animation: none; }
+  .tpl-bloom .bl-petals { display: none; }
+  .tpl-bloom .bl-note { transition: none; }
+}
+/* Like the printed card, nothing sits over the roses at first: the menu bar slides in once the guest scrolls (or tabs to it). */
+.tpl-bloom .tpl-nav { transition: opacity 0.35s ease, translate 0.35s ease; }
+.tpl-bloom .tpl-nav[data-solid="false"]:not(:focus-within) { opacity: 0; translate: 0 -100%; }
+
+/* ── Shwe-Zawa Lacquer & 24K Gold Foil ──────────────────────── */
+.tpl-shwezawa {
+  --ivory: #220307;
+  --paper: #2a050b;
+  --paper-deep: #3e0913;
+  --navy: #fff7cc;
+  --ink: #fdf7eb;
+  --ink-soft: #ebc15a;
+  --gold: #d4a017;
+  --gold-soft: #7e5108;
+  --gold-deep: #fff0a6;
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-deep: var(--gold-deep);
+  --tpl-display: var(--font-noto-myanmar), var(--font-cinzel), serif;
+  background-color: #220307;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(104, 14, 27, 0.72) 0%, rgba(58, 6, 13, 0.94) 48%, rgba(24, 2, 5, 1) 100%);
+  color: var(--ink);
+  font-family: var(--font-padauk), var(--font-noto-myanmar), sans-serif;
+}
+.tpl-shwezawa .sz-font-royal,
+.sz-cover .sz-font-royal {
+  font-family: var(--font-noto-myanmar), var(--font-cinzel), serif;
+  line-height: 1.9;
+}
+.tpl-shwezawa .foil { background: none; -webkit-text-fill-color: currentColor; color: var(--navy); }
+.tpl-shwezawa .tpl-card {
+  background: linear-gradient(165deg, rgba(84, 10, 20, 0.9) 0%, rgba(34, 3, 7, 0.95) 100%);
+  border: 1.5px solid #d4a017;
+  border-radius: 1.25rem;
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(242, 201, 76, 0.28);
+}
+.tpl-shwezawa .tpl-pill,
+.tpl-shwezawa .tpl-btn {
+  background: linear-gradient(135deg, #a67312 0%, #d4a017 24%, #fff0a6 50%, #f2c94c 76%, #a67312 100%);
+  color: #220307;
+  border: 1px solid #fff0a6;
+  font-weight: 700;
+}
+.tpl-shwezawa .tpl-pill:hover,
+.tpl-shwezawa .tpl-pill:focus-visible,
+.tpl-shwezawa .tpl-btn:hover,
+.tpl-shwezawa .tpl-btn:focus-visible {
+  box-shadow: 0 10px 26px rgba(242, 201, 76, 0.5);
+}
+
+/* Shwe-Zawa Cover & Cards (shared by Gate & Page) */
+.sz-cover {
+  background: radial-gradient(circle at 50% 40%, #520a15 0%, #2b040a 65%, #160104 100%);
+}
+.sz-cover-cartouche {
+  position: relative;
+  width: 100%;
+  max-width: 344px;
+  padding: 50px 26px 42px;
+  margin-bottom: 1.25rem;
+}
+@media (min-width: 640px) {
+  .sz-cover-cartouche {
+    max-width: 404px;
+    padding: 60px 38px 50px;
+  }
+}
+.sz-card-crimson {
+  position: relative;
+  background: linear-gradient(165deg, #540a14 0%, #3a060d 52%, #220307 100%);
+  border: 2px solid #d4a017;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 6px #220307,
+    inset 0 0 0 8px rgba(242, 201, 76, 0.55),
+    inset 0 0 44px rgba(0, 0, 0, 0.52);
+  overflow: hidden;
+  color: #fdf7eb;
+}
+.sz-card-ivory {
+  position: relative;
+  background: radial-gradient(ellipse at top, #fffdf5 0%, #fdf7e7 48%, #f6ebd0 100%);
+  color: #2b120c;
+  --navy: #3a060d;
+  --ink: #2b120c;
+  --ink-soft: #6b4410;
+  --gold: #b8860b;
+  --gold-deep: #8b5a00;
+  border: 2px solid #b8860b;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.62),
+    inset 0 0 0 6px #fdf7e7,
+    inset 0 0 0 8px rgba(184, 134, 11, 0.55),
+    inset 0 0 38px rgba(139, 90, 0, 0.14);
+  overflow: hidden;
+}
+.sz-corner { position: absolute; pointer-events: none; z-index: 6; line-height: 0; }
+.sz-corner-lg { width: clamp(95px, 26vw, 150px); height: clamp(95px, 26vw, 150px); }
+.sz-corner-md { width: clamp(72px, 19vw, 110px); height: clamp(72px, 19vw, 110px); }
+.sz-corner svg { width: 100%; height: 100%; display: block; }
+.sz-kc-tl { top: 6px; left: 6px; }
+.sz-kc-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.sz-kc-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.sz-kc-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+.sz-edge-top { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: clamp(72px, 20vw, 112px); pointer-events: none; z-index: 5; line-height: 0; }
+.sz-edge-bottom { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%) scaleY(-1); width: clamp(72px, 20vw, 112px); pointer-events: none; z-index: 5; line-height: 0; }
+.sz-edge-top svg, .sz-edge-bottom svg { width: 100%; height: auto; display: block; }
+.sz-edge-left { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 5; line-height: 0; }
+.sz-edge-right { position: absolute; right: 6px; top: 50%; transform: translateY(-50%) scaleX(-1); pointer-events: none; z-index: 5; line-height: 0; }
+
+.sz-gold-foil {
+  background: linear-gradient(135deg, #b8860b 0%, #f2c94c 26%, #fff0a6 50%, #d4a017 75%, #f2c94c 90%, #a67312 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+}
+.sz-btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #a67312 0%, #d4a017 24%, #fff0a6 50%, #f2c94c 76%, #a67312 100%);
+  background-size: 220% auto;
+  color: #220307;
+  border: 1.5px solid #fff0a6;
+  box-shadow: 0 8px 26px rgba(212, 160, 23, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-position 0.45s ease;
+}
+.sz-btn-gold:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(242, 201, 76, 0.62), inset 0 1px 3px rgba(255, 255, 255, 0.95);
+}
+@keyframes szArchPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(242, 201, 76, 0.35)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255, 240, 166, 0.72)); }
+}
+.sz-arch-glow { animation: szArchPulse 3.6s ease-in-out infinite; }
+@keyframes szWaterRipple {
+  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+.sz-ripple-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110px;
+  height: 110px;
+  border-radius: 9999px;
+  border: 2.5px solid #fff0a6;
+  box-shadow: 0 0 26px rgba(242, 201, 76, 0.85), inset 0 0 18px rgba(255, 240, 166, 0.5);
+  pointer-events: none;
+  animation: szWaterRipple 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes szPetalBurst {
+  0% { transform: translate(0, 0) scale(0.45) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); opacity: 0; }
+}
+.sz-blessing-petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  animation: szPetalBurst 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes szSaungEq {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+.sz-audio-playing .sz-bar-1 { animation: szSaungEq 0.85s infinite ease-in-out; }
+.sz-audio-playing .sz-bar-2 { animation: szSaungEq 0.85s 0.2s infinite ease-in-out; }
+.sz-audio-playing .sz-bar-3 { animation: szSaungEq 0.85s 0.4s infinite ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  .sz-arch-glow, .sz-ripple-ring, .sz-blessing-petal, .sz-audio-playing span { animation: none; }
 }
