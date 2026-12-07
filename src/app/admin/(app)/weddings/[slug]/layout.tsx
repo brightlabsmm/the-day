@@ -55,7 +55,7 @@ async function WeddingHeader({ params }: { params: Promise<{ slug: string }> }) 
       </div>
       <div className="flex flex-wrap gap-2">
         <CopyButton text={link} label="Copy link" />
-        <a href={`/w/${w.slug}`} target="_blank" rel="noopener" className={buttonClass.secondary}>
+        <a href={`/w/${w.slug}?preview=1`} target="_blank" rel="noopener" className={buttonClass.secondary}>
           <ExternalLink className="size-3.5" aria-hidden /> Preview
         </a>
       </div>

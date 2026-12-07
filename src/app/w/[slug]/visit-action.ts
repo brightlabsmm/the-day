@@ -1,7 +1,9 @@
 "use server";
 
 import { cookies, headers } from "next/headers";
+import { after } from "next/server";
 import { createSupabaseServiceClient } from "@/lib/supabase/service";
+import { sendLimitAlerts } from "@/lib/admin/telegram-alerts";
 import { VISITOR_COOKIE, ipRateKey, isShowcase, newVisitorId, validToken, validVisitorId } from "@/lib/visitors";
 
 /** New visitors one network may register per 10 minutes. A whole wedding venue on one Wi-Fi fits easily. */
@@ -33,6 +35,8 @@ export async function countVisit(slug: string, token: string | null): Promise<vo
     const { data: allowed } = await db.rpc("take_rate", { p_key: ipRateKey(ip), p_limit: PER_IP, p_window_seconds: WINDOW_SECONDS });
     if (!allowed) return;
     await db.rpc("register_invitation_visit", { p_slug: slug, p_token: validToken(token), p_visitor: visitor });
+    // A new visitor may have crossed a limit: tell the admins on Telegram, after the response.
+    after(sendLimitAlerts);
   } catch {
     // Counting is best effort.
   }
