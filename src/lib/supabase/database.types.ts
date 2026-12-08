@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"admin_notifications": {
                   Row: {
-                    "count": number,"created_at": string,"id": number,"kind": string,"limit_at": number,"read_at": string | null,"wedding_id": string
+                    "count": number,"created_at": string,"id": number,"kind": string,"limit_at": number,"read_at": string | null,"telegram_sent_at": string | null,"wedding_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "count": number,"created_at"?: string,"id"?: never,"kind": string,"limit_at": number,"read_at"?: string | null,"wedding_id": string
+                    "count": number,"created_at"?: string,"id"?: never,"kind": string,"limit_at": number,"read_at"?: string | null,"telegram_sent_at"?: string | null,"wedding_id": string
                   }
                   Update: {
-                    "count"?: number,"created_at"?: string,"id"?: never,"kind"?: string,"limit_at"?: number,"read_at"?: string | null,"wedding_id"?: string
+                    "count"?: number,"created_at"?: string,"id"?: never,"kind"?: string,"limit_at"?: number,"read_at"?: string | null,"telegram_sent_at"?: string | null,"wedding_id"?: string
                   }
                   Relationships: [
 

@@ -22,7 +22,8 @@
     "seed:showcase": "tsx --env-file=.env.local scripts/seed-showcase.ts",
     "showcase:posters": "tsx scripts/showcase-posters.ts",
     "check:db": "tsx --env-file=.env.local scripts/check-db.ts",
-    "backup:production": "tsx --env-file=.env.ops-production scripts/backup-db.ts"
+    "backup:production": "tsx --env-file=.env.ops-production scripts/backup-db.ts",
+    "backup:daily": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/backup-daily.ps1"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

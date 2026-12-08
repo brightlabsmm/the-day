@@ -100,7 +100,8 @@ async function InvitationRoute({ params, searchParams }: PageProps<"/w/[slug]">)
   const jar = await cookies();
   const chosen: Locale = resolveLocale(query.lang, jar.get(LOCALE_COOKIE)?.value);
 
-  const invitation = await getInvitation(slug, token);
+  // ?preview=1 also lets a signed-in admin see a draft (the admin's Preview button adds it).
+  const invitation = await getInvitation(slug, token, { draftPreview: preview });
   if (!invitation) {
     // An earlier link code of an invitation whose link was changed: send guests to the current one.
     const current = await currentSlugFor(slug);

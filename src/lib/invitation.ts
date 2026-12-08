@@ -66,8 +66,15 @@ export type I18nText = z.infer<typeof i18n>;
 
 const TOKEN_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-/** Loads a published wedding (or a draft for a signed-in admin) and, if the token matches, the guest it was sent to. */
-export async function getInvitation(slug: string, token: string | undefined): Promise<Invitation | null> {
+/**
+ * Loads a published wedding and, if the token matches, the guest it was sent to. With `draftPreview`
+ * (the page was opened with ?preview=1) a draft is also returned to a signed-in admin.
+ */
+export async function getInvitation(
+  slug: string,
+  token: string | undefined,
+  { draftPreview = false }: { draftPreview?: boolean } = {},
+): Promise<Invitation | null> {
   if (!TOKEN_RE.test(slug)) return null;
   const safeToken = token && TOKEN_RE.test(token) && token.length <= 64 ? token : null;
 
@@ -78,7 +85,10 @@ export async function getInvitation(slug: string, token: string | undefined): Pr
   if (error) throw new Error(`get_invitation failed: ${error.message}`);
   if (data) return InvitationSchema.parse(data);
 
-  // Drafts return null for the cookie-less guest client; retry with the session client so signed-in admins can preview drafts.
+  // Drafts return null for the cookie-less guest client. Only an explicit preview retries with the
+  // session client: doing it for every unknown link (typos, old link codes) costs a second database
+  // call and reads cookies on a page guests open.
+  if (!draftPreview) return null;
   try {
     const supabase = await createSupabaseServerClient();
     const { data: adminData, error: adminError } = await supabase.rpc("get_invitation", {

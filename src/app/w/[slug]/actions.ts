@@ -3,7 +3,9 @@
 import { cookies } from "next/headers";
 import { z } from "zod";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { createSupabaseGuestClient } from "@/lib/supabase/server";
+import { sendLimitAlerts } from "@/lib/admin/telegram-alerts";
 
 const Input = z.object({
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(60),
@@ -181,5 +183,7 @@ export async function submitRsvp(slug: string, token: string, _prev: RsvpState, 
   }
 
   jar.set("theday_rsvp_at", "1", { maxAge: 20, httpOnly: true, sameSite: "lax", path: "/" });
+  // A new reply may have crossed the RSVP limit: tell the admins on Telegram, after the response.
+  if (!res.updated) after(sendLimitAlerts);
   return { status: "ok", attending: d.attending === "yes", updated: !!res.updated };
 }
