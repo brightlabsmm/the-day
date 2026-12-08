@@ -3,6 +3,7 @@ import { Cinzel, Cormorant_Garamond, Dancing_Script, Gaegu, Cutive, DM_Mono, Gre
 import "./globals.css";
 // The scroll-reveal entrances used by the landing page. Every design's own CSS (templates.css) loads only on invitations.
 import "./reveal.css";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -95,6 +96,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full" suppressHydrationWarning>
         {children}
+        {/* Vercel Web Analytics: page views and visitors, no cookies. Only sends data on Vercel deployments. */}
+        <Analytics />
       </body>
     </html>
   );
